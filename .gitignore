@@ -1,0 +1,45 @@
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+.cache/
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+
+# Environments, dependencies and model checkpoints
+.venv/
+venv/
+.python/
+models/
+*.safetensors
+*.pt
+*.pth
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Original recordings and generated runs (curated samples/results are tracked)
+*.MOV
+*.mov
+data/raw/
+outputs/
+notebooks/html/
+build/
+dist/
+*.zip
+
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+.DS_Store

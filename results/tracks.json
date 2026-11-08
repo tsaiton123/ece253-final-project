@@ -1,0 +1,142 @@
+[
+  {
+    "frame_index": 0,
+    "source_time": 40.0,
+    "object_id": 1,
+    "area_pixels": 1516,
+    "presence_score": 1.0
+  },
+  {
+    "frame_index": 0,
+    "source_time": 40.0,
+    "object_id": 2,
+    "area_pixels": 17082,
+    "presence_score": 1.0
+  },
+  {
+    "frame_index": 1,
+    "source_time": 41.0,
+    "object_id": 1,
+    "area_pixels": 1549,
+    "presence_score": 0.9999
+  },
+  {
+    "frame_index": 1,
+    "source_time": 41.0,
+    "object_id": 2,
+    "area_pixels": 14195,
+    "presence_score": 0.9999
+  },
+  {
+    "frame_index": 2,
+    "source_time": 42.0,
+    "object_id": 1,
+    "area_pixels": 1690,
+    "presence_score": 0.9999
+  },
+  {
+    "frame_index": 2,
+    "source_time": 42.0,
+    "object_id": 2,
+    "area_pixels": 10003,
+    "presence_score": 0.9998
+  },
+  {
+    "frame_index": 3,
+    "source_time": 43.0,
+    "object_id": 1,
+    "area_pixels": 1734,
+    "presence_score": 0.9997
+  },
+  {
+    "frame_index": 3,
+    "source_time": 43.0,
+    "object_id": 2,
+    "area_pixels": 6144,
+    "presence_score": 0.9989
+  },
+  {
+    "frame_index": 4,
+    "source_time": 44.0,
+    "object_id": 1,
+    "area_pixels": 1881,
+    "presence_score": 0.9995
+  },
+  {
+    "frame_index": 4,
+    "source_time": 44.0,
+    "object_id": 2,
+    "area_pixels": 2058,
+    "presence_score": 0.9957
+  },
+  {
+    "frame_index": 5,
+    "source_time": 45.0,
+    "object_id": 1,
+    "area_pixels": 2089,
+    "presence_score": 0.9917
+  },
+  {
+    "frame_index": 5,
+    "source_time": 45.0,
+    "object_id": 2,
+    "area_pixels": 3603,
+    "presence_score": 0.9994
+  },
+  {
+    "frame_index": 6,
+    "source_time": 46.0,
+    "object_id": 1,
+    "area_pixels": 2148,
+    "presence_score": 0.9971
+  },
+  {
+    "frame_index": 6,
+    "source_time": 46.0,
+    "object_id": 2,
+    "area_pixels": 11646,
+    "presence_score": 0.9994
+  },
+  {
+    "frame_index": 7,
+    "source_time": 47.0,
+    "object_id": 1,
+    "area_pixels": 2259,
+    "presence_score": 0.9988
+  },
+  {
+    "frame_index": 7,
+    "source_time": 47.0,
+    "object_id": 2,
+    "area_pixels": 14847,
+    "presence_score": 0.9996
+  },
+  {
+    "frame_index": 8,
+    "source_time": 48.0,
+    "object_id": 1,
+    "area_pixels": 2273,
+    "presence_score": 0.9992
+  },
+  {
+    "frame_index": 8,
+    "source_time": 48.0,
+    "object_id": 2,
+    "area_pixels": 3195,
+    "presence_score": 0.9986
+  },
+  {
+    "frame_index": 9,
+    "source_time": 49.0,
+    "object_id": 1,
+    "area_pixels": 2302,
+    "presence_score": 0.9995
+  },
+  {
+    "frame_index": 9,
+    "source_time": 49.0,
+    "object_id": 2,
+    "area_pixels": 633,
+    "presence_score": 0.9502
+  }
+]

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ece253-sam3-baseline"
+version = "0.1.0"
+description = "Reproducible per-frame SAM 3 baseline for ECE 253"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.2.6", "Pillow==11.3.0"]
+
+[project.optional-dependencies]
+inference = ["torch==2.10.0", "torchvision==0.25.0", "transformers==5.22.2"]
+notebooks = ["nbformat>=5.10,<6", "nbclient>=0.10,<1", "ipykernel>=6.29,<8", "matplotlib>=3.10,<4", "jupyterlab>=4.4,<5"]
+
+[project.scripts]
+sam3-baseline = "sam3_baseline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sam3_baseline*"]

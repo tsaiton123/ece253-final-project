@@ -1,0 +1,304 @@
+{
+  "01_text": {
+    "status": "complete",
+    "created_at_utc": "20261108T205615_351545Z",
+    "device": "mps",
+    "dtype": "float32",
+    "attention": "eager",
+    "parameters": {
+      "frame_index": 0,
+      "prompts": [
+        "building",
+        "sky",
+        "person",
+        "car"
+      ],
+      "candidate_threshold": 0.01,
+      "display_threshold": 0.5,
+      "mask_threshold": 0.5,
+      "task": "per-frame PCS; no temporal tracking"
+    },
+    "versions": {
+      "torch": "2.10.0",
+      "transformers": "5.22.2",
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "nbformat": "5.11.1"
+    },
+    "results": {
+      "loading": {
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_keys": 0,
+        "error_msgs": 0
+      },
+      "model_load_seconds": 5.022652042098343,
+      "prompt_results": [
+        {
+          "prompt": "building",
+          "retained": 200,
+          "displayed": 20,
+          "seconds": 3.67
+        },
+        {
+          "prompt": "sky",
+          "retained": 194,
+          "displayed": 1,
+          "seconds": 2.741
+        },
+        {
+          "prompt": "person",
+          "retained": 153,
+          "displayed": 1,
+          "seconds": 2.762
+        },
+        {
+          "prompt": "car",
+          "retained": 186,
+          "displayed": 0,
+          "seconds": 2.781
+        }
+      ]
+    },
+    "limitations": [
+      "Demonstration on one helicopter night video; no ground truth.",
+      "No automatic text descriptor generation.",
+      "Manual points/boxes and supplied text are prompts, not ground truth."
+    ],
+    "measured_accuracy": null
+  },
+  "02_visual": {
+    "status": "complete",
+    "created_at_utc": "20261108T205643_836626Z",
+    "device": "mps",
+    "dtype": "float32",
+    "attention": "eager",
+    "parameters": {
+      "frame_index": 0,
+      "cases": [
+        {
+          "name": "positive_point",
+          "points": [
+            [
+              402,
+              665
+            ]
+          ],
+          "labels": [
+            1
+          ]
+        },
+        {
+          "name": "bounding_box",
+          "box": [
+            370,
+            638,
+            440,
+            698
+          ]
+        },
+        {
+          "name": "positive_negative",
+          "points": [
+            [
+              402,
+              665
+            ],
+            [
+              423,
+              620
+            ]
+          ],
+          "labels": [
+            1,
+            0
+          ]
+        }
+      ],
+      "prompt_origin": "manual",
+      "mask_logit_threshold": 0.0
+    },
+    "versions": {
+      "torch": "2.10.0",
+      "transformers": "5.22.2",
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "nbformat": "5.11.1"
+    },
+    "results": {
+      "loading": {
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_keys": 0,
+        "error_msgs": 0
+      },
+      "model_load_seconds": 1.538601249922067,
+      "prompt_results": [
+        {
+          "prompt": "positive_point",
+          "candidates": 3,
+          "selected_index": 2,
+          "predicted_quality": 0.9276,
+          "area_pixels": 1588,
+          "seconds": 3.068
+        },
+        {
+          "prompt": "bounding_box",
+          "candidates": 3,
+          "selected_index": 2,
+          "predicted_quality": 0.8698,
+          "area_pixels": 2448,
+          "seconds": 2.935
+        },
+        {
+          "prompt": "positive_negative",
+          "candidates": 3,
+          "selected_index": 2,
+          "predicted_quality": 0.9311,
+          "area_pixels": 1558,
+          "seconds": 2.684
+        }
+      ]
+    },
+    "limitations": [
+      "Demonstration on one helicopter night video; no ground truth.",
+      "No automatic text descriptor generation.",
+      "Manual points/boxes and supplied text are prompts, not ground truth."
+    ],
+    "measured_accuracy": null
+  },
+  "03_automatic": {
+    "status": "complete",
+    "created_at_utc": "20261108T205833_774011Z",
+    "device": "mps",
+    "dtype": "float32",
+    "attention": "eager",
+    "parameters": {
+      "frame_index": 0,
+      "points_per_side": 32,
+      "points_per_batch": 4,
+      "pred_iou_thresh": 0.88,
+      "stability_score_thresh": 0.95,
+      "crops_nms_thresh": 0.7,
+      "crops_n_layers": 0,
+      "mask_logit_threshold": 0.0,
+      "semantic_labels": false
+    },
+    "versions": {
+      "torch": "2.10.0",
+      "transformers": "5.22.2",
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "nbformat": "5.11.1"
+    },
+    "results": {
+      "loading": {
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_keys": 0,
+        "error_msgs": 0
+      },
+      "model_load_seconds": 0.8397714579477906,
+      "inference_seconds": 16.966035459190607,
+      "mask_count": 5,
+      "pixel_coverage": 0.04271267361111111,
+      "overlapping_pixel_fraction": 0.0
+    },
+    "limitations": [
+      "Demonstration on one helicopter night video; no ground truth.",
+      "No automatic text descriptor generation.",
+      "Manual points/boxes and supplied text are prompts, not ground truth."
+    ],
+    "measured_accuracy": null
+  },
+  "04_video": {
+    "status": "complete",
+    "created_at_utc": "20261108T210118_839933Z",
+    "device": "mps",
+    "dtype": "float32",
+    "attention": "eager",
+    "parameters": {
+      "objects": [
+        {
+          "id": 1,
+          "description": "bright spherical building (manual name)",
+          "point": [
+            402,
+            665
+          ]
+        },
+        {
+          "id": 2,
+          "description": "green building at left (manual name)",
+          "point": [
+            111,
+            763
+          ]
+        }
+      ],
+      "annotation_frame": 0,
+      "sample_fps": 1.0,
+      "frame_count": 10,
+      "prompt_origin": "manual first-frame positive points",
+      "task": "PVS video tracking",
+      "mask_logit_threshold": 0.0,
+      "state_storage": "cpu"
+    },
+    "versions": {
+      "torch": "2.10.0",
+      "transformers": "5.22.2",
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "nbformat": "5.11.1"
+    },
+    "results": {
+      "loading": {
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_keys": 0,
+        "error_msgs": 0
+      },
+      "model_load_seconds": 1.7392604579217732,
+      "processed_frames": 10,
+      "object_ids": [
+        1,
+        2
+      ],
+      "frame_inference_seconds": [
+        3.2236057091504335,
+        2.9527777917683125,
+        3.187647041399032,
+        3.2081374996341765,
+        3.2532422919757664,
+        3.6288044583052397,
+        3.6002917080186307,
+        3.6793545838445425,
+        3.5715250838547945,
+        3.3869375828653574
+      ],
+      "propagation_and_saving_seconds": 35.996840165928006,
+      "video_duration_seconds": 10.0,
+      "video_fps": 1.0
+    },
+    "limitations": [
+      "Demonstration on one helicopter night video; no ground truth.",
+      "No automatic text descriptor generation.",
+      "Manual points/boxes and supplied text are prompts, not ground truth."
+    ],
+    "measured_accuracy": null
+  },
+  "model": {
+    "model_id": "facebook/sam3",
+    "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+    "files_sha256": {
+      "config.json": "4616385e4b21f2e5e22c875b65679185cbccfa95de42542b9166f7dc3d57160f",
+      "merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "model.safetensors": "6d06f0a5f84e435071fe6603e61d0b4cc7b40e0d39d487cfd4d67d8cc11cc14a",
+      "processor_config.json": "6420cf2671fa9309ea95bc0144a8b9861666d1c5f43c8db09e410dacda974fce",
+      "special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer.json": "6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35",
+      "tokenizer_config.json": "39670ad98457fe8f14ca59f6bb74591e9fc850974380a63993e5b8ffc865baa2",
+      "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+"""Offline checks for the curated repository (no GPU/checkpoint required)."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import sys
+
+import nbformat
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from sam3_baseline.media import load_frames
+
+
+def main():
+    notebooks = sorted((ROOT / "notebooks").glob("0*.ipynb"))
+    assert len(notebooks) == 4, "Expected the four demonstration notebooks"
+    for path in notebooks:
+        nb = nbformat.read(path, as_version=4)
+        nbformat.validate(nb)
+        code_cells = [c for c in nb.cells if c.cell_type == "code"]
+        assert [c.execution_count for c in code_cells] == list(range(1, len(code_cells)+1)), path
+        for cell in code_cells:
+            compile(cell.source, str(path), "exec")
+            assert not any(o.output_type == "error" for o in cell.outputs), path
+        assert any("image/png" in o.get("data", {}) for c in code_cells for o in c.outputs), path
+        assert "data:video/" not in path.read_text(), "Share MP4 files instead of embedding duplicates"
+    manifest = load_frames(ROOT / "data/sample_clip")
+    assert manifest["frame_count"] == 10
+    assert all((row["width"], row["height"]) == (720, 1280) for row in manifest["frames"])
+    tex = (ROOT / "latex/main.tex").read_text()
+    for relative in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
+        assert (ROOT / "latex" / relative).is_file(), relative
+    for filename in ["references.bib", "spconf.sty", "IEEEbib.bst", "proposal.pdf"]:
+        assert (ROOT / "latex" / filename).is_file(), filename
+    results = json.loads((ROOT / "results/summary.json").read_text())
+    for name in ["01_text", "02_visual", "03_automatic", "04_video"]:
+        assert results[name]["status"] == "complete"
+        assert results[name]["measured_accuracy"] is None
+    excluded = {".git", ".venv", ".cache", "outputs", "build", "__pycache__", ".ipynb_checkpoints"}
+    files = [p for p in ROOT.rglob("*") if p.is_file() and not excluded.intersection(p.relative_to(ROOT).parts)]
+    secret = re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|hf_[A-Za-z0-9]{25,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)")
+    for path in files:
+        assert not path.is_symlink(), path
+        assert path.stat().st_size < 20 * 1024 * 1024, f"Unexpected large file: {path.name}"
+        assert path.suffix.lower() not in {".mov", ".safetensors", ".pt", ".pth"}, path
+        if path.suffix.lower() in {".md", ".py", ".json", ".ipynb", ".txt", ".toml", ".tex", ".bib"}:
+            text = path.read_text()
+            assert not secret.search(text), f"Credential-like value in {path.relative_to(ROOT)}"
+            assert not re.search(r"/Users/[A-Za-z0-9_.-]+/|/home/[A-Za-z0-9_.-]+/", text), f"Machine-specific path in {path.relative_to(ROOT)}"
+    print(f"PASS: {len(notebooks)} executed notebooks; 10 verified sample frames; complete LaTeX assets.")
+    print(f"PASS: {len(files)} distributable files; {sum(p.stat().st_size for p in files)/1024**2:.2f} MiB; no checkpoint/original MOV/credential-like values.")
+
+
+if __name__ == "__main__":
+    main()

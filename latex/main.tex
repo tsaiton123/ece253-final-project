@@ -1,0 +1,335 @@
+\documentclass[letterpaper]{article}
+% Unmodified official ICASSP 2027 style files from the existing proposal.
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{spconf,amsmath,amssymb,graphicx}
+\usepackage{booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\title{Nighttime Road Object Segmentation through Windshields:\\Exposure Adjustment and Reflection Removal for SAM 3}
+\name{Yun-Tong Tsai \qquad Gary Weng}
+\address{ECE 253 -- Digital Image Processing\\Revised Project Proposal}
+\begin{document}
+\maketitle
+\begin{abstract}
+We will test whether exposure adjustment and reflection removal improve
+nighttime road-object instance segmentation through a windshield, using a
+fixed pretrained Segment Anything Model 3 (SAM 3). Target objects are cars,
+pedestrians, and traffic lights. Each artifact will be addressed with
+classical and pretrained learned methods. Original and enhanced frames
+will be evaluated against human-annotated masks using mask mean average
+precision, with separate traffic-light results. Self-collected windshield
+videos will provide the main test, supplemented by public datasets.
+Image quality and runtime will serve as secondary diagnostics. The project
+will determine when enhancement helps or harms segmentation.
+\end{abstract}
+\begin{keywords}
+Nighttime driving, instance segmentation, SAM 3, exposure, reflection removal
+\end{keywords}
+
+\section{Project Objective}
+Our objective is to evaluate whether exposure adjustment and reflection
+removal improve \emph{nighttime road-object instance segmentation} through
+a windshield. SAM 3 will be the shared, frozen downstream model. Tsai owns the
+exposure artifact; Weng owns the reflection artifact. Each will compare a
+classical method with a pretrained learned method, and Tsai will include
+an additional global baseline. Both will contribute data and annotations.
+
+The fixed text prompts are \texttt{car}, \texttt{person}, and
+\texttt{traffic light}, targeting cars, pedestrians, and traffic lights.
+Traffic-light evaluation concerns locating and segmenting the signal
+housing; red/yellow/green state recognition is outside the core scope.
+Our principal outcome is held-out mask mean average precision (mAP),
+including the change relative to the original-image baseline.
+
+\section{Introduction}
+At night, bright lamps and signs coexist with poorly illuminated vehicles
+and pedestrians. Windshield reflections superimpose dashboard lights and
+interior structures on the road view. Low contrast can obscure object
+boundaries, while overlapping reflections can introduce distracting
+structures. Small traffic lights are a useful stress case because modest
+changes to their appearance can affect their localization and masks.
+
+Enhancement may improve appearance while removing useful edges or
+amplifying noise. We will keep SAM 3 and its prompts fixed, vary upstream
+processing, and compare predictions with manual annotations. Each artifact
+will be evaluated individually before testing the modules' composition.
+
+\section{Literature Review}
+\subsection{Exposure correction}
+Classical global gamma mappings are efficient but cannot distinguish
+equally bright pixels in different contexts. Durand and
+Dorsey~\cite{durand2002} use edge-aware base/detail decomposition for HDR
+display; this motivates a local baseline, although our task is SDR
+postprocessing. Guided filtering~\cite{he2010} provides an efficient
+edge-aware alternative. We will compare a global gamma/highlight curve
+with guided-filter base/detail adjustment to examine the contribution of
+spatial adaptation.
+
+Learned alternatives include multi-scale exposure correction
+(MSEC)~\cite{afifi2021}, Zero-DCE's image-dependent curves~\cite{guo2020},
+and region-aware Exposure-slot~\cite{jung2025}. We select official
+pretrained Exposure-slot, applied frame by frame without fine-tuning.
+Our SAM 3 evaluation will test whether enhancement benefits segmentation.
+
+\subsection{Reflection removal}
+Single-image reflection removal separates a desired transmission layer
+from an overlapping reflection. The approximate model $I=T+R$ is
+underdetermined, requiring assumptions or learned priors. Li and
+Brown~\cite{li2014relative} distinguish layers through relative smoothness,
+using different gradient distributions. We select this classical method
+for its interpretable assumption that the desired scene is sharper than
+the reflection; sharp reflections or blurred road objects may violate it.
+
+Our learned comparator is the Reversible Decoupling Network
+(RDNet)~\cite{zhao2025rdnet}. Its reversible encoder preserves feature
+information while separating transmission and reflection representations,
+and a transmission-rate-aware prompt generator adapts feature processing.
+We will use a released pretrained checkpoint without retraining. Both
+reflection methods will operate frame by frame, so temporal consistency
+and generalization to nighttime windshield footage must be assessed.
+
+\subsection{Downstream segmentation with SAM 3}
+SAM 3~\cite{carion2025sam3} supports promptable concept segmentation:
+short text phrases or visual exemplars specify the instances to detect
+and segment. Its text-prompt interface permits a repeatable comparison
+without manually placing a point or box on each test object. We will use
+the image model on sampled video frames, keeping the checkpoint,
+preprocessing, and prompts identical across enhancement branches.
+
+\section{Artifacts and Data Collection}
+\subsection{Self-collected nighttime windshield videos}
+We plan to collect 12--16 short SDR clips of approximately 10\,s, using a
+fixed smartphone view through a vehicle's front windshield. The collection
+will cover weak and strong interior reflections, darker road users,
+localized bright sources, intersections with traffic lights, and examples
+with little corruption. Camera/object motion and near/distant objects will
+be represented. Clips will be grouped by recording session; approximately
+one third of sessions will be used for development and the remainder for
+testing. Neighboring clips from one drive will stay in the same split.
+
+We will sample approximately one frame per second, targeting 120--160
+annotated frames. Before running enhancement comparisons, we will label
+all visible instances of the three target classes with masks, class labels,
+and enclosing boxes, including frames with no target instances. Each
+traffic-light mask will cover the visible signal housing, excluding its
+support pole and surrounding glow. Visible portions of occluded or
+truncated objects will be annotated; only unresolvable regions will receive
+fixed ignore labels shared by all methods. Both members will cross-check
+annotations using the source frames and neighboring video context.
+SAM 3 predictions will not serve as ground truth.
+
+We will report frames, independent sessions, per-class instances, and
+ignored instances for each split. Traffic lights and pedestrians will be
+sought across multiple sessions; class support will be checked before
+freezing the split.
+
+\begin{figure}[t]
+\centering
+\includegraphics[height=1.45in]{figures/source_040s.png}\hspace{0.12in}%
+\includegraphics[height=1.45in]{figures/source_090s.png}
+\caption{Existing through-glass night footage near 40\,s and 90\,s,
+shown as fixed SDR previews. These illustrate bright sources and
+reflections; they are not enhancement results or the planned annotated
+windshield benchmark.}
+\label{fig:sample}
+\end{figure}
+
+\subsection{Existing material and public datasets}
+The available \texttt{IMG\_0535.MOV} clip illustrates nighttime
+through-glass artifacts (Fig.~\ref{fig:sample}). It is approximately
+216.6\,s long with HLG/BT.2020 and Dolby Vision metadata. It will remain
+an auxiliary HDR-derived demonstration, evaluated separately from the new
+native-SDR windshield data.
+
+For an external road-scene check, we plan to use a fixed nighttime subset
+of BDD100K~\cite{yu2020bdd100k}, whose detection labels include the three
+target categories and whose metadata identifies nighttime images. We will
+record the release and sample IDs, use training images only for any
+development checks, and reserve a validation subset for final evaluation.
+Because detection boxes alone do not provide instance masks, this subset
+will support box-AP evaluation only. It is an external night-driving check,
+not a benchmark of measured windshield-reflection severity.
+
+A small MSEC subset will provide an auxiliary exposure-reference check.
+For reflection fidelity, controlled mixtures of clean backgrounds and
+separate blurred reflection layers will provide known references. Synthetic
+layers, backgrounds, and their variants will stay within one split.
+PSNR/SSIM on these aligned pairs will remain separate from the main
+segmentation experiment on real videos. Dataset access, licenses, and
+model-checkpoint compatibility will be verified before evaluation.
+
+\section{Proposed Approach}
+\subsection{Shared preprocessing and experimental branches}
+We will orient and normalize each source once, retaining full-range RGB
+working frames with a common aspect ratio and resolution across methods.
+The long edge will be no larger than 1280 pixels; SAM 3's required internal
+resize will be identical in every branch. Native SDR will use BT.709; the
+HDR demonstration will use a fixed, validated HLG-to-SDR conversion with
+its Dolby Vision handling documented. The original control is the common
+normalized input without enhancement. Metrics will use frames before lossy
+encoding, and predicted masks will be mapped back to the annotation grid.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\fontsize{9}{10}\selectfont,
+ box/.style={draw,align=center,minimum height=7mm,text width=73mm},
+ arr/.style={-{Stealth[length=2mm]},thick},node distance=3mm]
+\node[box] (input) {Nighttime windshield videos\\Session split + manual instance masks};
+\node[box,below=of input] (norm) {Shared orientation / color / resolution};
+\node[box,below=of norm] (branches) {Original \quad Exposure only \quad Reflection only\\Selected E and R: both composition orders};
+\node[box,below=of branches] (sam) {Frozen SAM 3 image model\\Fixed prompts: car / person / traffic light};
+\node[box,below=of sam] (eval) {Predicted masks vs. manual ground truth\\Mask mAP + per-class AP / precision / recall};
+\draw[arr] (input)--(norm);\draw[arr] (norm)--(branches);
+\draw[arr] (branches)--(sam);\draw[arr] (sam)--(eval);
+\end{tikzpicture}
+\caption{The same downstream segmenter evaluates every branch. E denotes
+exposure adjustment and R reflection removal. Quality and runtime are
+secondary diagnostics.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Exposure methods and adaptation}
+\textbf{A: global tone adjustment.} For display-encoded RGB in $[0,1]$,
+let $Y=0.2126R+0.7152G+0.0722B$ and $z=Y^\gamma$. We will use
+\begin{equation}
+S(z)=\begin{cases}
+z,&z\leq k,\\
+z-a(1-k)u^2(1-u),&z>k,
+\end{cases}\quad u=\frac{z-k}{1-k}.
+\end{equation}
+For $0<k<1$ and $0\leq a\leq2$, this monotone curve preserves black and
+white endpoints. RGB is scaled by $S(Y^\gamma)/Y$ with a near-black guard.
+The curve redistributes highlight levels rather than reconstructing
+clipped detail; its slope at white is $1+a$, which may amplify banding.
+
+\textbf{B: local base/detail adjustment.} A self-guided filter produces a
+base $B$ from $Y$, constrained to $[0,1]$. We apply the same curve and
+reconstruct luma as
+\begin{equation}
+B'=S(B^\gamma),\qquad
+Y'=\frac{(Y+\epsilon)(B'+\epsilon)}{B+\epsilon}-\epsilon.
+\end{equation}
+RGB is rescaled using $Y'/Y$ with the same guard. This retains relative
+detail without adding sharpening, but may change absolute contrast.
+We will start with radius 16, filter regularization $10^{-3}$, and
+$\epsilon=10^{-6}$. Both A and B receive the same nine development
+candidates: $\gamma\in\{0.85,1,1.15\}$, $a\in\{0,1,2\}$, $k=0.75$.
+
+\textbf{Learned comparator.} Exposure-slot will use a pinned official
+implementation, initially with the MSEC two-level checkpoint and its
+prescribed normalization and padding. It will remain frozen.
+The engineering adaptation is the combination of
+bidirectional gamma, an endpoint-preserving highlight curve, and optional
+local base/detail processing. Identity and gamma-only ($a=0$) ablations
+will test whether the additional curve benefits downstream segmentation.
+
+\subsection{Reflection methods and adaptation}
+The classical Li--Brown method will estimate transmission using its
+relative-smoothness optimization; RDNet will use a released pretrained
+checkpoint with the prescribed preprocessing. Both will process identical
+frames. To limit removal of faint road details, we will also test a
+conservative residual-strength adaptation:
+\begin{equation}
+I_R=(1-\lambda)I+\lambda\widehat T,
+\qquad\lambda\in\{0,0.5,1\},
+\end{equation}
+where $\widehat T$ is the estimated transmission in the common RGB space.
+$\lambda=1$ retains the full method and $\lambda=0$ is the original
+control. The same candidates will be available to both reflection methods;
+this is an engineering adaptation, not a new layer-separation algorithm.
+We will compare the full and selected strengths on held-out data.
+
+\subsection{Frozen SAM 3 and development protocol}
+We will pin the SAM 3 checkpoint and implementation and run independent
+image inference for each sampled frame. The three fixed text prompts
+produce class-associated masks and confidence scores. There will be no
+test-specific points, ground-truth box prompts, prompt edits, or manual
+corrections to predictions. All branches will share SAM 3's resolution,
+precision, score handling, and duplicate-removal settings.
+
+Enhancement parameters will be selected using development mask mAP, then
+frozen. One exposure method E and one reflection method R will be selected
+for the integration comparison in Table~\ref{tab:branches}. Their
+parameters will remain fixed in both composition orders. A shared
+confidence threshold for precision/recall will be selected on original
+development frames and applied unchanged to every branch. AP will use
+ranked scores with the same low candidate-retention cutoff throughout,
+rather than the precision/recall operating threshold.
+
+\begin{table}[t]
+\centering
+\caption{Every row is evaluated by the same frozen SAM 3.}
+\label{tab:branches}
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Comparison & Input to downstream segmentation \\
+\midrule
+Original & Common normalized frame $I$ \\
+Exposure only & A$(I)$, B$(I)$, Exposure-slot$(I)$ \\
+Reflection only & Li--Brown$(I)$, RDNet$(I)$ \\
+Combined & E$(\mathrm{R}(I))$ and R$(\mathrm{E}(I))$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Downstream accuracy and diagnostics}
+\textbf{Primary segmentation metric.} For predicted mask $P$ and
+ground-truth mask $G$, intersection over union is
+\begin{equation}
+\operatorname{IoU}(P,G)=\frac{|P\cap G|}{|P\cup G|}.
+\end{equation}
+We will report mask mAP averaged across the three classes and IoU
+thresholds $0.50,0.55,\ldots,0.95$, plus mask AP at IoU 0.50 (AP50).
+Predictions will be matched one-to-one to ground truth within class.
+Missed instances, duplicate predictions, and false positives will enter
+the evaluation; masks will not be scored only on successful detections.
+Per-class AP and AP50 will be reported, highlighting traffic lights.
+
+\textbf{Operating-point accuracy.} At mask IoU 0.50 and the fixed score
+threshold, we will report precision $TP/(TP+FP)$, recall $TP/(TP+FN)$,
+and their harmonic mean F1. These quantify segmentation-task correctness
+without a background-dominated pixel-accuracy score. Pooled held-out
+results will be accompanied by per-session counts and paired differences,
+with unsupported class/session metrics marked NA. The key comparison is
+$\Delta\mathrm{mAP}=\mathrm{mAP}_{\mathrm{processed}}-
+\mathrm{mAP}_{\mathrm{original}}$ on the same frames. BDD100K box AP will
+be reported separately and will not be mixed with mask AP.
+
+\textbf{Secondary diagnostics.} We will assess appearance with
+NIQE~\cite{mittal2013}, videos, and crops. PSNR/SSIM will be used
+only where aligned clean references exist. Stable-background ROI luma
+variation will diagnose flicker only in eligible static scenes. Runtime
+will separately report enhancement, SAM 3 inference, and their combined
+cost after warm-up, with device, precision, resolution, and CUDA
+synchronization documented. No quality score will substitute for the
+downstream accuracy comparison.
+
+\section{Discussion}
+The main risks are distant traffic lights occupying few pixels, clipped
+highlights, ambiguous boundaries, and domain shift to nighttime footage.
+SAM 3 may miss instances even when an image appears clearer. Reflection
+removal can erase genuine object features, and exposure correction can
+amplify noise or change colors. The composition order may matter because
+each module changes the next module's input distribution. We will inspect
+newly recovered objects, newly missed objects, false masks, and boundary
+errors, including cases where visual quality and mask AP disagree.
+
+Dense annotation and pretrained-model inference are practical constraints.
+We will first verify checkpoint access and a small annotated development
+pilot, then freeze the collection and scoring protocol. If distant
+objects have unresolvable contours, the shared annotation rules will
+document them rather than inventing exact masks. Limited sessions will
+support descriptive results, not broad claims about driving performance.
+Per-frame inference does not demonstrate tracking accuracy or real-time
+operation; traffic-light state recognition would require a separate
+validated experiment.
+
+Deliverables include annotations and split manifests, reproducible
+configurations, enhanced videos, segmentation overlays, accuracy and
+runtime tables, and failure analyses. We will report improvements,
+unchanged results, and accuracy losses.
+
+\bibliographystyle{IEEEbib}
+\bibliography{references}
+\end{document}
