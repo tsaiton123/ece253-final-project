@@ -28,9 +28,11 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 
 [個人工作區](yun_tong/README.md) 將曝光程式與實驗 notebook 放在 `yun_tong/`，共用的資料、`sam3_baseline/`、`evaluation/` 與 LaTeX 留在根目錄。
 
-目前請先用 [標註規則](evaluation/ANNOTATION_PROTOCOL.md) 試標 [五張道路圖片](data/pilots/road_pilot_001/images/)，類別是 `car`、`person`、`traffic light`。05 會建立可匯入標註工具的本機 ZIP。五張均為待審核的 development candidates，暫時歸為同一 session；沒有 held-out test，也不保證三類皆有可用實例。
+目前請先用 [標註規則](evaluation/ANNOTATION_PROTOCOL.md) 試標 [五張道路圖片](data/pilots/road_pilot_001/images/)，類別是 `car`、`building`、`traffic light`。05 會建立可匯入標註工具的本機 ZIP。五張均為待審核的 development candidates，暫時歸為同一 session；沒有 held-out test，也不保證三類皆有可用實例。
 
 05 只需 `.[notebooks]` 依賴，不需要模型、GPU 或 Hugging Face 登入。它會驗證圖片與標註狀態；mask AP evaluator 尚待 M1.3 實作。原有 01–04 的用途與執行結果保持不變。
+
+2026-11-11 類別修訂：依使用者確認的素材內容，以 building 替換 person，正式比較固定使用 `car / building / traffic light`。建築採逐棟可見輪廓的自訂 instance 規則；目前圖片包不變，CVAT 類別與全圖審核需依新規則更新。舊示範中的 person 預測保留為歷史結果，不會改名成 building。
 
 ## 安裝與重跑 notebook
 
@@ -70,7 +72,7 @@ python scripts/execute_demo_notebooks.py
 
 ## 固定的研究 baseline
 
-與功能探索 notebook 分開，baseline 固定提示詞 `car`、`person`、`traffic light`，逐幀獨立分割、不使用人工點框或 tracking：
+與功能探索 notebook 分開，baseline 固定提示詞 `car`、`building`、`traffic light`，逐幀獨立分割、不使用人工點框或 tracking：
 
 ```bash
 python -m sam3_baseline run \

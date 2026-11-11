@@ -13,7 +13,9 @@
   ],
   "selection_method": "Visual source inspection, without SAM predictions; candidate labels remain unreviewed",
   "excluded_from_initial_batch": {
-    "IMG_6076.MOV": "Strong motion blur in inspected pedestrian views; keep for later ambiguity review"
+    "IMG_6076.MOV": "Strong motion blur in inspected views; keep for later image-quality review. No person labels are inferred."
   },
-  "status": "awaiting_human_annotation"
+  "status": "awaiting_human_annotation",
+  "label_schema": "road_car_building_traffic_light_v2",
+  "category_revision_reason": "User reports no usable people in current videos; replace person with building before annotation/evaluation."
 }

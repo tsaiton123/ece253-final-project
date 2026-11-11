@@ -12,6 +12,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sam3_baseline.media import load_frames
+from sam3_baseline.categories import CATEGORIES, LABEL_SCHEMA, PROMPTS
 
 
 def main():
@@ -34,6 +35,12 @@ def main():
     batch = ROOT / "data/pilots/road_pilot_001"
     task = json.loads((batch / "task.json").read_text())
     review = json.loads((batch / "review.json").read_text())
+    config = json.loads((ROOT / "configs/baseline.json").read_text())
+    pilot = json.loads((ROOT / "yun_tong/configs/pilot.json").read_text())
+    assert task["label_schema"] == config["label_schema"] == pilot["label_schema"] == LABEL_SCHEMA
+    assert task["categories"] == CATEGORIES
+    assert config["prompts"] == pilot["categories"] == PROMPTS
+    assert [r["name"] for r in json.loads((batch / "cvat_labels.json").read_text())] == PROMPTS
     assert task["split"] == "development" and task["input_group"] == "hdr_derived"
     assert len(task["images"]) == 5 and task["contains_ground_truth"] is False
     names = {row["file_name"] for row in task["images"]}

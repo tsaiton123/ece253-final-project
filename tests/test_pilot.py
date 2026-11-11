@@ -121,7 +121,7 @@ class PilotTests(unittest.TestCase):
         task, _ = self.batch_and_coco(empty=False)
         self.reviewed(task, has_instance=True)
         result = self.check()
-        self.assertEqual(result["category_counts"], {"car": 1, "person": 0, "traffic light": 0})
+        self.assertEqual(result["category_counts"], {"car": 1, "building": 0, "traffic light": 0})
         self.assertEqual(result["reviewed_images"], 2)
 
     def test_box_only_and_rle_are_explicitly_rejected(self):
@@ -133,6 +133,23 @@ class PilotTests(unittest.TestCase):
                 write_json(self.batch / "annotations.coco.json", coco)
                 with self.assertRaises(PilotError):
                     self.check()
+
+    def test_building_export_accepted_but_person_export_not_relabelled(self):
+        task, coco = self.batch_and_coco(empty=False)
+        self.reviewed(task, has_instance=True)
+        coco["annotations"][0]["category_id"] = 2
+        write_json(self.batch / "annotations.coco.json", coco)
+        self.assertEqual(self.check()["category_counts"]["building"], 1)
+        # An old category ID alone must not be interpreted as a building.
+        coco["categories"] = [{"id": 1, "name": "car"}, {"id": 2, "name": "person"},
+                              {"id": 3, "name": "traffic light"}]
+        write_json(self.batch / "annotations.coco.json", coco)
+        with self.assertRaisesRegex(PilotError, "categories"):
+            self.check()
+        task.pop("label_schema")
+        write_json(self.batch / "task.json", task)
+        with self.assertRaisesRegex(PilotError, "old/different"):
+            self.check()
 
     def test_wrong_shape_grid_or_nonfinite_polygon_is_rejected(self):
         task, coco = self.batch_and_coco(empty=False)

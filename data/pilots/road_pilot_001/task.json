@@ -123,7 +123,7 @@
     },
     {
       "id": 2,
-      "name": "person"
+      "name": "building"
     },
     {
       "id": 3,
@@ -133,5 +133,6 @@
   "contains_ground_truth": false,
   "metrics": null,
   "input_group": "hdr_derived",
-  "timestamp_semantics": "FFmpeg sampling-grid time, not an exact original decoded frame PTS."
+  "timestamp_semantics": "FFmpeg sampling-grid time, not an exact original decoded frame PTS.",
+  "label_schema": "road_car_building_traffic_light_v2"
 }

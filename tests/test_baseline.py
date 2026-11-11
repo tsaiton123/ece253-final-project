@@ -69,7 +69,7 @@ class PredictionTests(unittest.TestCase):
             predictions = [{"mask": mask, "score": 0.2 + 0.6 * i, "category_id": 1,
                             "prompt": "car", "box_xyxy": [0, 0, 15, 10]} for i, mask in enumerate(masks)]
             rows = save_predictions(path, predictions, 12, 18)
-            loaded = load_predictions(path, ["car", "person", "traffic light"])
+            loaded = load_predictions(path, ["car", "building", "traffic light"])
             self.assertEqual(len(rows), 2)
             for original, restored in zip(predictions, loaded):
                 np.testing.assert_array_equal(original["mask"], restored["mask"])
@@ -79,7 +79,7 @@ class PredictionTests(unittest.TestCase):
             preview = overlay(source, loaded, 0.5, "TEST ONLY")
             np.testing.assert_array_equal(before, np.array(source))
             self.assertEqual(preview.size, source.size)
-            self.assertEqual(len(load_predictions(path, ["car", "person", "traffic light"])), 2)
+            self.assertEqual(len(load_predictions(path, ["car", "building", "traffic light"])), 2)
 
     def test_config_preserves_low_score_candidates(self):
         config = read_json(ROOT / "configs/baseline.json")
@@ -92,6 +92,12 @@ class PredictionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(BaselineError, "no substitute"):
                 check_model_files(Path(tmp))
+
+    def test_previous_person_baseline_requires_explicit_migration(self):
+        config = read_json(ROOT / "configs/baseline.json")
+        config["prompts"] = ["car", "person", "traffic light"]
+        with self.assertRaisesRegex(BaselineError, "prompts"):
+            validate_config(config)
 
     @unittest.skipUnless(importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"), "inference packages not installed")
     def test_real_hf_postprocessor_coordinate_grid_and_empty_predictions(self):

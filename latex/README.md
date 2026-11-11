@@ -1,6 +1,8 @@
 # SAM 3 修訂版 project proposal
 
-本資料夾採用 2026-11-06 的 SAM 3 修訂版，已包含 Yun-Tong 的曝光方法與 Gary 的傳統／RDNet 去反光方法。內容為研究計畫，沒有把尚未完成的實驗寫成結果。
+本資料夾採用 SAM 3 修訂版，已包含 Yun-Tong 的曝光方法與 Gary 的傳統／RDNet 去反光方法。2026-11-11 依目前素材將研究類別改為 `car`、`building`、`traffic light`，補上逐棟標註規則，並將 BDD100K 外部偵測檢查限定為 car／traffic light。內容為研究計畫，沒有把尚未完成的實驗寫成結果。
+
+類別差異依據：[BDD100K detection 配置](https://github.com/bdd100k/bdd100k/blob/master/bdd100k/configs/det.toml)、[官方 segmentation 標籤定義](https://github.com/bdd100k/bdd100k/blob/master/bdd100k/label/label.py)。後者的 building 不區分單棟 instances，不能直接替代本專案逐棟 GT。
 
 - `main.tex`：編譯入口。
 - `references.bib`：引用文獻。

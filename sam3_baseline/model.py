@@ -8,10 +8,10 @@ from types import SimpleNamespace
 import numpy as np
 
 from .common import BaselineError, environment, read_json, sha256, write_json
+from .categories import LABEL_SCHEMA, PROMPTS
 
 MODEL_ID = "facebook/sam3"
 MODEL_REVISION = "3c879f39826c281e95690f02c7821c4de09afae7"
-PROMPTS = ["car", "person", "traffic light"]
 
 
 def normalized_arrays(result: dict, height: int, width: int):
@@ -60,6 +60,8 @@ def validate_config(config: dict) -> None:
         raise BaselineError("This baseline pins facebook/sam3 and its recorded revision")
     if config.get("prompts") != PROMPTS:
         raise BaselineError(f"Baseline prompts must remain {PROMPTS}")
+    if config.get("label_schema") != LABEL_SCHEMA:
+        raise BaselineError(f"Baseline label schema must be {LABEL_SCHEMA}")
     for key in ("candidate_threshold", "mask_threshold", "display_threshold"):
         value = config.get(key)
         if not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 1:

@@ -11,9 +11,8 @@ import zipfile
 
 from sam3_baseline.common import sha256
 from sam3_baseline.media import load_frames
+from sam3_baseline.categories import CATEGORIES, LABEL_SCHEMA
 
-CATEGORIES = [{"id": 1, "name": "car"}, {"id": 2, "name": "person"},
-              {"id": 3, "name": "traffic light"}]
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -125,7 +124,8 @@ def prepare_batch(root, clip_ids, output, count=5, allow_demo=False):
                        "input_group": entry["manifest"].get("input_group", "unknown"),
                        "working_color": entry["manifest"].get("working_color"),
                        "color_conversion": entry["manifest"].get("conversion", {})})
-    task = {"schema_version": 1, "kind": "format_practice" if practice else "road_development_pilot",
+    task = {"schema_version": 1, "label_schema": LABEL_SCHEMA,
+            "kind": "format_practice" if practice else "road_development_pilot",
             "split": split, "scene_type": scene, "input_group": next(iter(input_groups)),
             "selection": "uniform candidates from the selected prepared clips; human representativeness review required",
             "images": images, "categories": CATEGORIES,
@@ -142,7 +142,7 @@ def prepare_batch(root, clip_ids, output, count=5, allow_demo=False):
     (output / "README.txt").write_text(
         f'Batch kind: {task["kind"]}\n'
         "No ground truth has been created. All images are pending human review.\n"
-        "Import images.zip in the annotation tool, configure car/person/traffic light, and draw instance polygons.\n"
+        "Import images.zip in the annotation tool, configure car/building/traffic light, and draw instance polygons.\n"
         "Export COCO instances JSON as annotations.coco.json. Update review.json for each image.\n"
         "Statuses: pending / annotated / empty / needs_review. Fill reviewed_by after checking the image.\n"
         "This pilot checks polygons only. RLE/crowd/ignore require later decoder and scoring support.\n"
@@ -158,6 +158,8 @@ def check_annotations(batch_dir, annotations_path, review_path=None):
     """
     batch_dir = Path(batch_dir)
     task = read_json(batch_dir / "task.json")
+    if task.get("label_schema") != LABEL_SCHEMA or task.get("categories") != CATEGORIES:
+        raise PilotError("Batch uses an old/different label schema; review its labels before migration")
     review = read_json(review_path or batch_dir / "review.json")
     coco = read_json(annotations_path)
     if not isinstance(coco, dict) or any(not isinstance(coco.get(key), list)
@@ -179,7 +181,7 @@ def check_annotations(batch_dir, annotations_path, review_path=None):
     categories = coco.get("categories", [])
     cat_by_id = {row["id"]: row["name"] for row in categories}
     if len(cat_by_id) != len(categories) or sorted(cat_by_id.values()) != sorted(c["name"] for c in CATEGORIES):
-        raise PilotError("COCO categories must be exactly car, person, traffic light")
+        raise PilotError("COCO categories must be exactly car, building, traffic light")
     images = coco.get("images", [])
     image_by_id = {row["id"]: row for row in images}
     names = [row["file_name"] for row in images]

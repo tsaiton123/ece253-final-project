@@ -1,10 +1,12 @@
-# M1 第一批標註規則 v0.1
+# M1 第一批標註規則 v0.2
 
 狀態：2026-11-11 的初始規則，先用五張 development images 試標並由 Yun-Tong／Gary 交叉確認。規則調整後須對整批重查，不能因某個模型的結果好壞而個別改答案。
 
+2026-11-11 修訂：使用者確認目前影片沒有可用的行人，將研究類別改為 `car`、`building`、`traffic light`，schema 為 `road_car_building_traffic_light_v2`。這是正式比較前的資料範圍調整，不是根據模型成績挑選類別。五張圖片與座標保持不變，標註與固定 SAM 3 prompts 一起更新。
+
 ## 標註目標與座標
 
-- 每個可見 instance 建立獨立 polygon 與 class。只標 `car`、`person`、`traffic light`。
+- 每個可見 instance 建立獨立 polygon 與 class。只標 `car`、`building`、`traffic light`。
 - 在工作影格原本的 720×1280 像素座標上標註；左上是 `(0,0)`。縮放檢視可以，匯出圖片尺寸不能改變。
 - 一張圖裡的兩輛車是兩個 instance。跨幀 tracking ID 不在這次任務內。
 - 可以參考原始高解析度影片與相鄰影格來判斷，但 polygon 必須對齊指定工作影格。
@@ -15,7 +17,7 @@
 | 類別 | 本 pilot 的約定 |
 |---|---|
 | car | 乘用車、SUV、小型廂車；停放車也標註。巴士、大型貨車、機車不直接歸入 car，疑義先記 needs_review。 |
-| person | 可辨識的真人可見部分；不要把柱子、座椅、車內遮擋物或玻璃上的模糊光影當人。 |
+| building | 每棟可辨識的實體建築為一個 instance，標可見外牆、屋頂及其窗戶／門面；不按窗戶、樓層或店家招牌分成不同棟。排除天空、樹木、車輛、獨立招牌、圍牆、橋梁與車內反射影像。 |
 | traffic light | 控制道路通行的號誌燈體／外殼；不含支撐桿、周圍光暈、車尾燈、路燈或招牌。此階段不標紅黃綠燈色。 |
 
 ## 輪廓與困難區域
@@ -23,10 +25,19 @@
 1. 沿物件可見邊界畫 polygon，不用 bounding box 代替 mask。框可由 mask 推算。
 2. 被遮擋或超出畫面的部分不補畫；分離的可見區域要維持同一 instance 關係。
 3. 不因為影像很暗就漏掉仍可辨識的目標，也不猜測無法分辨的物件或輪廓。
-4. 遇到小到無法判斷的號誌、重度模糊行人、反光中的疑似物件，將整張 review 狀態設為 `needs_review`，在 notes 寫清位置與疑點。
+4. 遇到小到無法判斷的號誌、無法區分的連棟建築、反光中的疑似物件，將整張 review 狀態設為 `needs_review`，在 notes 寫清位置與疑點。
 5. Proposal 的 ignore-region 規則仍需在 M1.3 評分器實作。現階段有待處理 ignore 區域的影格不能通過批次審核，更不能直接當成「沒有物件」。
 
 先以原圖標註，再檢查 SAM 3 的預測；本工具不產生預測草稿，不把 SAM 3 的輸出複製為 GT。
+
+## 建築的 instance 約定
+
+- 同一棟的不同立面、窗戶與附著門面維持同一 instance；可分辨為不同棟的建築要分開。
+- 同一排商店不能只按品牌或招牌數量拆分；依可辨識的建築結構邊界判斷。不能確定時先 `needs_review`，不要把整條街任意合成一個物件。
+- 樹木或車輛遮住的部分不補畫，也不把它們包進建築 mask。可見部分被切成數塊時，需以多個 polygons 表示同一 instance；匯出應是一筆 annotation 的 segmentation 清單，不是多棟建築。尚未確定工具操作時先留待複查。
+- 不要用第二個 polygon 當作「挖洞」；COCO polygon 清單表示區域的聯集。這階段遇到需要複雜孔洞的輪廓先標記 `needs_review`，待補齊 mask/RLE 支援或確認可用 polygons 正確表示。
+- 這是本專案自訂的建築 instance 規則。建築在部分公共資料集是 semantic 類別，不能直接拿其語意區域當成本專案的逐棟 GT。
+- 沒有建築的高速公路影格仍保留，檢查其他目標並保留建築的負例。三類 AP 分開報告；沒有該類 GT 的 split 指標記 NA。
 
 ## 狀態與交付
 
@@ -39,7 +50,9 @@
 
 每張圖填 `reviewed_by`，必要時填 `notes`。空的 COCO annotations 清單不等於所有影格都已確認無物件。
 
-本次使用 **COCO instances 的 polygon segmentation**。匯出的 categories 名稱必須精確為 `car`、`person`、`traffic light`；工具依名稱對應，不要求標註工具產生相同的 category IDs。圖片檔名須與 batch 清單一致。
+本次使用 **COCO instances 的 polygon segmentation**。匯出的 categories 名稱必須精確為 `car`、`building`、`traffic light`；工具依名稱對應，不要求標註工具產生相同的 category IDs。圖片檔名須與 batch 清單一致。
+
+舊版 person 任務／COCO 匯出不會自動轉為 building。若已開始標註，保留原始匯出，重新核對類別與每張圖片；不能只改既有 person masks 的名稱或直接沿用舊版審核狀態。尚未畫任何 person 物件的 CVAT 任務可將空類別改為 building；保留已畫好的 car／traffic light，補標建築後再重新審核全圖。
 
 檢查器驗證圖片 hashes、尺寸、類別、非空合法座標、image/annotation IDs 與人工審核狀態；不驗證語意正確性，不計算 IoU/AP。缺乏某一類別實例時，後續該類指標應標 NA，不能宣稱已測得該類準確率。
 
