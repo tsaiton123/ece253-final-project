@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "clips": [
+    {
+      "clip_id": "helicopter_demo_40s",
+      "session_id": "helicopter_demo_01",
+      "scene_type": "helicopter_demo",
+      "split": "demo",
+      "prepared_dir": "data/sample_clip"
+    },
+    {
+      "clip_id": "img6078_08s",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/prepared/img6078_08s",
+      "input_group": "hdr_derived",
+      "selection_reason": "Street scene and small distant vehicles",
+      "session_assignment": "conservative grouping of nearby recording times; independence not established"
+    },
+    {
+      "clip_id": "img6078_27s",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/prepared/img6078_27s",
+      "input_group": "hdr_derived",
+      "selection_reason": "Intersection traffic lights and highlight bloom",
+      "session_assignment": "conservative grouping of nearby recording times; independence not established"
+    },
+    {
+      "clip_id": "img6079_41s",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/prepared/img6079_41s",
+      "input_group": "hdr_derived",
+      "selection_reason": "Highway vehicles with dark surrounding areas",
+      "session_assignment": "conservative grouping of nearby recording times; independence not established"
+    },
+    {
+      "clip_id": "img6080_16s",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/prepared/img6080_16s",
+      "input_group": "hdr_derived",
+      "selection_reason": "Several vehicles and bright headlights",
+      "session_assignment": "conservative grouping of nearby recording times; independence not established"
+    },
+    {
+      "clip_id": "img6088_04s",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/prepared/img6088_04s",
+      "input_group": "hdr_derived",
+      "selection_reason": "Parking-lot vehicle and strong windshield reflection",
+      "session_assignment": "conservative grouping of nearby recording times; independence not established"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Yun-Tong 的曝光工作區
+
+個人曝光程式與實驗 notebook 放在這裡。共用的 `sam3_baseline/`、`evaluation/`、資料與 LaTeX 保持在 repo 根目錄；現有 SAM 3 notebook 01–04 保留在根目錄的 `notebooks/`。
+
+## 現在先做什麼
+
+開啟 [05_dataset_review.ipynb](notebooks/05_dataset_review.ipynb)，查看第一批五張道路候選影格及人工審核狀態。這份 notebook **只需 CPU，不載入 SAM 3 或 Exposure-slot**。
+
+2026-11-11：已檢視使用者新增的五段 MOV。從 IMG_6078、IMG_6079、IMG_6080、IMG_6088 選出五張工作影格；IMG_6076 的受檢視行人畫面動態模糊較重，留待之後複查。五張都尚未標註，也尚未建立有效的行人類別支持量。
+
+原片均為 HLG／BT.2020、Dolby Vision 8.4 base layer，經既有固定 Hable 流程轉為 720×1280 SDR 工作影格，列為 **hdr_derived development pilot**。這批不能冒稱 proposal 預定的新拍 native-SDR 測試資料。
+
+拍攝時間接近，暫時保守歸入同一個 `night_drive_dev_01`，沒有從這批影格隨機切出 test set。後續須用獨立拍攝 session 建立 held-out test。
+
+## 第一批人工標註
+
+1. 閱讀 [標註規則](../evaluation/ANNOTATION_PROTOCOL.md)。
+2. 圖片在 [`data/pilots/road_pilot_001/images/`](../data/pilots/road_pilot_001/images/)。本機另已產生同一資料夾上層的 `images.zip`，可直接匯入標註工具；ZIP 不進 Git。
+3. 設定三個類別 `car`、`person`、`traffic light`；本次先用 polygon 標註每個可見物件。
+4. 將 COCO instances JSON 保存為 `data/annotations/road_pilot_001/annotations.coco.json`。
+5. 在 [`review.json`](../data/pilots/road_pilot_001/review.json) 對每張圖填寫 `annotated`／`empty`／`needs_review` 與 `reviewed_by`。不能把未查看的圖標成 empty。
+6. 執行下方檢查；你與 Gary 再交叉確認輪廓與類別。
+
+在 repo 根目錄、啟用專案環境後：
+
+```bash
+python -m evaluation.pilot check \
+  --batch data/pilots/road_pilot_001 \
+  --annotations data/annotations/road_pilot_001/annotations.coco.json
+```
+
+目前檢查是 **polygon 格式與人工審核完整性**，不計算 AP，也不能自動判斷畫的輪廓是否正確。RLE masks、crowd 與 ignore 區域尚未接上 decoder／評分器，遇到時明確拒絕；需要這些格式時先補支援，再擴大標註，避免默默把不支援的資料當背景。
+
+## 工作區結構與狀態
+
+| 位置 | 用途／狀態 |
+|---|---|
+| `notebooks/05_dataset_review.ipynb` | 已建立並執行：資料來源、五張候選圖、標註狀態、下一步 |
+| `exposure/` | 曝光方法的程式位置；A／B／Exposure-slot 尚未實作 |
+| `configs/pilot.json` | 五張試標 → 20–30 張 development pilot 的規則 |
+| `configs/initial_batch.json` | 本批影格選擇與排除原因 |
+| `configs/exposure_plan.json` | Proposal 的參數規劃，不是已選出的最佳參數 |
+| `../evaluation/` | 兩人共用的資料與標註檢查；mask AP 評分留待 M1.3 |
+| `../outputs/yun_tong/` | 本機檢查圖、HTML、實驗輸出，Git 忽略 |
+
+接下來的 notebook 規劃為 06 classical exposure、07 Exposure-slot、08 exposure evaluation；目前未用空白 notebook 假裝已完成這三項。
+
+## 共用環境與模型
+
+從 repo 根目錄啟動 Jupyter：
+
+```bash
+jupyter lab yun_tong/notebooks
+```
+
+先沿用主 README 的共用 Python 環境與模型下載方式；05 不需要權重。曝光方法優先共用環境，只有實際發生 Exposure-slot 套件衝突時才另建環境。模型權重不複製到個人資料夾。
+
+M1 目前完成的是資料準備與審核工具；人工 GT、mask AP evaluator、正式 baseline 評分仍待完成。

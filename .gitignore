@@ -26,8 +26,10 @@ __pycache__/
 *.MOV
 *.mov
 data/raw/
+data/prepared/
 outputs/
 notebooks/html/
+yun_tong/notebooks/html/
 build/
 dist/
 *.zip

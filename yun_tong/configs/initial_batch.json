@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "batch_id": "road_pilot_001",
+  "count": 5,
+  "split": "development",
+  "input_group": "hdr_derived",
+  "clip_ids": [
+    "img6078_08s",
+    "img6078_27s",
+    "img6079_41s",
+    "img6080_16s",
+    "img6088_04s"
+  ],
+  "selection_method": "Visual source inspection, without SAM predictions; candidate labels remain unreviewed",
+  "excluded_from_initial_batch": {
+    "IMG_6076.MOV": "Strong motion blur in inspected pedestrian views; keep for later ambiguity review"
+  },
+  "status": "awaiting_human_annotation"
+}

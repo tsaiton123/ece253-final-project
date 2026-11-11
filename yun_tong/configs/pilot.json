@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "initial_review_count": 5,
+  "development_pilot_target_frames": [20, 30],
+  "required_scene_type": "road_windshield",
+  "required_split": "development",
+  "categories": ["car", "person", "traffic light"],
+  "annotation_format": "COCO instances with polygons (initial pilot)",
+  "test_sessions_used_for_tuning": false,
+  "predictions_are_ground_truth": false,
+  "tracking_ids_required": false
+}

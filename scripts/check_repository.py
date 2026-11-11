@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import subprocess
 import sys
 
 import nbformat
@@ -14,8 +15,9 @@ from sam3_baseline.media import load_frames
 
 
 def main():
-    notebooks = sorted((ROOT / "notebooks").glob("0*.ipynb"))
-    assert len(notebooks) == 4, "Expected the four demonstration notebooks"
+    demos = sorted((ROOT / "notebooks").glob("0*.ipynb"))
+    assert len(demos) == 4, "Expected the four demonstration notebooks"
+    notebooks = demos + [ROOT / "yun_tong/notebooks/05_dataset_review.ipynb"]
     for path in notebooks:
         nb = nbformat.read(path, as_version=4)
         nbformat.validate(nb)
@@ -29,6 +31,22 @@ def main():
     manifest = load_frames(ROOT / "data/sample_clip")
     assert manifest["frame_count"] == 10
     assert all((row["width"], row["height"]) == (720, 1280) for row in manifest["frames"])
+    batch = ROOT / "data/pilots/road_pilot_001"
+    task = json.loads((batch / "task.json").read_text())
+    review = json.loads((batch / "review.json").read_text())
+    assert task["split"] == "development" and task["input_group"] == "hdr_derived"
+    assert len(task["images"]) == 5 and task["contains_ground_truth"] is False
+    names = {row["file_name"] for row in task["images"]}
+    assert len(names) == 5
+    assert len(review["images"]) == 5
+    assert {r["file_name"] for r in review["images"]} == names
+    assert all(r["status"] in {"pending", "annotated", "empty", "needs_review"} for r in review["images"])
+    for row in task["images"]:
+        assert Path(row["file_name"]).name == row["file_name"]
+        path = batch / "images" / row["file_name"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
+        with Image.open(path) as image:
+            assert image.size == (row["width"], row["height"]) == (720, 1280)
     tex = (ROOT / "latex/main.tex").read_text()
     for relative in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
         assert (ROOT / "latex" / relative).is_file(), relative
@@ -38,8 +56,11 @@ def main():
     for name in ["01_text", "02_visual", "03_automatic", "04_video"]:
         assert results[name]["status"] == "complete"
         assert results[name]["measured_accuracy"] is None
-    excluded = {".git", ".venv", ".cache", "outputs", "build", "__pycache__", ".ipynb_checkpoints"}
-    files = [p for p in ROOT.rglob("*") if p.is_file() and not excluded.intersection(p.relative_to(ROOT).parts)]
+    # Scan everything Git would distribute, including untracked additions.
+    # Tracked files are checked even if a later .gitignore rule matches them.
+    listing = subprocess.check_output(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT)
+    files = sorted({ROOT / name for name in listing.decode().split("\0") if name})
     secret = re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|hf_[A-Za-z0-9]{25,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)")
     for path in files:
         assert not path.is_symlink(), path
@@ -49,7 +70,7 @@ def main():
             text = path.read_text()
             assert not secret.search(text), f"Credential-like value in {path.relative_to(ROOT)}"
             assert not re.search(r"/Users/[A-Za-z0-9_.-]+/|/home/[A-Za-z0-9_.-]+/", text), f"Machine-specific path in {path.relative_to(ROOT)}"
-    print(f"PASS: {len(notebooks)} executed notebooks; 10 verified sample frames; complete LaTeX assets.")
+    print(f"PASS: {len(notebooks)} executed notebooks; 10 demo + 5 road pilot frames verified; complete LaTeX assets.")
     print(f"PASS: {len(files)} distributable files; {sum(p.stat().st_size for p in files)/1024**2:.2f} MiB; no checkpoint/original MOV/credential-like values.")
 
 

@@ -4,9 +4,9 @@
 
 Yun-Tong Tsai · Gary Weng
 
-本 repository 收錄目前的 project proposal、SAM 3 基礎流程與四種功能示範。研究目標是比較曝光調整／去反光是否改善固定 SAM 3 的下游分割；**目前完成的是 baseline 與功能示範，尚未完成 enhancement 比較、人工標註或 mAP 評估**。
+本 repository 收錄 project proposal、SAM 3 基礎流程與四種功能示範，以及 Yun-Tong 的 M1 資料準備工作區。研究目標是比較曝光調整／去反光是否改善固定 SAM 3 的下游分割；**目前完成 baseline、功能示範與五張道路影格的標註準備，尚未完成 enhancement 比較、人工標註或 mAP 評估**。
 
-現有示範素材是直升機內隔玻璃拍攝的夜景，不是 proposal 規劃中的汽車前擋風玻璃 benchmark。
+01–04 使用直升機內隔玻璃拍攝的夜景；新增 05 使用汽車前擋風玻璃道路影片。兩者都由 HDR 轉成 SDR 工作影格，不是 proposal 預定的新拍 native-SDR 主測試集。
 
 ## 先看成果
 
@@ -16,12 +16,21 @@ Yun-Tong Tsai · Gary Weng
 | [02 視覺提示分割](notebooks/02_visual_prompt_segmentation.ipynb) | 正點、框、正負點，三種選取球形建築的方式 |
 | [03 自動 mask 生成](notebooks/03_automatic_mask_generation.ipynb) | 32×32 全圖自動點網格，沒有文字類別或自動 descriptor |
 | [04 影片分割與追蹤](notebooks/04_video_segmentation_tracking.ipynb) | 首幀選兩個物件，以 temporal memory 維持跨幀 ID |
+| [05 道路資料與標註檢查](yun_tong/notebooks/05_dataset_review.ipynb) | CPU 可跑的五張道路候選圖、來源與 split、人工審核狀態 |
 | [LaTeX 原始碼](latex/main.tex) / [proposal PDF](latex/proposal.pdf) | 已加入 SAM 3 下游任務的最新版 proposal，含 Gary 的去反光方法 |
 | [追蹤影片](results/tracking.mp4) / [原始抽樣預覽](data/sample_clip/original_preview.mp4) | 同一段第 40–50 秒、1 fps 的 10 秒預覽 |
 
 notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。重複嵌入的 MP4 改成共用檔案連結；若 GitHub 不直接播放，下載 MP4 查看。
 
 ![SAM 3 tracking at four sampled times](results/tracking_contact_sheet.png)
+
+## Yun-Tong 的工作入口
+
+[個人工作區](yun_tong/README.md) 將曝光程式與實驗 notebook 放在 `yun_tong/`，共用的資料、`sam3_baseline/`、`evaluation/` 與 LaTeX 留在根目錄。
+
+目前請先用 [標註規則](evaluation/ANNOTATION_PROTOCOL.md) 試標 [五張道路圖片](data/pilots/road_pilot_001/images/)，類別是 `car`、`person`、`traffic light`。05 會建立可匯入標註工具的本機 ZIP。五張均為待審核的 development candidates，暫時歸為同一 session；沒有 held-out test，也不保證三類皆有可用實例。
+
+05 只需 `.[notebooks]` 依賴，不需要模型、GPU 或 Hugging Face 登入。它會驗證圖片與標註狀態；mask AP evaluator 尚待 M1.3 實作。原有 01–04 的用途與執行結果保持不變。
 
 ## 安裝與重跑 notebook
 
@@ -99,9 +108,9 @@ python -m unittest discover -s tests -v
 python scripts/check_repository.py
 ```
 
-13 項 baseline 測試涵蓋色彩／抽樣處理、mask 後處理、空預測、候選保存與失敗狀態；repository 檢查驗證 notebook、範例影格 hashes、LaTeX 依賴、攜帶式路徑與檔案大小。原始 notebook 的四種真實 MPS 推論已執行並保存，整理 repo 時未修改預測。
+測試涵蓋 baseline 色彩／抽樣處理、mask 後處理、空預測與失敗狀態，以及 M1 的 session split、圖片完整性、polygon 格式及人工審核狀態。Repository 檢查驗證五份 notebook、範例影格 hashes、LaTeX 依賴、攜帶式路徑與檔案大小。原始 notebook 的四種真實 MPS 推論已執行並保存。
 
-[UPLOAD_MANIFEST.md](UPLOAD_MANIFEST.md) 列出上傳與排除的項目。3.2 GiB 權重、222 MiB 原始 MOV、虛擬環境、快取、憑證、重複草稿與暫存推論檔均不收錄。
+[UPLOAD_MANIFEST.md](UPLOAD_MANIFEST.md) 列出上傳與排除的項目。3.2 GiB 權重、完整原始 MOV、虛擬環境、快取、憑證、重複草稿與暫存推論檔均不收錄。
 
 ## 來源
 

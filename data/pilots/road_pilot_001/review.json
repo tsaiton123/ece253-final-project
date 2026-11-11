@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "images": [
+    {
+      "file_name": "img6078_08s__000000.png",
+      "status": "pending",
+      "reviewed_by": "",
+      "notes": ""
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "status": "pending",
+      "reviewed_by": "",
+      "notes": ""
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "status": "pending",
+      "reviewed_by": "",
+      "notes": ""
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "status": "pending",
+      "reviewed_by": "",
+      "notes": ""
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "status": "pending",
+      "reviewed_by": "",
+      "notes": ""
+    }
+  ]
+}

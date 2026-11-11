@@ -1,0 +1,12 @@
+{
+  "status": "planned_not_implemented",
+  "input": "display-encoded BT.709 RGB float32, same working-frame grid",
+  "output": "same height/width, RGB float32 in [0,1]",
+  "classical_grid": {
+    "gamma": [0.85, 1.0, 1.15],
+    "highlight_strength": [0.0, 1.0, 2.0],
+    "highlight_knee": 0.75
+  },
+  "local_initial": {"guided_radius": 16, "guided_regularization": 0.001, "epsilon": 0.000001},
+  "learned_method": {"name": "Exposure-slot", "weights_frozen": true, "local_compatibility": "not_yet_verified"}
+}

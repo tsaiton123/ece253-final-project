@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "kind": "road_development_pilot",
+  "split": "development",
+  "scene_type": "road_windshield",
+  "selection": "Five candidates chosen by visual source inspection, one from each selected prepared clip; human label review pending.",
+  "images": [
+    {
+      "id": 1,
+      "file_name": "img6078_08s__000000.png",
+      "width": 720,
+      "height": 1280,
+      "sha256": "ad9acdd960114d9eed5a672830a7b101e0c9b783d699fa85b0b6a20a14ea1a0f",
+      "source_time_seconds": 8.0,
+      "clip_id": "img6078_08s",
+      "session_id": "night_drive_dev_01",
+      "source_sha256": "ce2cf6a3784d2468f0aecd845959a2abf14a4205f03e7b272fb4a088fcdd3aa1",
+      "prepared_frame_index": 0,
+      "source_file_name": "IMG_6078.MOV",
+      "input_group": "hdr_derived",
+      "working_color": "full-range display-encoded BT.709 RGB, 8-bit PNG",
+      "color_conversion": {
+        "tone_mapper": "hable",
+        "source_peak_nits_assumption": 1000.0,
+        "reference_white_nits": 100,
+        "desaturation": 0,
+        "dolby_vision_handling": "software HEVC base-layer decoding; RPU not used by zscale/tonemap"
+      }
+    },
+    {
+      "id": 2,
+      "file_name": "img6078_27s__000000.png",
+      "width": 720,
+      "height": 1280,
+      "sha256": "c460992bc0392edde447445dad90867d95da08bd78dc837e371f2fe693d2cb8a",
+      "source_time_seconds": 27.0,
+      "clip_id": "img6078_27s",
+      "session_id": "night_drive_dev_01",
+      "source_sha256": "ce2cf6a3784d2468f0aecd845959a2abf14a4205f03e7b272fb4a088fcdd3aa1",
+      "prepared_frame_index": 0,
+      "source_file_name": "IMG_6078.MOV",
+      "input_group": "hdr_derived",
+      "working_color": "full-range display-encoded BT.709 RGB, 8-bit PNG",
+      "color_conversion": {
+        "tone_mapper": "hable",
+        "source_peak_nits_assumption": 1000.0,
+        "reference_white_nits": 100,
+        "desaturation": 0,
+        "dolby_vision_handling": "software HEVC base-layer decoding; RPU not used by zscale/tonemap"
+      }
+    },
+    {
+      "id": 3,
+      "file_name": "img6079_41s__000000.png",
+      "width": 720,
+      "height": 1280,
+      "sha256": "821b0e97836bd653f095f61cfc37f5958f6c50c2a056ae997fca50e7611c94f2",
+      "source_time_seconds": 41.0,
+      "clip_id": "img6079_41s",
+      "session_id": "night_drive_dev_01",
+      "source_sha256": "c57ca61d8e6b8a7b3c886e2a3dd922c14cbe9947c2f9b1cb57fcdf826c0c74fd",
+      "prepared_frame_index": 0,
+      "source_file_name": "IMG_6079.MOV",
+      "input_group": "hdr_derived",
+      "working_color": "full-range display-encoded BT.709 RGB, 8-bit PNG",
+      "color_conversion": {
+        "tone_mapper": "hable",
+        "source_peak_nits_assumption": 1000.0,
+        "reference_white_nits": 100,
+        "desaturation": 0,
+        "dolby_vision_handling": "software HEVC base-layer decoding; RPU not used by zscale/tonemap"
+      }
+    },
+    {
+      "id": 4,
+      "file_name": "img6080_16s__000000.png",
+      "width": 720,
+      "height": 1280,
+      "sha256": "4fac359c7893c29677ea8e681f6ff80e2f2ed02a0b3972a6167c16140881b978",
+      "source_time_seconds": 16.0,
+      "clip_id": "img6080_16s",
+      "session_id": "night_drive_dev_01",
+      "source_sha256": "92e49cb7a28024f8cf26b99537b4c316165df5f8dd64d6e45e8be920fc29d364",
+      "prepared_frame_index": 0,
+      "source_file_name": "IMG_6080.MOV",
+      "input_group": "hdr_derived",
+      "working_color": "full-range display-encoded BT.709 RGB, 8-bit PNG",
+      "color_conversion": {
+        "tone_mapper": "hable",
+        "source_peak_nits_assumption": 1000.0,
+        "reference_white_nits": 100,
+        "desaturation": 0,
+        "dolby_vision_handling": "software HEVC base-layer decoding; RPU not used by zscale/tonemap"
+      }
+    },
+    {
+      "id": 5,
+      "file_name": "img6088_04s__000000.png",
+      "width": 720,
+      "height": 1280,
+      "sha256": "c2ce23501328a06ea53db8cde4a91762031778d0c4a7edea19d6683d43c22f60",
+      "source_time_seconds": 4.0,
+      "clip_id": "img6088_04s",
+      "session_id": "night_drive_dev_01",
+      "source_sha256": "16002794ac50fef3dff4a42868a20862362ce4d70a7ef9b122abe2a28a9b297f",
+      "prepared_frame_index": 0,
+      "source_file_name": "IMG_6088.MOV",
+      "input_group": "hdr_derived",
+      "working_color": "full-range display-encoded BT.709 RGB, 8-bit PNG",
+      "color_conversion": {
+        "tone_mapper": "hable",
+        "source_peak_nits_assumption": 1000.0,
+        "reference_white_nits": 100,
+        "desaturation": 0,
+        "dolby_vision_handling": "software HEVC base-layer decoding; RPU not used by zscale/tonemap"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "car"
+    },
+    {
+      "id": 2,
+      "name": "person"
+    },
+    {
+      "id": 3,
+      "name": "traffic light"
+    }
+  ],
+  "contains_ground_truth": false,
+  "metrics": null,
+  "input_group": "hdr_derived",
+  "timestamp_semantics": "FFmpeg sampling-grid time, not an exact original decoded frame PTS."
+}
