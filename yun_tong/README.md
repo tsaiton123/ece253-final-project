@@ -6,6 +6,8 @@
 
 開啟 [05_dataset_review.ipynb](notebooks/05_dataset_review.ipynb)，查看第一批五張道路候選影格及人工審核狀態。這份 notebook **只需 CPU，不載入 SAM 3 或 Exposure-slot**。
 
+接著看 [05b_prompt_sanity_check.ipynb](notebooks/05b_prompt_sanity_check.ipynb) 的四詞 × 五圖結果，再進行人工試標。已發現 sign 會抓到店家招牌、car 可能包含車內區域、traffic light masks 會帶入光暈；[目視檢查紀錄](../results/road_prompt_check/README.md) 列出具體圖片、mask IDs 與分數。
+
 2026-11-11：已檢視使用者新增的五段 MOV。從 IMG_6078、IMG_6079、IMG_6080、IMG_6088 選出五張工作影格；IMG_6076 的受檢視畫面動態模糊較重，留待之後複查。使用者確認目前素材無可用行人，研究類別改為 car／building／traffic light／sign；五張仍待人工標註。
 
 原片均為 HLG／BT.2020、Dolby Vision 8.4 base layer，經既有固定 Hable 流程轉為 720×1280 SDR 工作影格，列為 **hdr_derived development pilot**。這批不能冒稱 proposal 預定的新拍 native-SDR 測試資料。
@@ -36,6 +38,7 @@ python -m evaluation.pilot check \
 | 位置 | 用途／狀態 |
 |---|---|
 | `notebooks/05_dataset_review.ipynb` | 已建立並執行：資料來源、五張候選圖、標註狀態、下一步 |
+| `notebooks/05b_prompt_sanity_check.ipynb` | 四個詞 × 五張圖片的真實 SAM 3 概念檢查；分數與疊圖不是 GT |
 | `exposure/` | 曝光方法的程式位置；A／B／Exposure-slot 尚未實作 |
 | `configs/pilot.json` | 五張試標 → 20–30 張 development pilot 的規則 |
 | `configs/initial_batch.json` | 本批影格選擇與排除原因 |
@@ -54,5 +57,7 @@ jupyter lab yun_tong/notebooks
 ```
 
 先沿用主 README 的共用 Python 環境與模型下載方式；05 不需要權重。曝光方法優先共用環境，只有實際發生 Exposure-slot 套件衝突時才另建環境。模型權重不複製到個人資料夾。
+
+05b 重跑時預設讀 `models/sam3`，亦可用 `SAM3_MODEL_DIR` 指定共用模型位置。設 `RUN_INFERENCE=False` 會讀 repo 保存結果，不載入模型；原始 NPZ 候選 masks 留在本機 `outputs/yun_tong/prompt_check/`。人工標註要以原圖及約定為準，並交叉審核漏標，避免只沿著模型輪廓畫。
 
 M1 目前完成的是資料準備與審核工具；人工 GT、mask AP evaluator、正式 baseline 評分仍待完成。

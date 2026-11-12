@@ -18,7 +18,8 @@ from sam3_baseline.categories import CATEGORIES, LABEL_SCHEMA, PROMPTS
 def main():
     demos = sorted((ROOT / "notebooks").glob("0*.ipynb"))
     assert len(demos) == 4, "Expected the four demonstration notebooks"
-    notebooks = demos + [ROOT / "yun_tong/notebooks/05_dataset_review.ipynb"]
+    notebooks = demos + [ROOT / "yun_tong/notebooks/05_dataset_review.ipynb",
+                         ROOT / "yun_tong/notebooks/05b_prompt_sanity_check.ipynb"]
     for path in notebooks:
         nb = nbformat.read(path, as_version=4)
         nbformat.validate(nb)
@@ -54,6 +55,21 @@ def main():
         assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
         with Image.open(path) as image:
             assert image.size == (row["width"], row["height"]) == (720, 1280)
+    prompt_dir = ROOT / "results/road_prompt_check"
+    prompt_record = json.loads((prompt_dir / "summary.json").read_text())
+    assert prompt_record["status"] == "complete"
+    assert prompt_record["measured_accuracy"] is None and prompt_record["ground_truth_created"] is False
+    assert prompt_record["config"] == config and prompt_record["label_schema"] == LABEL_SCHEMA
+    assert prompt_record["batch_task_sha256"] == hashlib.sha256((batch / "task.json").read_bytes()).hexdigest()
+    assert len(prompt_record["pairs"]) == 20
+    assert {(p["file_name"], p["prompt"]) for p in prompt_record["pairs"]} == {(name, word) for name in names for word in PROMPTS}
+    for pair in prompt_record["pairs"]:
+        assert pair["candidate_count"] == len(pair["instances"])
+        assert pair["display_count"] == sum(p["score"] >= config["display_threshold"] for p in pair["instances"])
+    for name, digest in prompt_record["artifacts_sha256"].items():
+        path = (prompt_dir / name).resolve()
+        assert path.is_relative_to(prompt_dir.resolve())
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
     tex = (ROOT / "latex/main.tex").read_text()
     for relative in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
         assert (ROOT / "latex" / relative).is_file(), relative

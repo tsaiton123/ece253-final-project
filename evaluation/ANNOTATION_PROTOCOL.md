@@ -29,7 +29,7 @@
 4. 遇到小到無法判斷的號誌、無法區分的連棟建築、反光中的疑似物件，將整張 review 狀態設為 `needs_review`，在 notes 寫清位置與疑點。
 5. Proposal 的 ignore-region 規則仍需在 M1.3 評分器實作。現階段有待處理 ignore 區域的影格不能通過批次審核，更不能直接當成「沒有物件」。
 
-先以原圖標註，再檢查 SAM 3 的預測；本工具不產生預測草稿，不把 SAM 3 的輸出複製為 GT。
+依使用者要求，這五張 development pilot 先以 05b 檢查四個 prompt 的概念差異，再回到原圖人工標註。檢查器不產生標註草稿，SAM 3 輸出不直接複製為 GT；由另一位成員檢查漏標與輪廓，避免只標模型已找到的物件。這五張不能再當未看過的 held-out test。正式 test 的標註應獨立於模型預測；類別定義與 prompts 在比較前固定。
 
 ## 路標的 instance 約定
 
@@ -53,7 +53,7 @@
 | review.json 的 status | 意義 |
 |---|---|
 | pending | 尚未完成查看／標註，不可評分 |
-| annotated | 全圖三種類別已檢查，至少有一個已標實例 |
+| annotated | 全圖四種類別已檢查，至少有一個已標實例 |
 | empty | 已檢查全圖，確定沒有四類目標；仍要填 reviewed_by |
 | needs_review | 類別、輪廓或 ignore 規則尚有疑問，不可評分 |
 

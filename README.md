@@ -17,6 +17,7 @@ Yun-Tong Tsai · Gary Weng
 | [03 自動 mask 生成](notebooks/03_automatic_mask_generation.ipynb) | 32×32 全圖自動點網格，沒有文字類別或自動 descriptor |
 | [04 影片分割與追蹤](notebooks/04_video_segmentation_tracking.ipynb) | 首幀選兩個物件，以 temporal memory 維持跨幀 ID |
 | [05 道路資料與標註檢查](yun_tong/notebooks/05_dataset_review.ipynb) | CPU 可跑的五張道路候選圖、來源與 split、人工審核狀態 |
+| [05b 四詞 × 五圖概念檢查](yun_tong/notebooks/05b_prompt_sanity_check.ipynb) | 20 組真實 SAM 3 文字推論，保留數量、分數、逐物件疊圖；不是 GT 或 AP 評估 |
 | [LaTeX 原始碼](latex/main.tex) / [proposal PDF](latex/proposal.pdf) | 已加入 SAM 3 下游任務的最新版 proposal，含 Gary 的去反光方法 |
 | [追蹤影片](results/tracking.mp4) / [原始抽樣預覽](data/sample_clip/original_preview.mp4) | 同一段第 40–50 秒、1 fps 的 10 秒預覽 |
 
@@ -31,6 +32,8 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 目前請先用 [標註規則](evaluation/ANNOTATION_PROTOCOL.md) 試標 [五張道路圖片](data/pilots/road_pilot_001/images/)，類別是 `car`、`building`、`traffic light`、`sign`。05 會建立可匯入標註工具的本機 ZIP。五張均為待審核的 development candidates，暫時歸為同一 session；沒有 held-out test，也不保證四類皆有可用實例。
 
 05 只需 `.[notebooks]` 依賴，不需要模型、GPU 或 Hugging Face 登入。它會驗證圖片與標註狀態；mask AP evaluator 尚待 M1.3 實作。原有 01–04 的用途與執行結果保持不變。
+
+05b 沿用 01 的文字分割方式，對五張道路圖片跑固定四個 prompts。重跑推論需要本機 SAM 3 權重；若設 `RUN_INFERENCE=False`，可直接讀取 repo 中的 [保存結果](results/road_prompt_check/README.md)，不載入模型。五張已用於 development 概念檢查，不能當成未看過的 test；人工標註仍依目標規則，不能配合模型漏檢改答案。
 
 2026-11-11 類別修訂：依使用者確認的素材內容，以 building 替換 person，再新增路標 sign，正式比較固定使用 `car / building / traffic light / sign`。建築逐棟標註、路標逐塊牌面標註；sign 不含商業招牌、支架或光暈。圖片包不變，現有標註需補查 sign 並重新審核全圖。舊示範中的 person 預測保留為歷史結果。
 
@@ -110,7 +113,7 @@ python -m unittest discover -s tests -v
 python scripts/check_repository.py
 ```
 
-測試涵蓋 baseline 色彩／抽樣處理、mask 後處理、空預測與失敗狀態，以及 M1 的 session split、圖片完整性、polygon 格式及人工審核狀態。Repository 檢查驗證五份 notebook、範例影格 hashes、LaTeX 依賴、攜帶式路徑與檔案大小。原始 notebook 的四種真實 MPS 推論已執行並保存。
+測試涵蓋 baseline 色彩／抽樣處理、mask 後處理、空預測與失敗狀態，以及 M1 的 session split、圖片完整性、polygon 格式及人工審核狀態。Repository 檢查驗證六份 notebook、範例影格 hashes、20 組道路 prompt 結果、LaTeX 依賴、攜帶式路徑與檔案大小。原始 notebook 的四種真實 MPS 推論已執行並保存。
 
 [UPLOAD_MANIFEST.md](UPLOAD_MANIFEST.md) 列出上傳與排除的項目。3.2 GiB 權重、完整原始 MOV、虛擬環境、快取、憑證、重複草稿與暫存推論檔均不收錄。
 

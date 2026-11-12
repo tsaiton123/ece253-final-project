@@ -6,6 +6,7 @@
 |---|---|---|
 | 四份 SAM 3 notebook | 收錄，保留實際 PNG／數值輸出 | 可直接閱讀與重跑 |
 | Yun-Tong 工作區與 notebook 05 | 收錄，保留 CPU 資料檢查輸出 | 曝光工作與基礎 SAM 3 示範分開 |
+| Notebook 05b 與 20 組道路 prompt 檢查 | 收錄執行輸出、分數／框／數量、PNG 疊圖與 hashes | 檢查四類概念差異；不是 GT 或準確率 |
 | 五張道路候選影格、來源紀錄與 pending review | 收錄 | 新 clone 不需原始影片即可試標與檢視 |
 | 共用標註規則、session registry、格式檢查器 | 收錄 | 準備人工 GT；尚無真實 GT 或 AP 成績 |
 | 重複嵌入的 MP4 | 改成共用檔案連結 | 避免每份 notebook 重複攜帶影片 |

@@ -35,7 +35,7 @@ def run(args) -> Path:
         "temporal_tracking": False, "instance_id_scope": "one frame only",
         "accuracy": None, "accuracy_note": "No human ground truth supplied; no mAP/precision/recall is claimed",
         "display_threshold_status": "uncalibrated visualization setting; not a validated precision/recall operating point",
-        "timing_scope": "image/text preprocessing + three sequential prompts + postprocessing + CPU/device transfers; image file reads, model loading, NPZ/JSON/PNG writing and video encoding excluded",
+        "timing_scope": f"image/text preprocessing + {len(config['prompts'])} sequential prompts + postprocessing + CPU/device transfers; image file reads, model loading, NPZ/JSON/PNG writing and video encoding excluded",
     }
     write_json(output / "summary.json", summary)
     try:
