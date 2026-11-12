@@ -142,7 +142,7 @@ def prepare_batch(root, clip_ids, output, count=5, allow_demo=False):
     (output / "README.txt").write_text(
         f'Batch kind: {task["kind"]}\n'
         "No ground truth has been created. All images are pending human review.\n"
-        "Import images.zip in the annotation tool, configure car/building/traffic light, and draw instance polygons.\n"
+        "Import images.zip in the annotation tool, configure car/building/traffic light/sign, and draw instance polygons.\n"
         "Export COCO instances JSON as annotations.coco.json. Update review.json for each image.\n"
         "Statuses: pending / annotated / empty / needs_review. Fill reviewed_by after checking the image.\n"
         "This pilot checks polygons only. RLE/crowd/ignore require later decoder and scoring support.\n"
@@ -181,7 +181,7 @@ def check_annotations(batch_dir, annotations_path, review_path=None):
     categories = coco.get("categories", [])
     cat_by_id = {row["id"]: row["name"] for row in categories}
     if len(cat_by_id) != len(categories) or sorted(cat_by_id.values()) != sorted(c["name"] for c in CATEGORIES):
-        raise PilotError("COCO categories must be exactly car, building, traffic light")
+        raise PilotError("COCO categories must be exactly car, building, traffic light, sign")
     images = coco.get("images", [])
     image_by_id = {row["id"]: row for row in images}
     names = [row["file_name"] for row in images]

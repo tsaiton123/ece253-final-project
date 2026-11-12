@@ -16,6 +16,6 @@
     "IMG_6076.MOV": "Strong motion blur in inspected views; keep for later image-quality review. No person labels are inferred."
   },
   "status": "awaiting_human_annotation",
-  "label_schema": "road_car_building_traffic_light_v2",
-  "category_revision_reason": "User reports no usable people in current videos; replace person with building before annotation/evaluation."
+  "label_schema": "road_car_building_traffic_light_sign_v3",
+  "category_revision_reason": "User replaced person with building and added sign for road traffic signs before evaluation."
 }

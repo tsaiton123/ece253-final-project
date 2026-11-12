@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 from .common import BaselineError
 
-COLORS = {1: (0, 210, 255), 2: (255, 180, 40), 3: (255, 80, 180)}
+COLORS = {1: (0, 210, 255), 2: (255, 180, 40), 3: (255, 80, 180), 4: (80, 220, 100)}
 
 
 def save_predictions(path: Path, predictions: list[dict], height: int, width: int) -> list[dict]:

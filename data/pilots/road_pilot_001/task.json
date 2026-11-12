@@ -128,11 +128,15 @@
     {
       "id": 3,
       "name": "traffic light"
+    },
+    {
+      "id": 4,
+      "name": "sign"
     }
   ],
   "contains_ground_truth": false,
   "metrics": null,
   "input_group": "hdr_derived",
   "timestamp_semantics": "FFmpeg sampling-grid time, not an exact original decoded frame PTS.",
-  "label_schema": "road_car_building_traffic_light_v2"
+  "label_schema": "road_car_building_traffic_light_sign_v3"
 }

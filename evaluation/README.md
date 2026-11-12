@@ -2,7 +2,7 @@
 
 已實作 session registry、候選標註包、人工審核狀態與 COCO polygon 初步檢查。**尚未實作 mask AP evaluator，也沒有產生 ground truth。**
 
-目前類別為 `car`、`building`、`traffic light`，與 SAM 3 baseline 共用 `sam3_baseline/categories.py`。2026-11-11 的 v2 以 building 替換 person；舊版 task／COCO export 明確拒絕，必須重新核對標註後遷移，不能把舊 person 的 category ID 當成建築。
+目前類別為 `car`、`building`、`traffic light`、`sign`，與 SAM 3 baseline 共用 `sam3_baseline/categories.py`。2026-11-11 的 v3 在 building 替換 person 後新增 sign；原三類 IDs 保留，sign 為 4。舊版 task／COCO export 明確拒絕，必須補查所有目標後重新審核，不能把缺少 sign 的舊三類標註視為四類完整 GT。
 
 ```bash
 python -m evaluation.pilot inventory

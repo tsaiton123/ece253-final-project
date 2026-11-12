@@ -121,7 +121,7 @@ class PilotTests(unittest.TestCase):
         task, _ = self.batch_and_coco(empty=False)
         self.reviewed(task, has_instance=True)
         result = self.check()
-        self.assertEqual(result["category_counts"], {"car": 1, "building": 0, "traffic light": 0})
+        self.assertEqual(result["category_counts"], {"car": 1, "building": 0, "traffic light": 0, "sign": 0})
         self.assertEqual(result["reviewed_images"], 2)
 
     def test_box_only_and_rle_are_explicitly_rejected(self):
@@ -142,13 +142,28 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(self.check()["category_counts"]["building"], 1)
         # An old category ID alone must not be interpreted as a building.
         coco["categories"] = [{"id": 1, "name": "car"}, {"id": 2, "name": "person"},
-                              {"id": 3, "name": "traffic light"}]
+                              {"id": 3, "name": "traffic light"}, {"id": 4, "name": "sign"}]
         write_json(self.batch / "annotations.coco.json", coco)
         with self.assertRaisesRegex(PilotError, "categories"):
             self.check()
         task.pop("label_schema")
         write_json(self.batch / "task.json", task)
         with self.assertRaisesRegex(PilotError, "old/different"):
+            self.check()
+
+    def test_sign_export_and_incomplete_three_class_export(self):
+        task, coco = self.batch_and_coco(empty=False)
+        self.reviewed(task, has_instance=True)
+        # CVAT's category IDs need not match the pipeline's numeric IDs.
+        coco["categories"] = [{**row, "id": 17 if row["name"] == "sign" else row["id"]}
+                              for row in CATEGORIES]
+        coco["annotations"][0]["category_id"] = 17
+        write_json(self.batch / "annotations.coco.json", coco)
+        self.assertEqual(self.check()["category_counts"]["sign"], 1)
+        coco["categories"] = [row for row in coco["categories"] if row["name"] != "sign"]
+        coco["annotations"][0]["category_id"] = 1
+        write_json(self.batch / "annotations.coco.json", coco)
+        with self.assertRaisesRegex(PilotError, "categories"):
             self.check()
 
     def test_wrong_shape_grid_or_nonfinite_polygon_is_rejected(self):

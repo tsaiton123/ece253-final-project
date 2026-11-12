@@ -10,11 +10,12 @@
   "categories": [
     "car",
     "building",
-    "traffic light"
+    "traffic light",
+    "sign"
   ],
   "annotation_format": "COCO instances with polygons (initial pilot)",
   "test_sessions_used_for_tuning": false,
   "predictions_are_ground_truth": false,
   "tracking_ids_required": false,
-  "label_schema": "road_car_building_traffic_light_v2"
+  "label_schema": "road_car_building_traffic_light_sign_v3"
 }

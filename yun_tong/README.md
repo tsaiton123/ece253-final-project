@@ -6,7 +6,7 @@
 
 開啟 [05_dataset_review.ipynb](notebooks/05_dataset_review.ipynb)，查看第一批五張道路候選影格及人工審核狀態。這份 notebook **只需 CPU，不載入 SAM 3 或 Exposure-slot**。
 
-2026-11-11：已檢視使用者新增的五段 MOV。從 IMG_6078、IMG_6079、IMG_6080、IMG_6088 選出五張工作影格；IMG_6076 的受檢視畫面動態模糊較重，留待之後複查。使用者確認目前素材無可用行人，研究類別改為 car／building／traffic light；五張仍待人工標註。
+2026-11-11：已檢視使用者新增的五段 MOV。從 IMG_6078、IMG_6079、IMG_6080、IMG_6088 選出五張工作影格；IMG_6076 的受檢視畫面動態模糊較重，留待之後複查。使用者確認目前素材無可用行人，研究類別改為 car／building／traffic light／sign；五張仍待人工標註。
 
 原片均為 HLG／BT.2020、Dolby Vision 8.4 base layer，經既有固定 Hable 流程轉為 720×1280 SDR 工作影格，列為 **hdr_derived development pilot**。這批不能冒稱 proposal 預定的新拍 native-SDR 測試資料。
 
@@ -16,7 +16,7 @@
 
 1. 閱讀 [標註規則](../evaluation/ANNOTATION_PROTOCOL.md)。
 2. 圖片在 [`data/pilots/road_pilot_001/images/`](../data/pilots/road_pilot_001/images/)。本機另已產生同一資料夾上層的 `images.zip`，可直接匯入標註工具；ZIP 不進 Git。
-3. 設定三個類別 `car`、`building`、`traffic light`；本次先用 polygon 標註每個可見物件。
+3. 設定四個類別 `car`、`building`、`traffic light`、`sign`；本次先用 polygon 標註每個可見物件。
 4. 將 COCO instances JSON 保存為 `data/annotations/road_pilot_001/annotations.coco.json`。
 5. 在 [`review.json`](../data/pilots/road_pilot_001/review.json) 對每張圖填寫 `annotated`／`empty`／`needs_review` 與 `reviewed_by`。不能把未查看的圖標成 empty。
 6. 執行下方檢查；你與 Gary 再交叉確認輪廓與類別。

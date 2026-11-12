@@ -15,7 +15,7 @@
 We will test whether exposure adjustment and reflection removal improve
 nighttime road-object instance segmentation through a windshield, using a
 fixed pretrained Segment Anything Model 3 (SAM 3). Target objects are cars,
-buildings, and traffic lights. Each artifact will be addressed with
+buildings, traffic lights, and road signs. Each artifact will be addressed with
 classical and pretrained learned methods. Original and enhanced frames
 will be evaluated against human-annotated masks using mask mean average
 precision, with separate traffic-light results. Self-collected windshield
@@ -35,8 +35,8 @@ exposure artifact; Weng owns the reflection artifact. Each will compare a
 classical method with a pretrained learned method, and Tsai will include
 an additional global baseline. Both will contribute data and annotations.
 
-We use three fixed prompts: \texttt{car}, \texttt{building}, and
-\texttt{traffic light}.
+We use four fixed prompts: \texttt{car}, \texttt{building},
+\texttt{traffic light}, and \texttt{sign} (road traffic signs).
 Traffic-light evaluation concerns locating and segmenting the signal
 housing; red/yellow/green state recognition is outside the core scope.
 Our principal outcome is held-out mask mean average precision (mAP),
@@ -110,10 +110,12 @@ testing. Neighboring clips from one drive will stay in the same split.
 
 We will sample approximately one frame per second, targeting 120--160
 annotated frames. Before running enhancement comparisons, we will label
-all visible instances of the three target classes with masks, class labels,
+all visible instances of the four target classes with masks, class labels,
 and enclosing boxes, including frames with no target instances. Each
 traffic-light mask will cover the visible signal housing, excluding its
-support pole and surrounding glow. Each distinguishable building is one
+support pole and surrounding glow. Each road-sign panel is one instance,
+excluding supports, glow, and commercial advertisements.
+Each distinguishable building is one
 instance including visible facades, roofs, windows, and doors, excluding
 occluders. Storefront names do not define separate buildings; ambiguous
 adjoining structures require cross-review.
@@ -124,7 +126,7 @@ annotations using the source frames and neighboring video context.
 SAM 3 predictions will not serve as ground truth.
 
 We will report frames, independent sessions, per-class instances, and
-ignored instances for each split. All three classes will be
+ignored instances for each split. All four classes will be
 sought across multiple sessions; class support will be checked before
 freezing the split.
 
@@ -140,21 +142,17 @@ windshield benchmark.}
 \end{figure}
 
 \subsection{Existing material and public datasets}
-The available \texttt{IMG\_0535.MOV} clip illustrates nighttime
-through-glass artifacts (Fig.~\ref{fig:sample}). It is approximately
-216.6\,s long with HLG/BT.2020 and Dolby Vision metadata. It will remain
-an auxiliary HDR-derived demonstration, evaluated separately from the new
-native-SDR windshield data.
-
-Five HDR-derived windshield frames now form an unannotated, single-session
-development pilot, separate from the planned native-SDR test set.
+Existing \texttt{IMG\_0535.MOV} (216.6\,s; HLG/BT.2020 with Dolby Vision)
+is an auxiliary through-glass demonstration (Fig.~\ref{fig:sample}). Five
+HDR-derived windshield frames form an unannotated, single-session pilot.
+Both remain separate from the planned native-SDR test set.
 
 We will use a nighttime BDD100K~\cite{yu2020bdd100k} subset for an external
 check, recording release and sample IDs. Detection evaluation is
-limited to cars and traffic lights; buildings lack detection
-labels, and their semantic labels are not per-building instances.
+limited to cars, traffic lights, and traffic signs (mapped to our
+\texttt{sign} label); buildings lack detection labels and instance masks.
 Training images are for development, with a validation subset reserved
-for final two-class box AP. This checks night driving, not measured
+for final three-class box AP. This checks night driving, not measured
 windshield-reflection severity or mask AP.
 
 A small MSEC subset will provide an auxiliary exposure-reference check.
@@ -173,8 +171,8 @@ The long edge will be no larger than 1280 pixels; SAM 3's required internal
 resize will be identical in every branch. Native SDR will use BT.709; the
 HDR demonstration will use a fixed, validated HLG-to-SDR conversion with
 its Dolby Vision handling documented. The original control is the common
-normalized input without enhancement. Metrics will use frames before lossy
-encoding, and predicted masks will be mapped back to the annotation grid.
+normalized input without enhancement. Metrics use lossless frames and
+masks mapped to the annotation grid.
 
 \begin{figure}[t]
 \centering
@@ -184,7 +182,7 @@ encoding, and predicted masks will be mapped back to the annotation grid.
 \node[box] (input) {Nighttime windshield videos\\Session split + manual instance masks};
 \node[box,below=of input] (norm) {Shared orientation / color / resolution};
 \node[box,below=of norm] (branches) {Original \quad Exposure only \quad Reflection only\\Selected E and R: both composition orders};
-\node[box,below=of branches] (sam) {Frozen SAM 3 image model\\Fixed prompts: car / building / traffic light};
+\node[box,below=of branches] (sam) {Frozen SAM 3 image model\\Fixed prompts: car / building / traffic light / sign};
 \node[box,below=of sam] (eval) {Predicted masks vs. manual ground truth\\Mask mAP + per-class AP / precision / recall};
 \draw[arr] (input)--(norm);\draw[arr] (norm)--(branches);
 \draw[arr] (branches)--(sam);\draw[arr] (sam)--(eval);
@@ -248,7 +246,7 @@ We will compare the full and selected strengths on held-out data.
 
 \subsection{Frozen SAM 3 and development protocol}
 We will pin the SAM 3 checkpoint and implementation and run independent
-image inference for each sampled frame. The three fixed text prompts
+image inference for each sampled frame. The four fixed text prompts
 produce class-associated masks and confidence scores. There will be no
 test-specific points, ground-truth box prompts, prompt edits, or manual
 corrections to predictions. All branches will share SAM 3's resolution,
@@ -285,12 +283,12 @@ ground-truth mask $G$, intersection over union is
 \begin{equation}
 \operatorname{IoU}(P,G)=\frac{|P\cap G|}{|P\cup G|}.
 \end{equation}
-We will report mask mAP averaged across the three classes and IoU
+We will report mask mAP averaged across the four classes and IoU
 thresholds $0.50,0.55,\ldots,0.95$, plus mask AP at IoU 0.50 (AP50).
 Predictions will be matched one-to-one to ground truth within class.
 Missed instances, duplicate predictions, and false positives will enter
 the evaluation; masks will not be scored only on successful detections.
-Per-class AP and AP50 will be reported separately. Three-class mAP requires
+Per-class AP and AP50 will be reported separately. Four-class mAP requires
 ground-truth support for all classes; any supported-class mean is named explicitly.
 
 \textbf{Operating-point accuracy.} At mask IoU 0.50 and the fixed score
@@ -300,7 +298,7 @@ without a background-dominated pixel-accuracy score. Pooled held-out
 results will be accompanied by per-session counts and paired differences,
 with unsupported class/session metrics marked NA. The key comparison is
 $\Delta\mathrm{mAP}=\mathrm{mAP}_{\mathrm{processed}}-
-\mathrm{mAP}_{\mathrm{original}}$ on the same frames. BDD100K two-class box AP will
+\mathrm{mAP}_{\mathrm{original}}$ on the same frames. BDD100K three-class box AP will
 be reported separately and will not be mixed with mask AP.
 
 \textbf{Secondary diagnostics.} We will assess appearance with
@@ -332,10 +330,8 @@ Per-frame inference does not demonstrate tracking accuracy or real-time
 operation; traffic-light state recognition would require a separate
 validated experiment.
 
-Deliverables include annotations and split manifests, reproducible
-configurations, enhanced videos, segmentation overlays, accuracy and
-runtime tables, and failure analyses. We will report improvements,
-unchanged results, and accuracy losses.
+Deliverables: annotations, splits, configurations, videos, overlays,
+accuracy/runtime tables, and failure analyses.
 
 \bibliographystyle{IEEEbib}
 \bibliography{references}

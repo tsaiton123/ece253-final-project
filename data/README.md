@@ -4,7 +4,7 @@
 
 `pilots/road_pilot_001/` 包含五張 720×1280 PNG、來源與色彩轉換紀錄 `task.json`、待人工審核的 `review.json` 與類別設定。影格取自 IMG_6078 的第 8／27 秒、IMG_6079 的第 41 秒、IMG_6080 的第 16 秒、IMG_6088 的第 4 秒。時間是抽樣網格時間，不是原片精確 PTS。
 
-這批由 HLG／BT.2020、Dolby Vision 8.4 的 HLG 相容 base layer 經固定 Hable 轉換而來，歸為 `hdr_derived`。五張暫時屬於同一 development session，尚無 GT 與 test session。IMG_6076 的受檢視畫面較模糊，未選入這批；使用者確認目前素材無可用行人，因此在正式標註前將研究類別改為 car／building／traffic light。
+這批由 HLG／BT.2020、Dolby Vision 8.4 的 HLG 相容 base layer 經固定 Hable 轉換而來，歸為 `hdr_derived`。五張暫時屬於同一 development session，尚無 GT 與 test session。IMG_6076 的受檢視畫面較模糊，未選入這批；使用者確認目前素材無可用行人，因此在正式標註前將研究類別改為 car／building／traffic light／sign。
 
 新 clone 可以直接執行 [05 notebook](../yun_tong/notebooks/05_dataset_review.ipynb) 檢視與建立標註 ZIP；完整原片與 `prepared/` 暫存不隨 Git 傳送。後續標註放在 `annotations/`，session 分組放在 `splits/`。詳見 [工作區流程](../yun_tong/README.md)。
 

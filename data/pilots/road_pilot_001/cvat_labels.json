@@ -10,5 +10,9 @@
   {
     "name": "traffic light",
     "attributes": []
+  },
+  {
+    "name": "sign",
+    "attributes": []
   }
 ]
