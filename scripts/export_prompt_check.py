@@ -35,8 +35,13 @@ def main():
     for name in names:
         dest = args.output / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(args.run / name, dest)
+        if name == "counts.csv":
+            # CSV values are unchanged; use LF in the portable repository copy.
+            dest.write_text((args.run / name).read_text())
+        else:
+            shutil.copyfile(args.run / name, dest)
     record["source_run_id"] = args.run.name
+    record["source_counts_sha256"] = sha256(args.run / "counts.csv")
     record["raw_masks_sha256"] = {name: digest for name, digest in record["artifacts_sha256"].items()
                                    if name.startswith("masks/")}
     record["raw_masks_in_repository"] = False

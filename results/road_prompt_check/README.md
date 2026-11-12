@@ -49,4 +49,4 @@
 - notebook 設 `RUN_INFERENCE=False` 可不載入模型、直接讀取保存結果；設為 True 則執行新的 20 組推論。
 - `python scripts/export_prompt_check.py outputs/yun_tong/prompt_check/<run-id> --output <new-folder>` 可整理另一個完成的 run；輸出資料夾必須尚未存在。
 
-notebook 保存真實執行結果；發布前只將套件警告中的本機 Python 環境絕對路徑替換為 `<python-env>`，保留警告文字與全部推論數值。
+notebook 保存真實執行結果；發布前只將套件警告中的本機 Python 環境絕對路徑替換為 `<python-env>`，保留警告文字與全部推論數值。Repository 中的 CSV 換行統一為 LF；原始 CSV 的 hash 另存於 `source_counts_sha256`，欄位與數值未改動。

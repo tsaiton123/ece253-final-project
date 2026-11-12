@@ -48675,7 +48675,7 @@
     "comparison_03.png": "c406bb9ba5c3e8c374f5139b67082a9dc0dd734827459399d1d6163772096c3b",
     "comparison_04.png": "34355b3e2aadbb71a0d1c473720b9fb5bb982ab7b34c440a061751363cb7ee60",
     "comparison_05.png": "5337c1aa70eb9df5069c081fe4d90b49b0843ef3d42edfbb504d32690f9cc577",
-    "counts.csv": "3c63477be367854434f000fac55c4485b79b054421e587fc1f91dc7c4f5e4f2b"
+    "counts.csv": "43f0ee28d77ad73523fde46c4055b4e886bd25d7471b92185803156b0f3c758e"
   },
   "source_run_id": "20261112T044603_496227Z",
   "raw_masks_sha256": {
@@ -48700,5 +48700,6 @@
     "masks/img6088_04s__000000__sign.npz": "2671b2cac35c47a84c2ead12b137c7c96a0fa3881c7f5c3bcc59ac4b007b5f54",
     "masks/img6088_04s__000000__traffic_light.npz": "ba119d05b1dd4a88dc79ea0a17a0bf69696a689c75095433985229618558b0b2"
   },
-  "raw_masks_in_repository": false
+  "raw_masks_in_repository": false,
+  "source_counts_sha256": "3c63477be367854434f000fac55c4485b79b054421e587fc1f91dc7c4f5e4f2b"
 }
