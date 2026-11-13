@@ -8,7 +8,7 @@
 
 接著看 [05b_prompt_sanity_check.ipynb](notebooks/05b_prompt_sanity_check.ipynb) 的四詞 × 五圖結果，再進行人工試標。已發現 sign 會抓到店家招牌、car 可能包含車內區域、traffic light masks 會帶入光暈；[目視檢查紀錄](../results/road_prompt_check/README.md) 列出具體圖片、mask IDs 與分數。
 
-2026-11-13 已匯入第一批人工標註草稿。現在先依 [匯入檢查報告](../data/annotations/road_pilot_001/README.md) 補建築、修正 sign #7 的缺失 polygon，並複查商業招牌與號誌輪廓，再重新匯出 COCO。38 筆草稿尚未核准為完整 GT。
+2026-11-13 已匯入更新版 v2 的 46 個 polygons，建築已補標、旋轉框已改成 polygon，結構檢查通過。依使用者澄清，sign 納入商業招牌；外殼看不清的號誌保留可見亮點並註記為局部參考。現在依 [匯入檢查報告](../data/annotations/road_pilot_001/README.md) 做完整性複核及分支疊圖比較；不需刪除商業招牌或猜畫號誌外殼。正式 AP 的局部參考處理仍待完成。
 
 2026-11-11：已檢視使用者新增的五段 MOV。從 IMG_6078、IMG_6079、IMG_6080、IMG_6088 選出五張工作影格；IMG_6076 的受檢視畫面動態模糊較重，留待之後複查。使用者確認目前素材無可用行人，研究類別改為 car／building／traffic light／sign；五張仍待人工標註。
 

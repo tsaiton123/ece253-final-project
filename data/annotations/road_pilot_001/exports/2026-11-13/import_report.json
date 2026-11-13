@@ -1,0 +1,128 @@
+{
+  "imported_on": "2026-11-13",
+  "source_archive": "test.zip",
+  "archive_member": "annotations/instances_default.json",
+  "source_archive_sha256": "ef6642b9e40acd5c39752519541dc53078cf5f895c783e4f0213395ffd896b4a",
+  "source_json_sha256": "c14843e59f77cea2f2bf3007b34160928a5cc776035a73311054033c7ca4535f",
+  "preserved_export": "exports/2026-11-13/instances_default.json",
+  "active_annotations": "annotations.coco.json",
+  "import_changes": [],
+  "human_review_approved": false,
+  "ready_for_evaluation": false,
+  "metrics": null,
+  "structure": {
+    "status": "failed",
+    "error": "Annotation 7 (img6078_08s__000000.png) requires polygon masks, not boxes-only or RLE"
+  },
+  "images": [
+    {
+      "file_name": "img6078_08s__000000.png",
+      "instances": 7,
+      "category_counts": {
+        "car": 4,
+        "building": 0,
+        "traffic light": 0,
+        "sign": 3
+      },
+      "polygon_instances": 6,
+      "missing_polygon_ids": [
+        7
+      ]
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "instances": 4,
+      "category_counts": {
+        "car": 0,
+        "building": 0,
+        "traffic light": 3,
+        "sign": 1
+      },
+      "polygon_instances": 4,
+      "missing_polygon_ids": []
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "instances": 11,
+      "category_counts": {
+        "car": 5,
+        "building": 0,
+        "traffic light": 0,
+        "sign": 6
+      },
+      "polygon_instances": 11,
+      "missing_polygon_ids": []
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "instances": 11,
+      "category_counts": {
+        "car": 3,
+        "building": 0,
+        "traffic light": 0,
+        "sign": 8
+      },
+      "polygon_instances": 11,
+      "missing_polygon_ids": []
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "instances": 5,
+      "category_counts": {
+        "car": 3,
+        "building": 0,
+        "traffic light": 0,
+        "sign": 2
+      },
+      "polygon_instances": 5,
+      "missing_polygon_ids": []
+    }
+  ],
+  "category_counts": {
+    "car": 15,
+    "building": 0,
+    "traffic light": 3,
+    "sign": 20
+  },
+  "review_states": {
+    "img6078_08s__000000.png": "pending",
+    "img6078_27s__000000.png": "pending",
+    "img6079_41s__000000.png": "pending",
+    "img6080_16s__000000.png": "pending",
+    "img6088_04s__000000.png": "pending"
+  },
+  "diagnostic_only": {
+    "excluded_annotation_ids": [
+      7
+    ],
+    "persisted_annotation_changes": false,
+    "remaining_structure": {
+      "status": "polygon_format_passed_review_required",
+      "kind": "road_development_pilot",
+      "images": 5,
+      "instances": 37,
+      "image_counts": {
+        "img6078_08s__000000.png": 6,
+        "img6078_27s__000000.png": 4,
+        "img6079_41s__000000.png": 11,
+        "img6080_16s__000000.png": 11,
+        "img6088_04s__000000.png": 5
+      },
+      "category_counts": {
+        "car": 15,
+        "building": 0,
+        "traffic light": 3,
+        "sign": 19
+      },
+      "human_review_checked": false,
+      "scoring_implemented": false,
+      "metrics": null,
+      "note": "Format only; does not establish annotation completeness, correct boundaries or reviewed GT."
+    }
+  },
+  "user_clarification": {
+    "date": "2026-11-13",
+    "building": "not_yet_annotated_will_add_later",
+    "label_schema_changed": false
+  }
+}

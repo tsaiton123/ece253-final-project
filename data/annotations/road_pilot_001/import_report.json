@@ -1,44 +1,64 @@
 {
   "imported_on": "2026-11-13",
-  "source_archive": "test.zip",
+  "export_revision": 2,
+  "source_archive": "test (1).zip",
   "archive_member": "annotations/instances_default.json",
-  "source_archive_sha256": "ef6642b9e40acd5c39752519541dc53078cf5f895c783e4f0213395ffd896b4a",
-  "source_json_sha256": "c14843e59f77cea2f2bf3007b34160928a5cc776035a73311054033c7ca4535f",
-  "preserved_export": "exports/2026-11-13/instances_default.json",
+  "source_archive_sha256": "c0c64c87e61d6981a03af4923e78a2bea50b1c95c37c177e607fb5ce5022af92",
+  "source_json_sha256": "fa922e791c9d8f30803045f2552a4db9a3bad0cc5f8ec331f142e52694c79fa5",
+  "preserved_export": "exports/2026-11-13_v2/instances_default.json",
+  "previous_export": "exports/2026-11-13/instances_default.json",
   "active_annotations": "annotations.coco.json",
   "import_changes": [],
+  "annotation_protocol_version": "0.4",
   "human_review_approved": false,
   "ready_for_evaluation": false,
   "metrics": null,
   "structure": {
-    "status": "failed",
-    "error": "Annotation 7 (img6078_08s__000000.png) requires polygon masks, not boxes-only or RLE"
+    "status": "polygon_format_passed_review_required",
+    "kind": "road_development_pilot",
+    "images": 5,
+    "instances": 46,
+    "image_counts": {
+      "img6078_08s__000000.png": 10,
+      "img6078_27s__000000.png": 7,
+      "img6079_41s__000000.png": 11,
+      "img6080_16s__000000.png": 12,
+      "img6088_04s__000000.png": 6
+    },
+    "category_counts": {
+      "car": 15,
+      "building": 8,
+      "traffic light": 3,
+      "sign": 20
+    },
+    "human_review_checked": false,
+    "scoring_implemented": false,
+    "metrics": null,
+    "note": "Format only; does not establish annotation completeness, correct boundaries or reviewed GT."
   },
   "images": [
     {
       "file_name": "img6078_08s__000000.png",
-      "instances": 7,
+      "instances": 10,
       "category_counts": {
         "car": 4,
-        "building": 0,
+        "building": 3,
         "traffic light": 0,
         "sign": 3
       },
-      "polygon_instances": 6,
-      "missing_polygon_ids": [
-        7
-      ]
+      "polygon_instances": 10,
+      "missing_polygon_ids": []
     },
     {
       "file_name": "img6078_27s__000000.png",
-      "instances": 4,
+      "instances": 7,
       "category_counts": {
         "car": 0,
-        "building": 0,
+        "building": 3,
         "traffic light": 3,
         "sign": 1
       },
-      "polygon_instances": 4,
+      "polygon_instances": 7,
       "missing_polygon_ids": []
     },
     {
@@ -55,34 +75,45 @@
     },
     {
       "file_name": "img6080_16s__000000.png",
-      "instances": 11,
+      "instances": 12,
       "category_counts": {
         "car": 3,
-        "building": 0,
+        "building": 1,
         "traffic light": 0,
         "sign": 8
       },
-      "polygon_instances": 11,
+      "polygon_instances": 12,
       "missing_polygon_ids": []
     },
     {
       "file_name": "img6088_04s__000000.png",
-      "instances": 5,
+      "instances": 6,
       "category_counts": {
         "car": 3,
-        "building": 0,
+        "building": 1,
         "traffic light": 0,
         "sign": 2
       },
-      "polygon_instances": 5,
+      "polygon_instances": 6,
       "missing_polygon_ids": []
     }
   ],
   "category_counts": {
     "car": 15,
-    "building": 0,
+    "building": 8,
     "traffic light": 3,
     "sign": 20
+  },
+  "user_clarification": {
+    "sign": "Include commercial signs in this development pilot for comparison with the broad sign prompt. Apply to all branches and all visible instances, not only model detections.",
+    "traffic_light": "Housing cannot be discerned for the two annotations drawn around bright spots; preserve visible regions rather than inventing the housing boundary."
+  },
+  "changes_from_previous": {
+    "instances": "+8",
+    "building": "+8",
+    "road_sign_missing_polygon": "resolved; previous annotation 7 corresponds to new annotation 5",
+    "unchanged_geometry_and_category_objects": 37,
+    "annotation_ids_renumbered": true
   },
   "review_states": {
     "img6078_08s__000000.png": "pending",
@@ -91,38 +122,6 @@
     "img6080_16s__000000.png": "pending",
     "img6088_04s__000000.png": "pending"
   },
-  "diagnostic_only": {
-    "excluded_annotation_ids": [
-      7
-    ],
-    "persisted_annotation_changes": false,
-    "remaining_structure": {
-      "status": "polygon_format_passed_review_required",
-      "kind": "road_development_pilot",
-      "images": 5,
-      "instances": 37,
-      "image_counts": {
-        "img6078_08s__000000.png": 6,
-        "img6078_27s__000000.png": 4,
-        "img6079_41s__000000.png": 11,
-        "img6080_16s__000000.png": 11,
-        "img6088_04s__000000.png": 5
-      },
-      "category_counts": {
-        "car": 15,
-        "building": 0,
-        "traffic light": 3,
-        "sign": 19
-      },
-      "human_review_checked": false,
-      "scoring_implemented": false,
-      "metrics": null,
-      "note": "Format only; does not establish annotation completeness, correct boundaries or reviewed GT."
-    }
-  },
-  "user_clarification": {
-    "date": "2026-11-13",
-    "building": "not_yet_annotated_will_add_later",
-    "label_schema_changed": false
-  }
+  "annotation_protocol_sha256": "f220bc1c4535afab79fa3e918e114defa75137b1df290127a30505c6a7349509",
+  "annotation_notes_sha256": "00d4494f5c891e788bd80913752e0dfeb4b3b31fa6462797a9e3707634612510"
 }

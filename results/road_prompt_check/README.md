@@ -4,6 +4,8 @@
 
 入口：[已執行的 05b notebook](../../yun_tong/notebooks/05b_prompt_sanity_check.ipynb)。每張原圖旁排列四個 prompt 的結果，並列出每個可見 mask 的 ID、分數與面積。
 
+**2026-11-13 定義更新：** 使用者確認希望以廣義 sign 比較，因此 [標註規則 v0.4](../../evaluation/ANNOTATION_PROTOCOL.md) 納入商業招牌；外殼不可辨的號誌保留亮點並標為局部參考。以下「商業招牌不屬目標」是當時 v0.3 的歷史判讀，已被新規則取代；不再要求移除商業招牌或改成 traffic sign。20 組預測的 prompts、分數與 masks 均不變，可與 [更新版人工標註](../../data/annotations/road_pilot_001/README.md) 作定性比較。
+
 ## 本次數量
 
 以下是 **score ≥ 0.5 的預測 mask 數**，不是實際物件數或準確率。每張圖獨立推論，沒有跨幀追蹤。
@@ -18,7 +20,7 @@
 
 完整門檻計數見 [counts.csv](counts.csv)。0 表示沒有超過展示門檻的預測，不能據此判定圖片沒有目標；例如第一張 traffic light 仍有最高約 0.338 的候選。
 
-## 逐圖目視檢查發現
+## 當時 v0.3 的逐圖目視檢查紀錄
 
 這些是比對原圖與疊圖的初步觀察，尚未有人工 GT，也未計算 precision、recall、IoU 或 AP。下列 IDs 僅在指定圖片及 prompt 內有效。
 
@@ -31,7 +33,7 @@
 
 這次不因看過結果而修改 prompts、門檻或人工標註。若要縮小 sign 的語意，可以在 development data **另外比較** `sign` 與 `traffic sign`，保留本次結果作對照；不能先假定新詞必然更準。CVAT 類別名稱可維持 `sign`，但若採用不同文字 prompt，程式需要明確保存 prompt 到 category 的對應，並在各曝光方法間固定一致。
 
-## 接下來的人工工作
+## 當時規劃的人工工作（目前進度見更新版匯入報告）
 
 1. 與 Gary 對照 [標註規則](../../evaluation/ANNOTATION_PROTOCOL.md)，確認車外車輛、逐棟建築、實體號誌燈體與道路牌面的範圍。
 2. 回到原圖標註所有可辨識目標，包含 SAM 3 漏掉的目標；不直接複製這些 masks 為 GT。

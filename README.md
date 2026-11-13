@@ -35,9 +35,9 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 
 05b 沿用 01 的文字分割方式，對五張道路圖片跑固定四個 prompts。重跑推論需要本機 SAM 3 權重；若設 `RUN_INFERENCE=False`，可直接讀取 repo 中的 [保存結果](results/road_prompt_check/README.md)，不載入模型。五張已用於 development 概念檢查，不能當成未看過的 test；人工標註仍依目標規則，不能配合模型漏檢改答案。
 
-2026-11-13 已匯入 [38 筆人工標註與逐圖檢查報告](data/annotations/road_pilot_001/README.md)。building 尚未標；一個 sign 只有旋轉框，另有商業招牌與號誌輪廓待複查。原始匯出完整保留，尚未核准為 GT。
+2026-11-13 更新版已匯入 [46 個人工 polygons 與逐圖檢查報告](data/annotations/road_pilot_001/README.md)：car 15、building 8、traffic light 3、sign 20。建築已補標，缺少 mask 的旋轉框已修正，格式檢查通過；人工完整性複核與正式評分仍待完成。
 
-2026-11-11 類別修訂：依使用者確認的素材內容，以 building 替換 person，再新增路標 sign，正式比較固定使用 `car / building / traffic light / sign`。建築逐棟標註、路標逐塊牌面標註；sign 不含商業招牌、支架或光暈。圖片包不變，現有標註需補查 sign 並重新審核全圖。舊示範中的 person 預測保留為歷史結果。
+目前四類固定使用 `car / building / traffic light / sign`。2026-11-13 [標註規則 v0.4](evaluation/ANNOTATION_PROTOCOL.md) 依使用者澄清將 sign 定為包含道路標誌與商業招牌的廣義標牌。外殼不可辨的兩個號誌保留可見亮點並另註記為局部參考，不猜畫外殼，也不直接當完整燈體 GT 評分。類別 IDs、prompts、圖片與舊推論不變；protocol 版本獨立保存。舊示範中的 person 預測保留為歷史結果。
 
 ## 安裝與重跑 notebook
 

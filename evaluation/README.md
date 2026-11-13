@@ -1,6 +1,8 @@
 # M1 共用資料與標註準備
 
-已實作 session registry、候選標註包、人工審核狀態與 COCO polygon 初步檢查。2026-11-13 已收到 [第一批人工標註草稿](../data/annotations/road_pilot_001/README.md)，待補建築與修正；**尚未實作 mask AP evaluator，也沒有核准完整 ground truth。**
+已實作 session registry、候選標註包、人工審核狀態與 COCO polygon 初步檢查。2026-11-13 的 [更新版人工標註](../data/annotations/road_pilot_001/README.md) 有 46 個 polygons，已補建築並通過格式檢查；**尚未實作 mask AP evaluator，也沒有核准完整 ground truth。**
+
+目前 annotation protocol 為 v0.4：廣義 sign 納入商業招牌；兩個外殼不可辨的號誌保留 visible-emitter-only 局部參考。詳細規則與版本理由見 [ANNOTATION_PROTOCOL.md](ANNOTATION_PROTOCOL.md)。`annotation_notes.json` 以 COCO hash 綁定語意／可見性註記；尚未實作評分或 ignore，正式比較須明確處理這些局部參考。類別 IDs 與文字 prompts 未改變。
 
 目前類別為 `car`、`building`、`traffic light`、`sign`，與 SAM 3 baseline 共用 `sam3_baseline/categories.py`。2026-11-11 的 v3 在 building 替換 person 後新增 sign；原三類 IDs 保留，sign 為 4。舊版 task／COCO export 明確拒絕，必須補查所有目標後重新審核，不能把缺少 sign 的舊三類標註視為四類完整 GT。
 

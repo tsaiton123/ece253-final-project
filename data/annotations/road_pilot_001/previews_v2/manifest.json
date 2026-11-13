@@ -1,0 +1,34 @@
+{
+  "annotations_sha256": "fa922e791c9d8f30803045f2552a4db9a3bad0cc5f8ec331f142e52694c79fa5",
+  "crop_xyxy": null,
+  "annotation_coordinates_changed": false,
+  "human_review_approved": false,
+  "note": "Previews only. Red rectangles mark stored bounding boxes with no polygon; rotation is not reconstructed.",
+  "previews": [
+    {
+      "file_name": "img6078_08s__000000.png",
+      "preview_file": "01_img6078_08s__000000.png",
+      "sha256": "48b11fde5d7dad592bd9a6af158c2b172d6261c86b45ce12746682474452212c"
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "preview_file": "02_img6078_27s__000000.png",
+      "sha256": "da7afc042a149bdd2815a5914575d08a3840956b27e05686374d52d52fd3a2d2"
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "preview_file": "03_img6079_41s__000000.png",
+      "sha256": "c1bc8b7a10e5803506dc705616505b43239d74e19b73a0c4a4b3f7ff756c3733"
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "preview_file": "04_img6080_16s__000000.png",
+      "sha256": "af372cb51bee31978444877a2816544732a7a0a6840ab127361d3fcee717b1c3"
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "preview_file": "05_img6088_04s__000000.png",
+      "sha256": "4d9345fadcf3d2da63df366a38e77038f96c203a25ed20afb1b6a9b3d99be06f"
+    }
+  ]
+}

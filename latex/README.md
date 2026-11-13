@@ -2,6 +2,8 @@
 
 本資料夾採用 SAM 3 修訂版，已包含 Yun-Tong 的曝光方法與 Gary 的傳統／RDNet 去反光方法。2026-11-11 依目前素材將研究類別改為 `car`、`building`、`traffic light`、`sign`，補上逐棟建築與逐塊路標牌面的規則。BDD100K 外部偵測檢查使用 car／traffic light／traffic sign，其中 traffic sign 對應專案的 sign。內容為研究計畫，沒有把尚未完成的實驗寫成結果。
 
+2026-11-13 development pilot 的 [annotation protocol v0.4](../evaluation/ANNOTATION_PROTOCOL.md) 另將 sign 擴為包含商業招牌，並記錄外殼不可辨號誌的局部參考；這是後續標註設計修訂，既有 proposal PDF 仍保留原計畫。未來報告需說明此差異：廣義 sign 不能直接等同上述道路 traffic sign 範圍，外部道路標誌比較須先明確定義子類映射及審核子集。
+
 類別差異依據：[BDD100K detection 配置](https://github.com/bdd100k/bdd100k/blob/master/bdd100k/configs/det.toml)、[官方 segmentation 標籤定義](https://github.com/bdd100k/bdd100k/blob/master/bdd100k/label/label.py)。後者的 building 不區分單棟 instances，不能直接替代本專案逐棟 GT。
 
 - `main.tex`：編譯入口。

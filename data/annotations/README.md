@@ -1,6 +1,6 @@
 # 人工 ground truth
 
-2026-11-13 已匯入第一批人工標註草稿，包含 38 筆物件（37 個 polygons、1 個缺少 mask 的旋轉框）。building 尚待補標，尚無已核准的完整 GT。詳見 [匯入與待修正報告](road_pilot_001/README.md)。目前使用中的檔案在：
+2026-11-13 已匯入更新版 v2，包含 46 個 polygons：car 15、building 8、traffic light 3、sign 20。格式檢查通過；人工完整性複核與局部號誌參考的評分處理仍待完成。sign 依 v0.4 納入商業招牌，兩個看不清外殼的號誌保留可見亮點並附不確定性註記。詳見 [匯入報告](road_pilot_001/README.md)。目前使用中的檔案在：
 
 ```text
 data/annotations/road_pilot_001/annotations.coco.json

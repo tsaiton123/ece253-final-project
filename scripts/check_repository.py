@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sam3_baseline.media import load_frames
 from sam3_baseline.categories import CATEGORIES, LABEL_SCHEMA, PROMPTS
+from evaluation.pilot import check_annotation_structure
 
 
 def main():
@@ -70,6 +71,31 @@ def main():
         path = (prompt_dir / name).resolve()
         assert path.is_relative_to(prompt_dir.resolve())
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
+    annotations_dir = ROOT / "data/annotations/road_pilot_001"
+    imported = json.loads((annotations_dir / "import_report.json").read_text())
+    coco_path = annotations_dir / "annotations.coco.json"
+    assert hashlib.sha256(coco_path.read_bytes()).hexdigest() == imported["source_json_sha256"]
+    assert coco_path.read_bytes() == (annotations_dir / imported["preserved_export"]).read_bytes()
+    assert check_annotation_structure(batch, coco_path) == imported["structure"]
+    notes_path = annotations_dir / "annotation_notes.json"
+    notes = json.loads(notes_path.read_text())
+    assert notes["annotation_sha256"] == imported["source_json_sha256"]
+    assert notes["annotation_protocol_version"] == imported["annotation_protocol_version"]
+    assert hashlib.sha256(notes_path.read_bytes()).hexdigest() == imported["annotation_notes_sha256"]
+    assert hashlib.sha256((ROOT / "evaluation/ANNOTATION_PROTOCOL.md").read_bytes()).hexdigest() == imported["annotation_protocol_sha256"]
+    coco = json.loads(coco_path.read_text())
+    by_id = {a["id"]: a for a in coco["annotations"]}
+    category_names = {c["id"]: c["name"] for c in coco["categories"]}
+    for note in notes["annotations"]:
+        a = by_id[note["annotation_id"]]
+        assert a["image_id"] == note["image_id"]
+        assert category_names[a["category_id"]] == note["category"]
+    for manifest_path in annotations_dir.glob("previews*/manifest.json"):
+        preview = json.loads(manifest_path.read_text())
+        snapshots = annotations_dir.glob("exports/*/instances_default.json")
+        assert preview["annotations_sha256"] in {hashlib.sha256(p.read_bytes()).hexdigest() for p in snapshots}
+        for row in preview["previews"]:
+            assert hashlib.sha256((manifest_path.parent / row["preview_file"]).read_bytes()).hexdigest() == row["sha256"]
     tex = (ROOT / "latex/main.tex").read_text()
     for relative in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
         assert (ROOT / "latex" / relative).is_file(), relative

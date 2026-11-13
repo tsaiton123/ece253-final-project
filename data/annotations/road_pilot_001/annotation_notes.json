@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "annotation_protocol_version": "0.4",
+  "annotation_sha256": "fa922e791c9d8f30803045f2552a4db9a3bad0cc5f8ec331f142e52694c79fa5",
+  "scope": "Metadata only; does not modify COCO polygons, set COCO ignore flags, or approve human review.",
+  "human_review_approved": false,
+  "annotations": [
+    {
+      "annotation_id": 11,
+      "image_id": 2,
+      "file_name": "img6078_27s__000000.png",
+      "category": "traffic light",
+      "reference_scope": "visible_emitter_only",
+      "housing_boundary_visible": false,
+      "boundary_uncertain": true,
+      "full_housing_iou_eligible": false,
+      "assessment_source": "user clarification; exported polygons preserved",
+      "evaluation_action": "Retain for visualization; define partial-reference handling before formal mask AP. Do not silently treat as a full-housing mask or delete as background."
+    },
+    {
+      "annotation_id": 16,
+      "image_id": 2,
+      "file_name": "img6078_27s__000000.png",
+      "category": "traffic light",
+      "reference_scope": "visible_emitter_only",
+      "housing_boundary_visible": false,
+      "boundary_uncertain": true,
+      "full_housing_iou_eligible": false,
+      "assessment_source": "user clarification; exported polygons preserved",
+      "evaluation_action": "Retain for visualization; define partial-reference handling before formal mask AP. Do not silently treat as a full-housing mask or delete as background."
+    },
+    {
+      "annotation_id": 17,
+      "image_id": 2,
+      "category": "sign",
+      "sign_subtype": "commercial",
+      "assessment_source": "assistant visual inspection; user explicitly includes commercial signs",
+      "human_subtype_review_complete": false
+    },
+    {
+      "annotation_id": 44,
+      "image_id": 5,
+      "category": "sign",
+      "sign_subtype": "commercial",
+      "assessment_source": "assistant visual inspection; user explicitly includes commercial signs",
+      "human_subtype_review_complete": false
+    },
+    {
+      "annotation_id": 45,
+      "image_id": 5,
+      "category": "sign",
+      "sign_subtype": "commercial",
+      "assessment_source": "assistant visual inspection; user explicitly includes commercial signs",
+      "human_subtype_review_complete": false
+    }
+  ],
+  "sign_subtype_inventory_complete": false
+}
