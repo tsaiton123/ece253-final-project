@@ -6,6 +6,8 @@
 
 開啟 [05_dataset_review.ipynb](notebooks/05_dataset_review.ipynb)，查看第一批五張道路候選影格及人工審核狀態。這份 notebook **只需 CPU，不載入 SAM 3 或 Exposure-slot**。
 
+05 已更新並用目前 46 個 polygons 完整執行，可直接 Run All。它會顯示匯出數量、v0.4 的局部號誌註記與人工 review；pending review 會顯示未核准，不再中斷 notebook，也不自動核准 GT。格式錯誤或註記與標註檔不相符仍會停止。保存的本機 HTML 位於 `outputs/yun_tong/m1_review/05_dataset_review.html`。
+
 接著看 [05b_prompt_sanity_check.ipynb](notebooks/05b_prompt_sanity_check.ipynb) 的四詞 × 五圖結果，再進行人工試標。已發現 sign 會抓到店家招牌、car 可能包含車內區域、traffic light masks 會帶入光暈；[目視檢查紀錄](../results/road_prompt_check/README.md) 列出具體圖片、mask IDs 與分數。
 
 2026-11-13 已匯入更新版 v2 的 46 個 polygons，建築已補標、旋轉框已改成 polygon，結構檢查通過。依使用者澄清，sign 納入商業招牌；外殼看不清的號誌保留可見亮點並註記為局部參考。現在依 [匯入檢查報告](../data/annotations/road_pilot_001/README.md) 做完整性複核及分支疊圖比較；不需刪除商業招牌或猜畫號誌外殼。正式 AP 的局部參考處理仍待完成。

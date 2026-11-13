@@ -16,7 +16,7 @@ Yun-Tong Tsai · Gary Weng
 | [02 視覺提示分割](notebooks/02_visual_prompt_segmentation.ipynb) | 正點、框、正負點，三種選取球形建築的方式 |
 | [03 自動 mask 生成](notebooks/03_automatic_mask_generation.ipynb) | 32×32 全圖自動點網格，沒有文字類別或自動 descriptor |
 | [04 影片分割與追蹤](notebooks/04_video_segmentation_tracking.ipynb) | 首幀選兩個物件，以 temporal memory 維持跨幀 ID |
-| [05 道路資料與標註檢查](yun_tong/notebooks/05_dataset_review.ipynb) | CPU 可跑的五張道路候選圖、來源與 split、人工審核狀態 |
+| [05 道路資料與標註檢查](yun_tong/notebooks/05_dataset_review.ipynb) | CPU 可跑：五張原圖、46 個 polygons 的格式／數量、局部號誌參考與人工審核狀態 |
 | [05b 四詞 × 五圖概念檢查](yun_tong/notebooks/05b_prompt_sanity_check.ipynb) | 20 組真實 SAM 3 文字推論，保留數量、分數、逐物件疊圖；不是 GT 或 AP 評估 |
 | [LaTeX 原始碼](latex/main.tex) / [proposal PDF](latex/proposal.pdf) | 已加入 SAM 3 下游任務的最新版 proposal，含 Gary 的去反光方法 |
 | [追蹤影片](results/tracking.mp4) / [原始抽樣預覽](data/sample_clip/original_preview.mp4) | 同一段第 40–50 秒、1 fps 的 10 秒預覽 |
