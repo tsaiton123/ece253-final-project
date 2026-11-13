@@ -1,5 +1,6 @@
 {
-  "status": "planned_not_implemented",
+  "status": "classical_implemented_not_tuned; learned_method_not_implemented",
+  "initial_experiment_config": "yun_tong/configs/classical_pilot.json",
   "input": "display-encoded BT.709 RGB float32, same working-frame grid",
   "output": "same height/width, RGB float32 in [0,1]",
   "classical_grid": {

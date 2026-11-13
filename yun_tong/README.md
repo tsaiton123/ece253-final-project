@@ -43,14 +43,16 @@ python -m evaluation.pilot check \
 |---|---|
 | `notebooks/05_dataset_review.ipynb` | 已建立並執行：資料來源、五張候選圖、標註狀態、下一步 |
 | `notebooks/05b_prompt_sanity_check.ipynb` | 四個詞 × 五張圖片的真實 SAM 3 概念檢查；分數與疊圖不是 GT |
-| `exposure/` | 曝光方法的程式位置；A／B／Exposure-slot 尚未實作 |
+| `notebooks/06_classical_exposure.ipynb` | Original／gamma-only／A／B 固定設定比較、CPU 正確性診斷與 SAM 3 推論；未計算 AP |
+| `exposure/` | 已實作 A 全域曲線與 B self-guided base/detail；Exposure-slot 尚未實作 |
+| `configs/classical_pilot.json` | 06 的單組四分支設定；未依準確率調參 |
 | `configs/pilot.json` | 五張試標 → 20–30 張 development pilot 的規則 |
 | `configs/initial_batch.json` | 本批影格選擇與排除原因 |
 | `configs/exposure_plan.json` | Proposal 的參數規劃，不是已選出的最佳參數 |
 | `../evaluation/` | 兩人共用的資料與標註檢查；mask AP 評分留待 M1.3 |
 | `../outputs/yun_tong/` | 本機檢查圖、HTML、實驗輸出，Git 忽略 |
 
-接下來的 notebook 規劃為 06 classical exposure、07 Exposure-slot、08 exposure evaluation；目前未用空白 notebook 假裝已完成這三項。
+06 已建立；接下來規劃 07 Exposure-slot、08 exposure evaluation，這兩項尚未完成。先以 06 的固定小樣本結果驗證資料流，再完成評分器與相同九組參數的正式 development 搜尋。
 
 ## 共用環境與模型
 
@@ -63,5 +65,7 @@ jupyter lab yun_tong/notebooks
 先沿用主 README 的共用 Python 環境與模型下載方式；05 不需要權重。曝光方法優先共用環境，只有實際發生 Exposure-slot 套件衝突時才另建環境。模型權重不複製到個人資料夾。
 
 05b 重跑時預設讀 `models/sam3`，亦可用 `SAM3_MODEL_DIR` 指定共用模型位置。設 `RUN_INFERENCE=False` 會讀 repo 保存結果，不載入模型；原始 NPZ 候選 masks 留在本機 `outputs/yun_tong/prompt_check/`。人工標註要以原圖及約定為準，並交叉審核漏標，避免只沿著模型輪廓畫。
+
+06 使用相同環境；`RUN_SAM3=False` 只重跑 CPU 曝光並讀保存推論。預設模型位置依序為 `SAM3_MODEL_DIR`、repo 的 `models/sam3` 或既有相鄰 `sam3-baseline/models/sam3`。更換 device backend／推論套件時關閉 `REUSE_ORIGINAL`。完整輸出留在 `outputs/yun_tong/classical_exposure/`，精選 [06 結果](../results/classical_exposure/README.md) 隨 Git 保存。
 
 M1 目前完成的是資料準備與審核工具；人工 GT、mask AP evaluator、正式 baseline 評分仍待完成。

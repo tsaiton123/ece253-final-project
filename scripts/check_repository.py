@@ -14,13 +14,15 @@ sys.path.insert(0, str(ROOT))
 from sam3_baseline.media import load_frames
 from sam3_baseline.categories import CATEGORIES, LABEL_SCHEMA, PROMPTS
 from evaluation.pilot import check_annotation_structure
+from yun_tong.exposure.pilot import load_saved
 
 
 def main():
     demos = sorted((ROOT / "notebooks").glob("0*.ipynb"))
     assert len(demos) == 4, "Expected the four demonstration notebooks"
     notebooks = demos + [ROOT / "yun_tong/notebooks/05_dataset_review.ipynb",
-                         ROOT / "yun_tong/notebooks/05b_prompt_sanity_check.ipynb"]
+                         ROOT / "yun_tong/notebooks/05b_prompt_sanity_check.ipynb",
+                         ROOT / "yun_tong/notebooks/06_classical_exposure.ipynb"]
     for path in notebooks:
         nb = nbformat.read(path, as_version=4)
         nbformat.validate(nb)
@@ -96,6 +98,25 @@ def main():
         assert preview["annotations_sha256"] in {hashlib.sha256(p.read_bytes()).hexdigest() for p in snapshots}
         for row in preview["previews"]:
             assert hashlib.sha256((manifest_path.parent / row["preview_file"]).read_bytes()).hexdigest() == row["sha256"]
+    exposure = load_saved(ROOT, ROOT / "results/classical_exposure")
+    branches = {b["id"] for b in exposure["experiment"]["branches"]}
+    expected_pairs = {(name,branch,prompt) for name in names for branch in branches for prompt in PROMPTS}
+    assert len(exposure["pairs"]) == len(expected_pairs) == 80
+    assert {(p["file_name"],p["branch"],p["prompt"]) for p in exposure["pairs"]} == expected_pairs
+    assert exposure["inference_pairs_executed"] + exposure["cached_pairs_reused"] == 80
+    assert exposure["inference_pairs_executed"] == sum(not p["cached"] for p in exposure["pairs"])
+    assert exposure["annotations_sha256"] == imported["source_json_sha256"]
+    assert exposure["annotation_notes_sha256"] == imported["annotation_notes_sha256"]
+    assert exposure["review_sha256"] == hashlib.sha256((batch/"review.json").read_bytes()).hexdigest()
+    assert exposure["ground_truth_modified"] is False and exposure["measured_accuracy"] is None
+    for pair in exposure["pairs"]:
+        assert pair["candidate_count"] == len(pair["instances"])
+        assert pair["display_count"] == sum(x["score"] >= config["display_threshold"] for x in pair["instances"])
+        if pair["cached"]:
+            assert pair["branch"] == "original"
+            assert pair["source_summary_sha256"] == hashlib.sha256((prompt_dir/"summary.json").read_bytes()).hexdigest()
+    assert len(exposure["sanity"]["identity"]) == 10
+    assert all(x["uint8_pixels_exact"] and x["float32_max_abs_error"] <= 1e-7 for x in exposure["sanity"]["identity"])
     tex = (ROOT / "latex/main.tex").read_text()
     for relative in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
         assert (ROOT / "latex" / relative).is_file(), relative

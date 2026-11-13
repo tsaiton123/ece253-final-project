@@ -1,0 +1,19 @@
+{
+  "experiment": "06_classical_exposure_pilot",
+  "purpose": "Fixed exploratory settings; not selected by accuracy or visual tuning",
+  "batch": "data/pilots/road_pilot_001",
+  "baseline_config": "configs/baseline.json",
+  "annotation_protocol_version": "0.4",
+  "model_input_encoding": "round-to-nearest RGB uint8 from float32, lossless PNG; same grid as Original",
+  "branches": [
+    {"id": "original", "title": "Original", "config": null},
+    {"id": "gamma_only", "title": "A: gamma only", "config": {"method": "global", "gamma": 0.85, "highlight_strength": 0.0, "highlight_knee": 0.75, "guided_radius": 16, "guided_regularization": 0.001, "epsilon": 0.000001}},
+    {"id": "a_global", "title": "A: gamma + highlights", "config": {"method": "global", "gamma": 0.85, "highlight_strength": 1.0, "highlight_knee": 0.75, "guided_radius": 16, "guided_regularization": 0.001, "epsilon": 0.000001}},
+    {"id": "b_local", "title": "B: local base/detail", "config": {"method": "local", "gamma": 0.85, "highlight_strength": 1.0, "highlight_knee": 0.75, "guided_radius": 16, "guided_regularization": 0.001, "epsilon": 0.000001}}
+  ],
+  "enhancement_timing": {"warmup_per_image_branch": 1, "measured_repetitions": 3},
+  "sam_warmup_prompts": 0,
+  "candidate_threshold_changed": false,
+  "mask_ap_computed": false,
+  "test_data_used": false
+}

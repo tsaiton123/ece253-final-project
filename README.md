@@ -4,7 +4,7 @@
 
 Yun-Tong Tsai · Gary Weng
 
-本 repository 收錄 project proposal、SAM 3 基礎流程與四種功能示範，以及 Yun-Tong 的 M1 資料準備工作區。研究目標是比較曝光調整／去反光是否改善固定 SAM 3 的下游分割；**目前完成 baseline、功能示範、五張道路影格的 prompt 檢查，並收到第一批人工標註草稿；尚未完成 enhancement 比較、完整 GT 或 mAP 評估**。
+本 repository 收錄 project proposal、SAM 3 基礎流程與四種功能示範，以及 Yun-Tong 的資料與曝光工作區。研究目標是比較曝光調整／去反光是否改善固定 SAM 3 的下游分割；**目前完成 baseline、功能示範、五張道路影格的 prompt 檢查、A／B 固定設定小樣本測試，並收到人工標註草稿；尚未完成正式調參、完整 GT 或 held-out mAP 評估**。
 
 01–04 使用直升機內隔玻璃拍攝的夜景；新增 05 使用汽車前擋風玻璃道路影片。兩者都由 HDR 轉成 SDR 工作影格，不是 proposal 預定的新拍 native-SDR 主測試集。
 
@@ -18,6 +18,7 @@ Yun-Tong Tsai · Gary Weng
 | [04 影片分割與追蹤](notebooks/04_video_segmentation_tracking.ipynb) | 首幀選兩個物件，以 temporal memory 維持跨幀 ID |
 | [05 道路資料與標註檢查](yun_tong/notebooks/05_dataset_review.ipynb) | CPU 可跑：五張原圖、46 個 polygons 的格式／數量、局部號誌參考與人工審核狀態 |
 | [05b 四詞 × 五圖概念檢查](yun_tong/notebooks/05b_prompt_sanity_check.ipynb) | 20 組真實 SAM 3 文字推論，保留數量、分數、逐物件疊圖；不是 GT 或 AP 評估 |
+| [06 Classical exposure](yun_tong/notebooks/06_classical_exposure.ipynb) | Original／gamma-only／A／B 五圖比較、identity 與 clipping 診斷、固定 SAM 3；單組開發設定，沒有 AP |
 | [LaTeX 原始碼](latex/main.tex) / [proposal PDF](latex/proposal.pdf) | 已加入 SAM 3 下游任務的最新版 proposal，含 Gary 的去反光方法 |
 | [追蹤影片](results/tracking.mp4) / [原始抽樣預覽](data/sample_clip/original_preview.mp4) | 同一段第 40–50 秒、1 fps 的 10 秒預覽 |
 
@@ -36,6 +37,8 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 05b 沿用 01 的文字分割方式，對五張道路圖片跑固定四個 prompts。重跑推論需要本機 SAM 3 權重；若設 `RUN_INFERENCE=False`，可直接讀取 repo 中的 [保存結果](results/road_prompt_check/README.md)，不載入模型。五張已用於 development 概念檢查，不能當成未看過的 test；人工標註仍依目標規則，不能配合模型漏檢改答案。
 
 2026-11-13 更新版已匯入 [46 個人工 polygons 與逐圖檢查報告](data/annotations/road_pilot_001/README.md)：car 15、building 8、traffic light 3、sign 20。建築已補標，缺少 mask 的旋轉框已修正，格式檢查通過；人工完整性複核與正式評分仍待完成。
+
+06 的 A／B 實作位於 [yun_tong/exposure](yun_tong/exposure/README.md)，設定見 [classical_pilot.json](yun_tong/configs/classical_pilot.json)。`RUN_SAM3=True` 重跑實際推論，`False` 則重跑 CPU 曝光並讀取保存的 SAM 結果。Original 重用 05b 前會核對來源、模型與環境；更換 backend 或推論套件版本請設 `REUSE_ORIGINAL=False`。這輪不是九組參數搜尋或最終 test 成績，結果見 [06 比較紀錄](results/classical_exposure/README.md)。
 
 目前四類固定使用 `car / building / traffic light / sign`。2026-11-13 [標註規則 v0.4](evaluation/ANNOTATION_PROTOCOL.md) 依使用者澄清將 sign 定為包含道路標誌與商業招牌的廣義標牌。外殼不可辨的兩個號誌保留可見亮點並另註記為局部參考，不猜畫外殼，也不直接當完整燈體 GT 評分。類別 IDs、prompts、圖片與舊推論不變；protocol 版本獨立保存。舊示範中的 person 預測保留為歷史結果。
 
@@ -115,7 +118,7 @@ python -m unittest discover -s tests -v
 python scripts/check_repository.py
 ```
 
-測試涵蓋 baseline 色彩／抽樣處理、mask 後處理、空預測與失敗狀態，以及 M1 的 session split、圖片完整性、polygon 格式及人工審核狀態。Repository 檢查驗證六份 notebook、範例影格 hashes、20 組道路 prompt 結果、LaTeX 依賴、攜帶式路徑與檔案大小。原始 notebook 的四種真實 MPS 推論已執行並保存。
+測試涵蓋 baseline、M1 標註格式／審核及 A／B 曲線、guided filter 獨立參考、identity、範圍與輸入檢查。Repository 檢查驗證七份 notebook、範例影格 hashes、20 組道路 prompt 結果、80 組曝光分支比較紀錄、LaTeX 依賴與可攜檔案。保存的計數是模型預測，尚無 AP 成績。
 
 [UPLOAD_MANIFEST.md](UPLOAD_MANIFEST.md) 列出上傳與排除的項目。3.2 GiB 權重、完整原始 MOV、虛擬環境、快取、憑證、重複草稿與暫存推論檔均不收錄。
 

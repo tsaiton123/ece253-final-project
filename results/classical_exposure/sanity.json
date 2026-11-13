@@ -1,0 +1,65 @@
+{
+  "identity": [
+    {
+      "file_name": "img6078_08s__000000.png",
+      "method": "global",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6078_08s__000000.png",
+      "method": "local",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "method": "global",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "method": "local",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "method": "global",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "method": "local",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "method": "global",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "method": "local",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "method": "global",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "method": "local",
+      "float32_max_abs_error": 0.0,
+      "uint8_pixels_exact": true
+    }
+  ],
+  "all_outputs_finite_bounded_same_grid": true
+}

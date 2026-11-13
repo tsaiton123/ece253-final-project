@@ -1,5 +1,4 @@
-"""Exposure implementations will be added in M2/M3.
+"""Classical exposure A (global) and B (self-guided base/detail)."""
+from .classical import ExposureConfig, enhance, enhance_with_diagnostics
 
-Planned interface: enhance(image_rgb_float32, config) -> same-size RGB float32.
-No placeholder identity output is presented as a completed enhancement method.
-"""
+__all__ = ["ExposureConfig", "enhance", "enhance_with_diagnostics"]
