@@ -1,0 +1,39 @@
+{
+  "annotations_sha256": "c14843e59f77cea2f2bf3007b34160928a5cc776035a73311054033c7ca4535f",
+  "crop_xyxy": [
+    0,
+    380,
+    720,
+    900
+  ],
+  "annotation_coordinates_changed": false,
+  "human_review_approved": false,
+  "note": "Previews only. Red rectangles mark stored bounding boxes with no polygon; rotation is not reconstructed.",
+  "previews": [
+    {
+      "file_name": "img6078_08s__000000.png",
+      "preview_file": "01_img6078_08s__000000.png",
+      "sha256": "f53fd3976608da08b648bc93ab1ee378a73c09896a5f73a7e824b5c0a20fc08a"
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "preview_file": "02_img6078_27s__000000.png",
+      "sha256": "34be823bc0c317e9068bd78fc9a6c9229e3ef2a5af9f4d4c37ea0a0f79699c8e"
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "preview_file": "03_img6079_41s__000000.png",
+      "sha256": "34d7249ed6be60f08bc3d1d9d29aad7cbac52c7dd8f7b66566ff1b88289e4e90"
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "preview_file": "04_img6080_16s__000000.png",
+      "sha256": "576f199c14f5cd6cfb1381825503caf7a2aa9babe7b65b950f385fc6cd2d58c0"
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "preview_file": "05_img6088_04s__000000.png",
+      "sha256": "5df4ac60d52c76c2ba4d821cee18ab0da8c6147a0bcc804f8da8c51a584b0d56"
+    }
+  ]
+}

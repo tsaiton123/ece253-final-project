@@ -8,7 +8,7 @@ import zipfile
 
 from PIL import Image
 
-from evaluation.pilot import CATEGORIES, PilotError, check_annotations, load_registry, prepare_batch, write_json
+from evaluation.pilot import CATEGORIES, PilotError, check_annotation_structure, check_annotations, load_registry, prepare_batch, write_json
 from sam3_baseline.common import sha256
 
 
@@ -93,6 +93,25 @@ class PilotTests(unittest.TestCase):
         self.batch_and_coco()
         with self.assertRaisesRegex(PilotError, "review incomplete"):
             self.check()
+
+    def test_structure_inspection_does_not_approve_pending_review(self):
+        self.batch_and_coco(empty=False)
+        before = (self.batch / "review.json").read_bytes()
+        result = check_annotation_structure(self.batch, self.batch / "annotations.coco.json")
+        self.assertEqual(result["status"], "polygon_format_passed_review_required")
+        self.assertFalse(result["human_review_checked"])
+        self.assertIsNone(result["metrics"])
+        self.assertEqual(result["instances"], 1)
+        self.assertEqual((self.batch / "review.json").read_bytes(), before)
+        with self.assertRaisesRegex(PilotError, "review incomplete"):
+            self.check()
+
+    def test_structure_inspection_rejects_rotated_box_without_mask(self):
+        _, coco = self.batch_and_coco(empty=False)
+        coco["annotations"][0].update(segmentation=[], attributes={"rotation": 314.8})
+        write_json(self.batch / "annotations.coco.json", coco)
+        with self.assertRaisesRegex(PilotError, "Annotation 9.*polygon masks"):
+            check_annotation_structure(self.batch, self.batch / "annotations.coco.json")
 
     def test_registry_cannot_relabel_prepared_split_or_input_group(self):
         path = self.prepared / "manifest.json"

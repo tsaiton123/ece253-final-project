@@ -4,7 +4,7 @@
 
 Yun-Tong Tsai · Gary Weng
 
-本 repository 收錄 project proposal、SAM 3 基礎流程與四種功能示範，以及 Yun-Tong 的 M1 資料準備工作區。研究目標是比較曝光調整／去反光是否改善固定 SAM 3 的下游分割；**目前完成 baseline、功能示範與五張道路影格的標註準備，尚未完成 enhancement 比較、人工標註或 mAP 評估**。
+本 repository 收錄 project proposal、SAM 3 基礎流程與四種功能示範，以及 Yun-Tong 的 M1 資料準備工作區。研究目標是比較曝光調整／去反光是否改善固定 SAM 3 的下游分割；**目前完成 baseline、功能示範、五張道路影格的 prompt 檢查，並收到第一批人工標註草稿；尚未完成 enhancement 比較、完整 GT 或 mAP 評估**。
 
 01–04 使用直升機內隔玻璃拍攝的夜景；新增 05 使用汽車前擋風玻璃道路影片。兩者都由 HDR 轉成 SDR 工作影格，不是 proposal 預定的新拍 native-SDR 主測試集。
 
@@ -34,6 +34,8 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 05 只需 `.[notebooks]` 依賴，不需要模型、GPU 或 Hugging Face 登入。它會驗證圖片與標註狀態；mask AP evaluator 尚待 M1.3 實作。原有 01–04 的用途與執行結果保持不變。
 
 05b 沿用 01 的文字分割方式，對五張道路圖片跑固定四個 prompts。重跑推論需要本機 SAM 3 權重；若設 `RUN_INFERENCE=False`，可直接讀取 repo 中的 [保存結果](results/road_prompt_check/README.md)，不載入模型。五張已用於 development 概念檢查，不能當成未看過的 test；人工標註仍依目標規則，不能配合模型漏檢改答案。
+
+2026-11-13 已匯入 [38 筆人工標註與逐圖檢查報告](data/annotations/road_pilot_001/README.md)。building 尚未標；一個 sign 只有旋轉框，另有商業招牌與號誌輪廓待複查。原始匯出完整保留，尚未核准為 GT。
 
 2026-11-11 類別修訂：依使用者確認的素材內容，以 building 替換 person，再新增路標 sign，正式比較固定使用 `car / building / traffic light / sign`。建築逐棟標註、路標逐塊牌面標註；sign 不含商業招牌、支架或光暈。圖片包不變，現有標註需補查 sign 並重新審核全圖。舊示範中的 person 預測保留為歷史結果。
 

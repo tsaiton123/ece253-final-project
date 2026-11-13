@@ -1,6 +1,6 @@
 # M1 共用資料與標註準備
 
-已實作 session registry、候選標註包、人工審核狀態與 COCO polygon 初步檢查。**尚未實作 mask AP evaluator，也沒有產生 ground truth。**
+已實作 session registry、候選標註包、人工審核狀態與 COCO polygon 初步檢查。2026-11-13 已收到 [第一批人工標註草稿](../data/annotations/road_pilot_001/README.md)，待補建築與修正；**尚未實作 mask AP evaluator，也沒有核准完整 ground truth。**
 
 目前類別為 `car`、`building`、`traffic light`、`sign`，與 SAM 3 baseline 共用 `sam3_baseline/categories.py`。2026-11-11 的 v3 在 building 替換 person 後新增 sign；原三類 IDs 保留，sign 為 4。舊版 task／COCO export 明確拒絕，必須補查所有目標後重新審核，不能把缺少 sign 的舊三類標註視為四類完整 GT。
 
@@ -20,5 +20,7 @@ python -m evaluation.pilot check \
 規則：同一次 session 不能跨 split；同一影片的不同名稱不能形成不同 session／split；pilot 拒絕 test split；helicopter 必須是 demo 並加 `--allow-demo`；HDR-derived 與 native SDR 不混在同一批。
 
 `check` 接受初始 polygon workflow，拒絕 boxes-only、RLE、crowd/ignore、未審核空標註與帶模型 score 的 prediction JSON。這些限制是目前檢查器支援範圍，未宣稱整個 COCO 格式只允許 polygons。未來擴充 mask decoder 與評分器時再接入其他表示法。
+
+`inspect --batch ... --annotations ...` 使用同一套結構檢查，但不要求也不宣稱已有人工作業審核；可以在尚未填 review 時找出缺少 polygon 等匯出問題。`check` 仍必須同時通過結構與人工審核。兩者都不會修改標註或代填 review，也不計算 AP。
 
 第一批的規則見 [ANNOTATION_PROTOCOL.md](ANNOTATION_PROTOCOL.md)。單元測試中的人工合成 polygons 僅為軟體測試 fixtures，與研究資料／研究成績分開。

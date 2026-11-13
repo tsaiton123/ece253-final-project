@@ -8,6 +8,8 @@
 
 接著看 [05b_prompt_sanity_check.ipynb](notebooks/05b_prompt_sanity_check.ipynb) 的四詞 × 五圖結果，再進行人工試標。已發現 sign 會抓到店家招牌、car 可能包含車內區域、traffic light masks 會帶入光暈；[目視檢查紀錄](../results/road_prompt_check/README.md) 列出具體圖片、mask IDs 與分數。
 
+2026-11-13 已匯入第一批人工標註草稿。現在先依 [匯入檢查報告](../data/annotations/road_pilot_001/README.md) 補建築、修正 sign #7 的缺失 polygon，並複查商業招牌與號誌輪廓，再重新匯出 COCO。38 筆草稿尚未核准為完整 GT。
+
 2026-11-11：已檢視使用者新增的五段 MOV。從 IMG_6078、IMG_6079、IMG_6080、IMG_6088 選出五張工作影格；IMG_6076 的受檢視畫面動態模糊較重，留待之後複查。使用者確認目前素材無可用行人，研究類別改為 car／building／traffic light／sign；五張仍待人工標註。
 
 原片均為 HLG／BT.2020、Dolby Vision 8.4 base layer，經既有固定 Hable 流程轉為 720×1280 SDR 工作影格，列為 **hdr_derived development pilot**。這批不能冒稱 proposal 預定的新拍 native-SDR 測試資料。

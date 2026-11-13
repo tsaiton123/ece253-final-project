@@ -150,17 +150,12 @@ def prepare_batch(root, clip_ids, output, count=5, allow_demo=False):
     return task
 
 
-def check_annotations(batch_dir, annotations_path, review_path=None):
-    """Check COCO polygon structure and human review, without calculating AP.
-
-    An empty annotation list is accepted only after every image is explicitly
-    reviewed as empty. RLE/crowd are rejected rather than silently mis-scored.
-    """
+def check_annotation_structure(batch_dir, annotations_path):
+    """Inspect COCO polygon structure without asserting human review or GT readiness."""
     batch_dir = Path(batch_dir)
     task = read_json(batch_dir / "task.json")
     if task.get("label_schema") != LABEL_SCHEMA or task.get("categories") != CATEGORIES:
         raise PilotError("Batch uses an old/different label schema; review its labels before migration")
-    review = read_json(review_path or batch_dir / "review.json")
     coco = read_json(annotations_path)
     if not isinstance(coco, dict) or any(not isinstance(coco.get(key), list)
                                         for key in ("images", "categories", "annotations")):
@@ -171,13 +166,6 @@ def check_annotations(batch_dir, annotations_path, review_path=None):
     for filename, row in expected.items():
         if Path(filename).name != filename or sha256(batch_dir / "images" / filename) != row["sha256"]:
             raise PilotError(f"Batch image missing or changed: {filename}")
-    reviews = review.get("images", [])
-    states = {row["file_name"]: row for row in reviews}
-    if len(states) != len(reviews) or set(states) != set(expected):
-        raise PilotError("Review inventory must exactly match the task images")
-    for name, entry in states.items():
-        if entry.get("status") not in {"annotated", "empty"} or not entry.get("reviewed_by", "").strip():
-            raise PilotError(f"Human review incomplete: {name}")
     categories = coco.get("categories", [])
     cat_by_id = {row["id"]: row["name"] for row in categories}
     if len(cat_by_id) != len(categories) or sorted(cat_by_id.values()) != sorted(c["name"] for c in CATEGORIES):
@@ -208,7 +196,7 @@ def check_annotations(batch_dir, annotations_path, review_path=None):
         image = image_by_id[annotation["image_id"]]
         polygons = annotation.get("segmentation")
         if not isinstance(polygons, list) or not polygons:
-            raise PilotError("This initial pilot requires polygon masks, not boxes-only or RLE")
+            raise PilotError(f"Annotation {identifier} ({image['file_name']}) requires polygon masks, not boxes-only or RLE")
         for polygon in polygons:
             if not isinstance(polygon, list) or len(polygon) < 6 or len(polygon) % 2:
                 raise PilotError("A polygon needs at least three xy vertices")
@@ -223,13 +211,30 @@ def check_annotations(batch_dir, annotations_path, review_path=None):
         name = image["file_name"]
         counts[name] += 1
         category_counts[cat_by_id[annotation["category_id"]]] += 1
-    for name, count in counts.items():
+    return {"status": "polygon_format_passed_review_required", "kind": task["kind"],
+            "images": len(expected), "instances": sum(counts.values()),
+            "image_counts": counts, "category_counts": category_counts,
+            "human_review_checked": False, "scoring_implemented": False, "metrics": None,
+            "note": "Format only; does not establish annotation completeness, correct boundaries or reviewed GT."}
+
+
+def check_annotations(batch_dir, annotations_path, review_path=None):
+    """Require valid polygons AND explicit human review; do not calculate AP."""
+    result = check_annotation_structure(batch_dir, annotations_path)
+    review = read_json(review_path or Path(batch_dir) / "review.json")
+    reviews = review.get("images", [])
+    states = {row["file_name"]: row for row in reviews}
+    if len(states) != len(reviews) or set(states) != set(result["image_counts"]):
+        raise PilotError("Review inventory must exactly match the task images")
+    for name, entry in states.items():
+        if entry.get("status") not in {"annotated", "empty"} or not entry.get("reviewed_by", "").strip():
+            raise PilotError(f"Human review incomplete: {name}")
+    for name, count in result["image_counts"].items():
         expected_status = "annotated" if count else "empty"
         if states[name]["status"] != expected_status:
             raise PilotError(f"Review status disagrees with exported instances: {name}")
-    return {"status": "polygon_format_and_review_passed", "kind": task["kind"],
-            "reviewed_images": len(expected), "instances": sum(counts.values()),
-            "category_counts": category_counts, "scoring_implemented": False, "metrics": None,
+    return {**result, "status": "polygon_format_and_review_passed",
+            "reviewed_images": result["images"], "human_review_checked": True,
             "note": "Structural checks do not establish correct object labels/boundaries; retain human cross-review."}
 
 
@@ -246,6 +251,9 @@ def main():
     check.add_argument("--batch", type=Path, required=True)
     check.add_argument("--annotations", type=Path, required=True)
     check.add_argument("--review", type=Path)
+    inspect = commands.add_parser("inspect", help="Check format only; never assert reviewed ground truth")
+    inspect.add_argument("--batch", type=Path, required=True)
+    inspect.add_argument("--annotations", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "inventory":
@@ -257,6 +265,8 @@ def main():
             task = prepare_batch(ROOT, args.clip_id, args.output, args.count, args.allow_demo)
             result = {"output": str(args.output), "kind": task["kind"], "images": len(task["images"]),
                       "contains_ground_truth": False, "next": "Human annotation and review"}
+        elif args.command == "inspect":
+            result = check_annotation_structure(args.batch, args.annotations)
         else:
             result = check_annotations(args.batch, args.annotations, args.review)
         print(json.dumps(result, indent=2, ensure_ascii=False))

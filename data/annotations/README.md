@@ -1,6 +1,6 @@
 # 人工 ground truth
 
-目前沒有任何已完成的人工標註。請將第一批 polygon COCO JSON 放在：
+2026-11-13 已匯入第一批人工標註草稿，包含 38 筆物件（37 個 polygons、1 個缺少 mask 的旋轉框）。building 尚待補標，尚無已核准的完整 GT。詳見 [匯入與待修正報告](road_pilot_001/README.md)。目前使用中的檔案在：
 
 ```text
 data/annotations/road_pilot_001/annotations.coco.json
