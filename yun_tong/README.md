@@ -44,6 +44,8 @@ python -m evaluation.pilot check \
 | `notebooks/05_dataset_review.ipynb` | 已建立並執行：資料來源、五張候選圖、標註狀態、下一步 |
 | `notebooks/05b_prompt_sanity_check.ipynb` | 四個詞 × 五張圖片的真實 SAM 3 概念檢查；分數與疊圖不是 GT |
 | `notebooks/06_classical_exposure.ipynb` | Original／gamma-only／A／B 固定設定比較、CPU 正確性診斷與 SAM 3 推論；未計算 AP |
+| `notebooks/07_local_filter_sensitivity.ipynb` | 固定 gamma=0.85、a=2，九組濾波參數的基底與曝光診斷；CPU，無 AP |
+| `local_sensitivity.py`／`configs/local_sensitivity.json` | 07 的可重現執行器與固定探索網格 |
 | `exposure/` | 已實作 A 全域曲線與 B self-guided base/detail；Exposure-slot 尚未實作 |
 | `configs/classical_pilot.json` | 06 的單組四分支設定；未依準確率調參 |
 | `configs/pilot.json` | 五張試標 → 20–30 張 development pilot 的規則 |
@@ -52,7 +54,7 @@ python -m evaluation.pilot check \
 | `../evaluation/` | 兩人共用的資料與標註檢查；mask AP 評分留待 M1.3 |
 | `../outputs/yun_tong/` | 本機檢查圖、HTML、實驗輸出，Git 忽略 |
 
-06 已建立；接下來規劃 07 Exposure-slot、08 exposure evaluation，這兩項尚未完成。先以 06 的固定小樣本結果驗證資料流，再完成評分器與相同九組參數的正式 development 搜尋。
+06 與 07 已建立；07 用於 local 濾波敏感度分析。Exposure-slot 的實作 notebook 另行安排，08 exposure evaluation 仍待完成。正式 development SAM／AP 搜尋尚未執行。
 
 ## 共用環境與模型
 

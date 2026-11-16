@@ -15,6 +15,7 @@ from sam3_baseline.media import load_frames
 from sam3_baseline.categories import CATEGORIES, LABEL_SCHEMA, PROMPTS
 from evaluation.pilot import check_annotation_structure
 from yun_tong.exposure.pilot import load_saved
+from yun_tong.local_sensitivity import load_saved as load_local_sensitivity
 
 
 def main():
@@ -22,7 +23,8 @@ def main():
     assert len(demos) == 4, "Expected the four demonstration notebooks"
     notebooks = demos + [ROOT / "yun_tong/notebooks/05_dataset_review.ipynb",
                          ROOT / "yun_tong/notebooks/05b_prompt_sanity_check.ipynb",
-                         ROOT / "yun_tong/notebooks/06_classical_exposure.ipynb"]
+                         ROOT / "yun_tong/notebooks/06_classical_exposure.ipynb",
+                         ROOT / "yun_tong/notebooks/07_local_filter_sensitivity.ipynb"]
     for path in notebooks:
         nb = nbformat.read(path, as_version=4)
         nbformat.validate(nb)
@@ -31,7 +33,8 @@ def main():
         for cell in code_cells:
             compile(cell.source, str(path), "exec")
             assert not any(o.output_type == "error" for o in cell.outputs), path
-        assert any("image/png" in o.get("data", {}) for c in code_cells for o in c.outputs), path
+        assert any(mime in o.get("data", {}) for c in code_cells for o in c.outputs
+                   for mime in ("image/png", "image/jpeg")), path
         assert "data:video/" not in path.read_text(), "Share MP4 files instead of embedding duplicates"
     manifest = load_frames(ROOT / "data/sample_clip")
     assert manifest["frame_count"] == 10
@@ -144,6 +147,30 @@ def main():
         artifact = (grid_dir/name).resolve()
         assert artifact.is_relative_to(grid_dir.resolve())
         assert hashlib.sha256(artifact.read_bytes()).hexdigest() == digest
+    sensitivity = load_local_sensitivity(ROOT, ROOT / "results/local_filter_sensitivity")
+    settings07 = sensitivity["config"]
+    assert settings07["gamma"] == .85 and settings07["highlight_strength"] == 2
+    assert settings07["guided_radius"] == [16, 32, 64]
+    assert settings07["guided_regularization"] == [.001, .01, .1]
+    expected07 = {(name, radius, reg) for name in names for radius in settings07["guided_radius"]
+                  for reg in settings07["guided_regularization"]}
+    assert len(sensitivity["rows"]) == len(expected07) == 45
+    assert {(r["file_name"], r["guided_radius"], r["guided_regularization"]) for r in sensitivity["rows"]} == expected07
+    assert len(sensitivity["controls"]) == 5 and len(sensitivity["figures"]) == 30
+    assert len(sensitivity["identity_checks"]) == 45
+    assert all(r["pixels_exact"] and r["float_max_error"] <= 1e-7 for r in sensitivity["identity_checks"])
+    assert len(sensitivity["reproduction_checks"]) == 10
+    assert all(r["png_hash_matches"] for r in sensitivity["reproduction_checks"])
+    assert len(sensitivity["luma_reference_checks"]) == 5
+    assert all(r["max_abs_error"] <= 5e-16 for r in sensitivity["luma_reference_checks"])
+    assert sensitivity["all_outputs_finite_bounded_same_grid"]
+    assert sensitivity["measured_accuracy"] is None and sensitivity["selected_parameters"] is None
+    for row in sensitivity["rows"]:
+        if (row["guided_radius"], row["guided_regularization"]) == (16, .001):
+            previous_row = next(r for r in grid_result["rows"]
+                                if (r["file_name"], r["method"], r["gamma"], r["highlight_strength"]) ==
+                                (row["file_name"], "local", .85, 2))
+            assert row["output_sha256"] == previous_row["output_sha256"]
     tex = (ROOT / "latex/main.tex").read_text()
     for relative in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
         assert (ROOT / "latex" / relative).is_file(), relative

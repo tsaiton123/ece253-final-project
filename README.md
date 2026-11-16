@@ -19,6 +19,7 @@ Yun-Tong Tsai · Gary Weng
 | [05 道路資料與標註檢查](yun_tong/notebooks/05_dataset_review.ipynb) | CPU 可跑：五張原圖、46 個 polygons 的格式／數量、局部號誌參考與人工審核狀態 |
 | [05b 四詞 × 五圖概念檢查](yun_tong/notebooks/05b_prompt_sanity_check.ipynb) | 20 組真實 SAM 3 文字推論，保留數量、分數、逐物件疊圖；不是 GT 或 AP 評估 |
 | [06 Classical exposure](yun_tong/notebooks/06_classical_exposure.ipynb) | 初輪固定 SAM 3；新增 A／B 各九組 CPU 曝光預覽與亮度差圖，未計算 AP |
+| [07 Local filter sensitivity](yun_tong/notebooks/07_local_filter_sensitivity.ipynb) | 固定 gamma=0.85、a=2；radius／regularization 九組 CPU 比較，含亮度基底與差圖 |
 | [LaTeX 原始碼](latex/main.tex) / [proposal PDF](latex/proposal.pdf) | 已加入 SAM 3 下游任務的最新版 proposal，含 Gary 的去反光方法 |
 | [追蹤影片](results/tracking.mp4) / [原始抽樣預覽](data/sample_clip/original_preview.mp4) | 同一段第 40–50 秒、1 fps 的 10 秒預覽 |
 
@@ -41,6 +42,8 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 06 的 A／B 實作位於 [yun_tong/exposure](yun_tong/exposure/README.md)，設定見 [classical_pilot.json](yun_tong/configs/classical_pilot.json)。`RUN_SAM3=True` 重跑實際推論，`False` 則重跑 CPU 曝光並讀取保存的 SAM 結果。Original 重用 05b 前會核對來源、模型與環境；更換 backend 或推論套件版本請設 `REUSE_ORIGINAL=False`。這輪不是九組參數搜尋或最終 test 成績，結果見 [06 比較紀錄](results/classical_exposure/README.md)。
 
 06 第 8–11 節另完成 [proposal 全網格 CPU 比較](results/classical_exposure_grid/README.md)：兩方法 × 九組參數 × 五張圖，共 90 張處理影像與 20 張九宮格。可直接從第 8 節執行，不需載入 SAM。此網格尚未執行下游推論或選出最佳參數。
+
+07 進一步測試 radius 16／32／64 × regularization 0.001／0.01／0.1，固定 gamma=0.85、a=2，共 45 張 local 輸出。可用 `RUN_CPU=False` 讀保存結果；[07 診斷紀錄](results/local_filter_sensitivity/README.md) 包含基底、RGB 與相對 original／global 的差圖。這是額外的 local 敏感度分析，沒有選出最佳參數或新增 SAM 推論。
 
 目前四類固定使用 `car / building / traffic light / sign`。2026-11-13 [標註規則 v0.4](evaluation/ANNOTATION_PROTOCOL.md) 依使用者澄清將 sign 定為包含道路標誌與商業招牌的廣義標牌。外殼不可辨的兩個號誌保留可見亮點並另註記為局部參考，不猜畫外殼，也不直接當完整燈體 GT 評分。類別 IDs、prompts、圖片與舊推論不變；protocol 版本獨立保存。舊示範中的 person 預測保留為歷史結果。
 
@@ -120,7 +123,7 @@ python -m unittest discover -s tests -v
 python scripts/check_repository.py
 ```
 
-測試涵蓋 baseline、M1 標註格式／審核及 A／B 曲線、guided filter 獨立參考、identity、範圍與輸入檢查。Repository 檢查驗證七份 notebook、範例影格 hashes、20 組道路 prompt 結果、80 組曝光分支比較紀錄、LaTeX 依賴與可攜檔案。保存的計數是模型預測，尚無 AP 成績。
+測試涵蓋 baseline、M1 標註格式／審核及 A／B 曲線、guided filter 獨立參考、identity、範圍與輸入檢查。Repository 檢查驗證八份 notebook、範例影格 hashes、20 組道路 prompt 結果、80 組曝光分支比較紀錄、LaTeX 依賴與可攜檔案。保存的計數是模型預測，尚無 AP 成績。
 
 [UPLOAD_MANIFEST.md](UPLOAD_MANIFEST.md) 列出上傳與排除的項目。3.2 GiB 權重、完整原始 MOV、虛擬環境、快取、憑證、重複草稿與暫存推論檔均不收錄。
 

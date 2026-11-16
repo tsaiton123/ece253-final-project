@@ -1,0 +1,16 @@
+{
+  "experiment": "07_local_filter_sensitivity",
+  "purpose": "CPU-only exploratory sensitivity study; no parameter winner or SAM accuracy",
+  "batch": "data/pilots/road_pilot_001",
+  "gamma": 0.85,
+  "highlight_strength": 2.0,
+  "highlight_knee": 0.75,
+  "epsilon": 0.000001,
+  "guided_radius": [16, 32, 64],
+  "guided_regularization": [0.001, 0.01, 0.1],
+  "baseline": {"guided_radius": 16, "guided_regularization": 0.001},
+  "regularization_units": "squared luma on normalized 0-1 display-encoded input",
+  "input_encoding": "same 720x1280 RGB float32 input; round output to RGB uint8 lossless PNG",
+  "model_inference_executed": 0,
+  "notes": "0.1 is a stronger smoothing contrast, not a recommended default. Radius/regularization are separate from the numerical epsilon guard."
+}
