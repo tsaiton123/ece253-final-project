@@ -33,7 +33,7 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 
 目前請先用 [標註規則](evaluation/ANNOTATION_PROTOCOL.md) 試標 [五張道路圖片](data/pilots/road_pilot_001/images/)，類別是 `car`、`building`、`traffic light`、`sign`。05 會建立可匯入標註工具的本機 ZIP。五張均為待審核的 development candidates，暫時歸為同一 session；沒有 held-out test，也不保證四類皆有可用實例。
 
-05 只需 `.[notebooks]` 依賴，不需要模型、GPU 或 Hugging Face 登入。它會驗證圖片與標註狀態；mask AP evaluator 尚待 M1.3 實作。原有 01–04 的用途與執行結果保持不變。
+05 只需 `.[notebooks]` 依賴，不需要模型、GPU 或 Hugging Face 登入。它會驗證圖片與標註狀態；repo 已新增 [mask AP 評分器](evaluation/mask_ap.py)，05 本身仍只做資料檢查；06／07 的新曝光參數網格尚未執行 AP 評分。原有 01–04 的用途與執行結果保持不變。
 
 05b 沿用 01 的文字分割方式，對五張道路圖片跑固定四個 prompts。重跑推論需要本機 SAM 3 權重；若設 `RUN_INFERENCE=False`，可直接讀取 repo 中的 [保存結果](results/road_prompt_check/README.md)，不載入模型。五張已用於 development 概念檢查，不能當成未看過的 test；人工標註仍依目標規則，不能配合模型漏檢改答案。
 

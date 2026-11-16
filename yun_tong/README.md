@@ -35,7 +35,7 @@ python -m evaluation.pilot check \
   --annotations data/annotations/road_pilot_001/annotations.coco.json
 ```
 
-目前檢查是 **polygon 格式與人工審核完整性**，不計算 AP，也不能自動判斷畫的輪廓是否正確。RLE masks、crowd 與 ignore 區域尚未接上 decoder／評分器，遇到時明確拒絕；需要這些格式時先補支援，再擴大標註，避免默默把不支援的資料當背景。
+目前檢查是 **polygon 格式與人工審核完整性**，不計算 AP，也不能自動判斷畫的輪廓是否正確。上述 M1 格式檢查器仍拒絕未支援的 RLE masks、crowd 與 ignore 標註；新增的 mask AP 評分器另提供局部號誌 reference 的 ignore／strict／drop 比較。需要這些格式時先補支援，再擴大標註，避免默默把不支援的資料當背景。
 
 ## 工作區結構與狀態
 
@@ -51,7 +51,7 @@ python -m evaluation.pilot check \
 | `configs/pilot.json` | 五張試標 → 20–30 張 development pilot 的規則 |
 | `configs/initial_batch.json` | 本批影格選擇與排除原因 |
 | `configs/exposure_plan.json` | Proposal 的參數規劃，不是已選出的最佳參數 |
-| `../evaluation/` | 兩人共用的資料與標註檢查；mask AP 評分留待 M1.3 |
+| `../evaluation/` | 兩人共用的資料／標註檢查與新增的 mask AP 評分器；正式評估仍待完成 |
 | `../outputs/yun_tong/` | 本機檢查圖、HTML、實驗輸出，Git 忽略 |
 
 06 與 07 已建立；07 用於 local 濾波敏感度分析。Exposure-slot 的實作 notebook 另行安排，08 exposure evaluation 仍待完成。正式 development SAM／AP 搜尋尚未執行。
@@ -70,6 +70,6 @@ jupyter lab yun_tong/notebooks
 
 06 使用相同環境；`RUN_SAM3=False` 只重跑 CPU 曝光並讀保存推論。預設模型位置依序為 `SAM3_MODEL_DIR`、repo 的 `models/sam3` 或既有相鄰 `sam3-baseline/models/sam3`。更換 device backend／推論套件時關閉 `REUSE_ORIGINAL`。完整輸出留在 `outputs/yun_tong/classical_exposure/`，精選 [06 結果](../results/classical_exposure/README.md) 隨 Git 保存。
 
-M1 目前完成的是資料準備與審核工具；人工 GT、mask AP evaluator、正式 baseline 評分仍待完成。
+M1 已有資料準備、審核工具與新增的 `evaluation/mask_ap.py` 評分器；人工 GT 完整性複核與正式 baseline 評分仍待完成。06／07 新參數網格沒有執行 AP 評估。
 
 06 第 8–11 節已完成 global／local 各九組的 [完整 CPU 網格](../results/classical_exposure_grid/README.md)。執行器為 `classical_grid.py`；可單獨從第 8 節開始，不需前面的模型初始化。這是參數預覽，正式 development SAM／AP 搜尋尚待完成。
