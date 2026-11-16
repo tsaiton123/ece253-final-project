@@ -1,25 +1,31 @@
 # Li–Brown 相對平滑度去反光（古典方法）
 
-`li_brown.py` 依論文 Eq. 11 與 Algorithm 1 實作（半二次分裂 + FFT 求解 + 全域偏移正規化）。介面與曝光模組一致：
+`li_brown.py` 是 NumPy 重新實作，**依作者釋出的 MATLAB demo（`septRelSmo.m`／`demo.m`）**，而不是只依論文文字。兩者有幾處關鍵差異：
+
+| 項目 | 論文 | 作者程式碼（本實作採用） |
+|---|---|---|
+| 門檻（Eq. 7） | $g^2>1/\beta$ 才保留 | 三通道 $\sum\lvert g\rvert\ge1/\beta$ 才保留 |
+| 參數 | $\beta_0=10$ 或 20，每輪 ×2 | `thr=0.05`，$\beta=20,40,80$；`lam=50`；3 次迭代 |
+| 偏移（Eq. 9） | 平方 hinge | 迴圈加總像素值；上界為 $I$ 時可能不收斂 |
+
+這個專案先前的版本依論文文字移植（`lam=100, beta0=10`），結果過度平滑；已更正。偏移步驟預設用論文的 Eq. 9（`offset="eq9"`，牛頓法）；作者的迴圈保留為 `offset="released"`。在五張 development 影格上，後者有三張在部分通道跑滿 500 次仍不收斂，所以不當預設；兩者在作者範例圖上平均差約 0.03（0–1 尺度）。
 
 ```python
 from gary.reflection import enhance, separate
-out = enhance(image_rgb_float32, {"lam": 100.0, "strength": 1.0})   # 輸出 float32、[0,1]
-background, reflection, info = separate(image_rgb_float32)           # info 含每次迭代的能量
+out = enhance(image_rgb_float32, {"strength": 1.0})        # float32、[0,1]
+background, reflection, info = separate(image_rgb_float32)  # info["iteration_trace"] 含每輪門檻、保留比例、收斂旗標
 ```
 
-## 實作選擇（論文未規定，需對照作者 MATLAB 確認）
-- RGB 三個通道各自獨立分離。
-- Eq. 9 的偏移用阻尼 Newton 迭代求解，而不是單純的梯度下降。
-- `pad` 可選用反射填補以減少 FFT 的循環邊界假邊緣；預設 0，與論文一致。
-- `strength` 是 proposal 式 (3) 的殘差強度：`out = (1-s)*I + s*L_B`。
+## 注意
+- 模型是 $I=L_B+L_R*h$，$L_R\ge0$，所以估計的背景**一定不比輸入亮**；作者 demo 顯示時乘 2。本實作不重新調整亮度。
+- `strength` 是 proposal 式 (3)：`out = (1-s)*I + s*L_B`；0 時直接回傳輸入，不執行求解。
+- 方法只能去掉平滑、散焦的成分。清晰的反射影像不會被去除；被車燈照亮的路面、號誌光暈這類真實的平滑亮區也可能被當成反射拿掉。
 
-## 狀態
-- 單元測試通過，但只是軟體檢查，**不是**研究成績。
-- **尚未**與作者的 MATLAB 範例比對輸出。預設 λ、β0 取自論文，但論文沒有明說影像的數值尺度；在 [0,1] 影像上要自行驗證。
-- 參數只能用 development 資料選擇，凍結後才碰 held-out。
+## 驗證狀態
+- 與作者 `septRelSmo.m` 的**逐行 NumPy 轉錄**（`tests/authors_reference.py`）逐像素比對，差異 < 2e-6。**沒有實際執行 MATLAB／Octave。**
+- 其餘單元測試使用合成 fixtures，只檢查程式，不是研究成績。
+- 作者要求使用或改寫其程式碼時引用其 CVPR 2014 論文；本模組與 README 已標明。
 
-## 已知限制（沙盒中的初步觀察，不是正式結果）
-- 在「銳利、高對比背景 + 模糊反射」的理想合成圖上（128 px、8 個隨機種子），PSNR 提升約 2.5–9.5 dB；
-- 在以本專案夜景影格自行合成的混合圖上（背景很暗、梯度很小），估計結果沒有比輸入好。暗場景的細節梯度低於 Eq. 7 的門檻而被當成平滑層，這可能是夜間影片的實際風險，也和「先曝光、後去反光」的順序有關，值得在 E→R／R→E 的比較中檢查。
-- 1280×720 三通道、5 次迭代，在沙盒 CPU 上約 4.5 秒；不是正式的計時量測。
+## 尚未完成
+- 在 development 資料上搜尋 `lam`、`thr`、迭代數、`strength`（計畫範圍見 `../configs/li_brown.json`）；選定後凍結。
+- 沒有 GPU 版本；Li–Brown 以 CPU（NumPy FFT）執行，720×1280 約 1.5–1.8 秒（sandbox CPU，不是正式計時）。

@@ -115,11 +115,10 @@ def prepare_experiment(root, output=None):
             background, reflection, info = separate(original, li)
             timings.append((time.perf_counter() - tick) * 1000)
         assert np.all(background >= -1e-6) and np.all(background <= original + 1e-6)
-        energies = np.mean(np.array(info["energy_per_channel"]), axis=0)
         record["separation"].append({"file_name": frame["file_name"],
                                      "separation_ms_median": statistics.median(timings),
                                      "separation_ms_samples": timings,
-                                     "energy_per_iteration_mean_over_channels": [float(e) for e in energies]})
+                                     "iteration_trace": info["iteration_trace"]})
         np.save(output / "reflection_layers" / f"{stem}.npy", reflection.astype(np.float16))
         original_y = luma(original)
         original_gradient = gradient_energy(original_y)

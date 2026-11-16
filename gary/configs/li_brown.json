@@ -1,8 +1,36 @@
 {
-  "status": "implemented_not_yet_validated_against_authors_matlab",
-  "method": "Li and Brown, CVPR 2014, relative smoothness (reflection case, Eq. 11)",
+  "status": "implemented_follows_authors_demo_not_run_in_matlab",
+  "method": "Li and Brown, CVPR 2014, relative smoothness (released septRelSmo.m)",
   "interface": "enhance(image_rgb_float32, config) -> float32 RGB in [0,1]",
-  "defaults": {"lam": 100.0, "beta0": 10.0, "eta": 2.0, "iterations": 5, "tau": 1e-16, "strength": 1.0, "pad": 0},
-  "development_grid_planned": {"lam": [10, 100, 1000], "beta0": [10, 20], "iterations": [5, 9], "strength": [0.0, 0.5, 1.0]},
-  "note": "Grid is a plan, not a selected setting. Select on development data only, then freeze."
+  "defaults": {
+    "lam": 50.0,
+    "thr": 0.05,
+    "iterations": 3,
+    "eps": 1e-16,
+    "strength": 1.0,
+    "pad": 0,
+    "offset": "eq9"
+  },
+  "development_grid_planned": {
+    "lam": [
+      10,
+      50,
+      100
+    ],
+    "thr": [
+      0.02,
+      0.05,
+      0.1
+    ],
+    "iterations": [
+      3,
+      5
+    ],
+    "strength": [
+      0.0,
+      0.5,
+      1.0
+    ]
+  },
+  "note": "Grid is a plan, not a selected setting. Select on development data only, then freeze. Note beta_i = 2^(i-1)/thr, so thr sets the gradient threshold 1/beta."
 }
