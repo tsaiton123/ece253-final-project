@@ -1,0 +1,117 @@
+{
+  "source_summary_sha256": "972956a86f1ea868d02db5abf5dba68111b2a5cdeba462c1c2914623dcf600bf",
+  "input_images": [
+    {
+      "file_name": "img6078_08s__000000.png",
+      "branch": "original",
+      "input_sha256": "ad9acdd960114d9eed5a672830a7b101e0c9b783d699fa85b0b6a20a14ea1a0f"
+    },
+    {
+      "file_name": "img6078_08s__000000.png",
+      "branch": "gamma_only",
+      "input_sha256": "a0c0e6efe86c9636e129bf03b62799fbd74124ef5aa5b0da14c71041aca8c2e3"
+    },
+    {
+      "file_name": "img6078_08s__000000.png",
+      "branch": "a_global",
+      "input_sha256": "90f5b060ec8f6be35ae6910fd8f5d146324cefe79135e32925578166e9e72e5b"
+    },
+    {
+      "file_name": "img6078_08s__000000.png",
+      "branch": "b_local",
+      "input_sha256": "6918aa2ebe66bbe178bdc01a5d4878b26ef802139045c664c312f0312a2907e3"
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "branch": "original",
+      "input_sha256": "c460992bc0392edde447445dad90867d95da08bd78dc837e371f2fe693d2cb8a"
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "branch": "gamma_only",
+      "input_sha256": "9bd6c54d144f48cc356b4cc9757b61673b002893aaf431db057098f669683ccc"
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "branch": "a_global",
+      "input_sha256": "2518266703c064690f769037b013d12b7ec5ebf7584a8740f1794b3b90889b96"
+    },
+    {
+      "file_name": "img6078_27s__000000.png",
+      "branch": "b_local",
+      "input_sha256": "ed0d017d7fb0c73d04096a28b242389f37a403fb8cb3f23475a542c7c62dcc5f"
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "branch": "original",
+      "input_sha256": "821b0e97836bd653f095f61cfc37f5958f6c50c2a056ae997fca50e7611c94f2"
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "branch": "gamma_only",
+      "input_sha256": "3798681a90eb6044dc9d500fee3bcb3c2954be6aff2af7e155df70cb5d41df93"
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "branch": "a_global",
+      "input_sha256": "abe943a1de17611dbbde9379d642d0181de805c145eae54289e539f03a1e55b4"
+    },
+    {
+      "file_name": "img6079_41s__000000.png",
+      "branch": "b_local",
+      "input_sha256": "aa830ec21a34367dd98604faefc3c045331b1269d68016389d714bba5d7c62fe"
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "branch": "original",
+      "input_sha256": "4fac359c7893c29677ea8e681f6ff80e2f2ed02a0b3972a6167c16140881b978"
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "branch": "gamma_only",
+      "input_sha256": "ae5565422c5b680f85f09d19d2d120e80d42228a2b57dd33ddcd56fe0fa0404d"
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "branch": "a_global",
+      "input_sha256": "b988d90fa63623fdc3cddac59965d27293748fe94f6c029e8a31fee56c056648"
+    },
+    {
+      "file_name": "img6080_16s__000000.png",
+      "branch": "b_local",
+      "input_sha256": "6e7517b7d0a14b24e9fef698fc3325787bf1b94924dd521110ebb8ba16fc612f"
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "branch": "original",
+      "input_sha256": "c2ce23501328a06ea53db8cde4a91762031778d0c4a7edea19d6683d43c22f60"
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "branch": "gamma_only",
+      "input_sha256": "575cbe5a83b9be1288c49913c21959ce9deeb6a7d32bc54145db185b20492f53"
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "branch": "a_global",
+      "input_sha256": "67c85f3390e86ab116ab1c873a515886a5dbab281a7770d3959ef8ad968208bb"
+    },
+    {
+      "file_name": "img6088_04s__000000.png",
+      "branch": "b_local",
+      "input_sha256": "256c1ce80a5a52c2d4afda7b9a0797b5ea966496a304ec62cac957c324e12e06"
+    }
+  ],
+  "quantity": "signed display-encoded BT.709 luma difference, processed minus original, 0-255 scale",
+  "source_cell_sha256": "e968c8ebcaba24a39371837ee19f78fb1261939c272a13c81be469e141da27d5",
+  "new_model_inference": false,
+  "reconstructed_input_hashes_verified": true,
+  "artifacts_sha256": {
+    "01_luma_difference.png": "864e21f38dc28e859787c6949c7179b91c1639ebe9100c7558ea538e3c0c1f87",
+    "02_luma_difference.png": "ef69a78653637c8bf8a2e57fa9c658ac0ae3a09d78881203b5841586174f6b58",
+    "03_luma_difference.png": "0b74101d581c85d492354dc8f84cfb5510aaccc69c26d8157cf3b8d21c2251d0",
+    "04_luma_difference.png": "4820966f5845115bf0548d24f4c6099a30981d398837e2727f1106cb5bafe204",
+    "05_luma_difference.png": "c4684d86fd3d4a2ef4733618608f7c1c3ea404c19c7cbc46a4b75a14cc5ac581",
+    "luma_difference_stats.csv": "683993699fbd4c976c7d1b027adbcd1f016e145a59cd1901d876479faf1e3074"
+  }
+}

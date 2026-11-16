@@ -59,6 +59,10 @@ NumPy 2.2.6 的矩陣乘法曾發出 divide／overflow／invalid 警告。以逐
 
 ## 比較圖與診斷
 
+Notebook 06 第 7 節新增五張**有正負號的亮度差圖**：[第 1 張](luma_differences/01_luma_difference.png)、[路口](luma_differences/02_luma_difference.png)、[高速公路 1](luma_differences/03_luma_difference.png)、[高速公路 2](luma_differences/04_luma_difference.png)、[停車場](luma_differences/05_luma_difference.png)。各圖左側為原圖灰階，其餘三欄為 gamma-only／A／B 減去原圖的 display-encoded luma（0–255 尺度）。全部共用以 0 為中心的色階：紅色提亮、藍色變暗、白色不變；沒有逐圖正規化。數值見 [差值統計](luma_differences/luma_difference_stats.csv)，輸入與圖檔 hashes 見 [manifest](luma_differences/manifest.json)。
+
+這裡的 local 指依鄰近區域估計亮度基底，不是只調整某個 ROI。現有方法沒有暗區權重遮罩，所以可使大部分畫面提亮。新增差圖使用 CPU 重建並核對原推論輸入 hashes；沒有新增 SAM 推論，原有實驗與輸出保留。
+
 - [第一張曝光比較](comparisons/01_images.png)、[路口](comparisons/02_images.png)、[高速公路 1](comparisons/03_images.png)、[高速公路 2](comparisons/04_images.png)、[停車場](comparisons/05_images.png)。
 - [曲線圖](comparisons/00_tone_curves.png)；其餘每個 frame／prompt 的四分支 masks 均在 `comparisons/`。
 - [counts.csv](counts.csv)：80 組候選／展示數量與推論計時；cached=True 的 Original 計時來自 05b，不能與新 run 當成速度比較。
