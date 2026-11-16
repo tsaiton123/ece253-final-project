@@ -1,0 +1,8 @@
+{
+  "status": "implemented_not_yet_validated_against_authors_matlab",
+  "method": "Li and Brown, CVPR 2014, relative smoothness (reflection case, Eq. 11)",
+  "interface": "enhance(image_rgb_float32, config) -> float32 RGB in [0,1]",
+  "defaults": {"lam": 100.0, "beta0": 10.0, "eta": 2.0, "iterations": 5, "tau": 1e-16, "strength": 1.0, "pad": 0},
+  "development_grid_planned": {"lam": [10, 100, 1000], "beta0": [10, 20], "iterations": [5, 9], "strength": [0.0, 0.5, 1.0]},
+  "note": "Grid is a plan, not a selected setting. Select on development data only, then freeze."
+}
