@@ -1,0 +1,42 @@
+{
+  "experiment": "li_brown_reflection_pilot",
+  "purpose": "Fixed exploratory settings from the authors' released demo (septRelSmo.m / demo.m); not selected by accuracy or visual tuning",
+  "batch": "data/pilots/road_pilot_001",
+  "baseline_config": "configs/baseline.json",
+  "annotation_protocol_version": "0.4",
+  "model_input_encoding": "round-to-nearest RGB uint8 from float32, lossless PNG; same grid as Original",
+  "li_brown": {
+    "lam": 50.0,
+    "thr": 0.05,
+    "iterations": 3,
+    "eps": 1e-16,
+    "pad": 0,
+    "offset": "eq9"
+  },
+  "branches": [
+    {
+      "id": "original",
+      "title": "Original",
+      "strength": null
+    },
+    {
+      "id": "lb_half",
+      "title": "Li-Brown, strength 0.5",
+      "strength": 0.5
+    },
+    {
+      "id": "lb_full",
+      "title": "Li-Brown, strength 1.0",
+      "strength": 1.0
+    }
+  ],
+  "separation_timing": {
+    "warmup_per_image": 1,
+    "measured_repetitions": 3
+  },
+  "sam_warmup_prompts": 0,
+  "candidate_threshold_changed": false,
+  "mask_ap_computed": false,
+  "test_data_used": false,
+  "implementation_note": "NumPy re-implementation following the authors' released MATLAB demo (lam 50, thr 0.05, 3 iterations) with the paper's Eq. 9 offset step; the released offset loop is available as offset=released. Checked against a line-by-line transcription of septRelSmo.m, not run in MATLAB"
+}
