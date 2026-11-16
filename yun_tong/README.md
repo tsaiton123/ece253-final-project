@@ -69,3 +69,5 @@ jupyter lab yun_tong/notebooks
 06 使用相同環境；`RUN_SAM3=False` 只重跑 CPU 曝光並讀保存推論。預設模型位置依序為 `SAM3_MODEL_DIR`、repo 的 `models/sam3` 或既有相鄰 `sam3-baseline/models/sam3`。更換 device backend／推論套件時關閉 `REUSE_ORIGINAL`。完整輸出留在 `outputs/yun_tong/classical_exposure/`，精選 [06 結果](../results/classical_exposure/README.md) 隨 Git 保存。
 
 M1 目前完成的是資料準備與審核工具；人工 GT、mask AP evaluator、正式 baseline 評分仍待完成。
+
+06 第 8–11 節已完成 global／local 各九組的 [完整 CPU 網格](../results/classical_exposure_grid/README.md)。執行器為 `classical_grid.py`；可單獨從第 8 節開始，不需前面的模型初始化。這是參數預覽，正式 development SAM／AP 搜尋尚待完成。

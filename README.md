@@ -18,7 +18,7 @@ Yun-Tong Tsai · Gary Weng
 | [04 影片分割與追蹤](notebooks/04_video_segmentation_tracking.ipynb) | 首幀選兩個物件，以 temporal memory 維持跨幀 ID |
 | [05 道路資料與標註檢查](yun_tong/notebooks/05_dataset_review.ipynb) | CPU 可跑：五張原圖、46 個 polygons 的格式／數量、局部號誌參考與人工審核狀態 |
 | [05b 四詞 × 五圖概念檢查](yun_tong/notebooks/05b_prompt_sanity_check.ipynb) | 20 組真實 SAM 3 文字推論，保留數量、分數、逐物件疊圖；不是 GT 或 AP 評估 |
-| [06 Classical exposure](yun_tong/notebooks/06_classical_exposure.ipynb) | Original／gamma-only／A／B 五圖比較、identity 與 clipping 診斷、固定 SAM 3；單組開發設定，沒有 AP |
+| [06 Classical exposure](yun_tong/notebooks/06_classical_exposure.ipynb) | 初輪固定 SAM 3；新增 A／B 各九組 CPU 曝光預覽與亮度差圖，未計算 AP |
 | [LaTeX 原始碼](latex/main.tex) / [proposal PDF](latex/proposal.pdf) | 已加入 SAM 3 下游任務的最新版 proposal，含 Gary 的去反光方法 |
 | [追蹤影片](results/tracking.mp4) / [原始抽樣預覽](data/sample_clip/original_preview.mp4) | 同一段第 40–50 秒、1 fps 的 10 秒預覽 |
 
@@ -39,6 +39,8 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 2026-11-13 更新版已匯入 [46 個人工 polygons 與逐圖檢查報告](data/annotations/road_pilot_001/README.md)：car 15、building 8、traffic light 3、sign 20。建築已補標，缺少 mask 的旋轉框已修正，格式檢查通過；人工完整性複核與正式評分仍待完成。
 
 06 的 A／B 實作位於 [yun_tong/exposure](yun_tong/exposure/README.md)，設定見 [classical_pilot.json](yun_tong/configs/classical_pilot.json)。`RUN_SAM3=True` 重跑實際推論，`False` 則重跑 CPU 曝光並讀取保存的 SAM 結果。Original 重用 05b 前會核對來源、模型與環境；更換 backend 或推論套件版本請設 `REUSE_ORIGINAL=False`。這輪不是九組參數搜尋或最終 test 成績，結果見 [06 比較紀錄](results/classical_exposure/README.md)。
+
+06 第 8–11 節另完成 [proposal 全網格 CPU 比較](results/classical_exposure_grid/README.md)：兩方法 × 九組參數 × 五張圖，共 90 張處理影像與 20 張九宮格。可直接從第 8 節執行，不需載入 SAM。此網格尚未執行下游推論或選出最佳參數。
 
 目前四類固定使用 `car / building / traffic light / sign`。2026-11-13 [標註規則 v0.4](evaluation/ANNOTATION_PROTOCOL.md) 依使用者澄清將 sign 定為包含道路標誌與商業招牌的廣義標牌。外殼不可辨的兩個號誌保留可見亮點並另註記為局部參考，不猜畫外殼，也不直接當完整燈體 GT 評分。類別 IDs、prompts、圖片與舊推論不變；protocol 版本獨立保存。舊示範中的 person 預測保留為歷史結果。
 

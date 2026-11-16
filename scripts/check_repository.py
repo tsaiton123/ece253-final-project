@@ -117,6 +117,33 @@ def main():
             assert pair["source_summary_sha256"] == hashlib.sha256((prompt_dir/"summary.json").read_bytes()).hexdigest()
     assert len(exposure["sanity"]["identity"]) == 10
     assert all(x["uint8_pixels_exact"] and x["float32_max_abs_error"] <= 1e-7 for x in exposure["sanity"]["identity"])
+    grid_dir = ROOT / "results/classical_exposure_grid"
+    grid_result = json.loads((grid_dir / "summary.json").read_text())
+    plan = json.loads((ROOT / "yun_tong/configs/exposure_plan.json").read_text())
+    assert grid_result["status"] == "complete" and grid_result["grid"] == plan["classical_grid"]
+    assert grid_result["local_settings"] == plan["local_initial"]
+    assert grid_result["model_inference_executed"] == 0
+    assert grid_result["measured_accuracy"] is None and grid_result["selected_parameters"] is None
+    assert grid_result["grid_implementation_sha256"] == hashlib.sha256((ROOT / "yun_tong/classical_grid.py").read_bytes()).hexdigest()
+    assert grid_result["plan_sha256"] == hashlib.sha256((ROOT / "yun_tong/configs/exposure_plan.json").read_bytes()).hexdigest()
+    assert grid_result["task_sha256"] == exposure["task_sha256"]
+    assert grid_result["exposure_implementation_sha256"] == exposure["implementation_sha256"]
+    expected_grid = {(name, method, gamma, strength) for name in names for method in ["global", "local"]
+                     for gamma in [.85, 1., 1.15] for strength in [0., 1., 2.]}
+    assert len(grid_result["rows"]) == len(expected_grid) == 90
+    assert {(r["file_name"], r["method"], r["gamma"], r["highlight_strength"]) for r in grid_result["rows"]} == expected_grid
+    assert len(grid_result["paired_comparisons"]) == 45 and len(grid_result["figures"]) == 20
+    assert len(grid_result["identity_checks"]) == 10
+    assert all(r["pixels_exact"] and r["float_max_error"] <= 1e-7 for r in grid_result["identity_checks"])
+    assert len(grid_result["pilot_reproduction_checks"]) == 15
+    assert all(r["png_hash_matches"] for r in grid_result["pilot_reproduction_checks"])
+    assert grid_result["all_outputs_finite_bounded_same_grid"]
+    for name, digest in grid_result["protected_sha256"].items():
+        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == digest
+    for name, digest in grid_result["artifacts_sha256"].items():
+        artifact = (grid_dir/name).resolve()
+        assert artifact.is_relative_to(grid_dir.resolve())
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == digest
     tex = (ROOT / "latex/main.tex").read_text()
     for relative in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
         assert (ROOT / "latex" / relative).is_file(), relative
