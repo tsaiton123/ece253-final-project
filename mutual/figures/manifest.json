@@ -19,12 +19,13 @@
       "method": "reflection",
       "columns": [
         "Ground truth",
+        "Original + SAM 3",
         "Strength 0.5 + SAM 3",
         "Strength 1.0 + SAM 3"
       ],
       "run_file": "comparisons/self_collected_reflection.png",
       "file": "mutual/figures/self_collected_reflection.png",
-      "sha256": "7602961fe783b5981f201b552d7167bfe79c0a88b8d413d0314c2c930a5dc894"
+      "sha256": "b0a053a3b39c05a2131c8cd81bb54bc6cbd39a628b42a8b5ac3d8e4c4cfd7380"
     },
     {
       "frame": "acdc",
@@ -44,12 +45,13 @@
       "method": "reflection",
       "columns": [
         "Ground truth",
+        "Original + SAM 3",
         "Strength 0.5 + SAM 3",
         "Strength 1.0 + SAM 3"
       ],
       "run_file": "comparisons/acdc_reflection.png",
       "file": "mutual/figures/acdc_reflection.png",
-      "sha256": "3c589836bc21c8ff272761d05a0784ff86da7d4a101f92e60bd0199a21ac24a4"
+      "sha256": "1e1eda6e0fb8fa5510a1b41dc4be4b5a170c0cb020d75c42aa6d65a1ef51affd"
     }
   ]
 }

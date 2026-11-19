@@ -234,7 +234,7 @@ def overlay(image, items, alpha=0.38):
 
 
 def compose(frame, method, panels, titles, destination):
-    """Portrait inputs in a row; landscape exposure in a 2x2 grid for legibility."""
+    """Portrait inputs in a row; four landscape panels in a 2x2 grid for legibility."""
     landscape = frame['width'] > frame['height']
     cols = 2 if landscape and len(panels) == 4 else len(panels)
     rows = (len(panels) + cols - 1) // cols
@@ -301,7 +301,7 @@ def render_figures(root, run):
             all_panels[branch].save(run / 'panels' / f"{frame['id']}__{branch}.png")
         gt_panel.save(run / 'panels' / f"{frame['id']}__ground_truth.png")
         groups = [('exposure', ['original','a_global','b_local'], ['Ground truth','Original + SAM 3','A: Global + SAM 3','B: Local + SAM 3']),
-                  ('reflection', ['lb_half','lb_full'], ['Ground truth','Strength 0.5 + SAM 3','Strength 1.0 + SAM 3'])]
+                  ('reflection', ['original','lb_half','lb_full'], ['Ground truth','Original + SAM 3','Strength 0.5 + SAM 3','Strength 1.0 + SAM 3'])]
         for method, branches, titles in groups:
             destination = run / 'comparisons' / f"{frame['id']}_{method}.png"
             compose(frame, 'Exposure correction' if method == 'exposure' else 'Li-Brown reflection removal',

@@ -23,5 +23,19 @@
   "notebook": "01_midterm_two_image_inference.ipynb",
   "executed_code_cells": 9,
   "embedded_png_outputs": 4,
-  "notebook_error_outputs": 0
+  "notebook_error_outputs": 0,
+  "reflection_layout_update": {
+    "columns": [
+      "Ground truth",
+      "Original + SAM 3",
+      "Strength 0.5 + SAM 3",
+      "Strength 1.0 + SAM 3"
+    ],
+    "new_inference_pairs": 0,
+    "saved_prediction_records_unchanged": true,
+    "original_panels_match_exposure": true,
+    "exposure_figure_hashes_unchanged": true,
+    "render_display_verification_cells_rerun": 6,
+    "embedded_pngs_match_exported_files": true
+  }
 }

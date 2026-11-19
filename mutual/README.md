@@ -11,7 +11,8 @@ Selected images:
 
 The notebook performs 40 fresh SAM 3 calls: two images, five input branches and
 four prompts. The five branches are Original, exposure A, exposure B, Li–Brown
-strength 0.5 and strength 1.0. Original is shared within the same run.
+strength 0.5 and strength 1.0. Original is shared within the same run and appears
+in both the exposure and reflection figures.
 
 The committed notebook contains a completed run and all four embedded figures.
 [validation.json](validation.json) records 40 actual inference pairs, verified
@@ -22,14 +23,19 @@ run files are not included in the repository.
 Four final report figures are exported to `figures/`:
 
 1. `self_collected_exposure.png`: GT / Original / A / B.
-2. `self_collected_reflection.png`: GT / strength 0.5 / strength 1.0.
+2. `self_collected_reflection.png`: GT / Original / strength 0.5 / strength 1.0.
 3. `acdc_exposure.png`: GT / Original / A / B.
-4. `acdc_reflection.png`: GT / strength 0.5 / strength 1.0.
+4. `acdc_reflection.png`: GT / Original / strength 0.5 / strength 1.0.
 
 Predicted masks appear on each processed image; GT appears on the original.
 Class colors and thresholds are identical throughout. Portrait images use a
-single row. The four-panel landscape exposure figure uses a 2×2 layout to keep
+single row. Both four-panel landscape figures use a 2×2 layout to keep
 the masks legible. Image aspect ratios are preserved.
+
+The reflection figures were updated to include Original using the same saved,
+hash-verified predictions as the exposure figures. Rendering, display and
+verification cells were rerun; the original inference log is retained. This
+layout update did not require new model inference or change any predictions.
 
 `report_inference.py` contains reusable preprocessing, inference, rendering and
 verification functions. Every fresh run saves full-resolution inputs, per-prompt
