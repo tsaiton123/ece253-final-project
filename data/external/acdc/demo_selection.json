@@ -1,0 +1,24 @@
+{
+  "dataset": "ACDC",
+  "condition": "night",
+  "split": "train",
+  "selection_source": "user_explicit_choice",
+  "purpose": "Presentation exposure-correction demonstration",
+  "id": "GOPR0351_frame_000233",
+  "paths_relative_to": "data/external/acdc",
+  "sequence": "GOPR0351",
+  "rgb": "rgb_anon/night/train/GOPR0351/GOPR0351_frame_000233_rgb_anon.png",
+  "labelTrainIds": "gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelTrainIds.png",
+  "labelIds": "gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelIds.png",
+  "labelColor": "gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelColor.png",
+  "invalidMask": "gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_invIds.png",
+  "width": 1920,
+  "height": 1080,
+  "sha256": {
+    "rgb": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+    "labelTrainIds": "5580f82704b516a18c12ccf1275091713c1fc3a1251fbbf5565ec95e4e63f4e7",
+    "labelIds": "00d88cd15ccc4a36f55138a7a1b7c83948661010ad69ff2d638bc88d4c3f55d3",
+    "labelColor": "f3d9827e95188977dbb1f91dca6978136cbe7f04818be11ca1420c8d18b3219b",
+    "invalidMask": "7478a586f13fe40c4ddf5312442409b5642d9adba0cf23b297c806644267b226"
+  }
+}

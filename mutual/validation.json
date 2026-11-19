@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "real_inference_pairs": 40,
+  "comparison_figures": 4,
+  "source_images_and_gt_unchanged": true,
+  "native_mask_grids_verified": true,
+  "prediction_hashes_verified": true,
+  "metrics_computed": false,
+  "luma_crosscheck": [
+    {
+      "frame": "self_collected",
+      "max_abs_luma_difference": 0.0,
+      "all_finite": true,
+      "warning_count": 3
+    },
+    {
+      "frame": "acdc",
+      "max_abs_luma_difference": 0.0,
+      "all_finite": true,
+      "warning_count": 3
+    }
+  ],
+  "notebook": "01_midterm_two_image_inference.ipynb",
+  "executed_code_cells": 9,
+  "embedded_png_outputs": 4,
+  "notebook_error_outputs": 0
+}

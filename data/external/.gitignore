@@ -1,0 +1,8 @@
+# Keep downloaded third-party data and local preparation files out of Git.
+*
+!.gitignore
+!README.md
+!acdc/
+acdc/*
+!acdc/README.md
+!acdc/demo_selection.json
