@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "dataset": "ACDC",
+  "condition": "night",
+  "split": "train",
+  "seed": 253,
+  "count": 20,
+  "sampling": "Five sequences, four frames per sequence; one seeded uniform draw in each temporal quartile of the filename-sorted training frames. No image content, GT, or prediction is used for selection.",
+  "sampling_scope": "Sequence-balanced exploratory subset; not a random image-weighted estimate of all 400 training images.",
+  "source_manifest_sha256": "86e6b0c775f70b93aa1f486954d553773f517274fcfe2ca05b7ba58d05802e46",
+  "frames": [
+    {
+      "id": "GOPR0351_frame_000204",
+      "split": "train",
+      "sequence": "GOPR0351",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000204_rgb_anon.png",
+      "rgb_sha256": "ab1a7f033e5752594588ccc52599cddf21ecf75c2531174c538ee2d212205dff",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000204_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "c1a0e1388f1ca009741832c05ccbf29c666c3f45f99c9961181dae2d3edc9d55"
+    },
+    {
+      "id": "GOPR0351_frame_000327",
+      "split": "train",
+      "sequence": "GOPR0351",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000327_rgb_anon.png",
+      "rgb_sha256": "afdab3641d82226a719b8f0b7678cadd8ab3bd59cb7aed69818eead83eca86f5",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000327_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "c1e228d6de48bb7f147b0303eff52d1b88c63a53a4ec4eb52b754419ec76b136"
+    },
+    {
+      "id": "GOPR0351_frame_000485",
+      "split": "train",
+      "sequence": "GOPR0351",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000485_rgb_anon.png",
+      "rgb_sha256": "fa07da42d853a58742e53a47a9c4bc2da95ce52c5723b64abb16cfc7895e4ec0",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000485_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "ae5ef262a392de5d12218ec736ba4ac1184e0896c3fd3d8ef84edec71fb1beab"
+    },
+    {
+      "id": "GOPR0351_frame_000595",
+      "split": "train",
+      "sequence": "GOPR0351",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000595_rgb_anon.png",
+      "rgb_sha256": "662068d1282491c4f9077b92179fdeda521e6968db7ed44d179a72e7d6d66f0e",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000595_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "68c1afe69d8b2bf566450680bead3851df47a92c2861040110ac545697419b3b"
+    },
+    {
+      "id": "GOPR0376_frame_000097",
+      "split": "train",
+      "sequence": "GOPR0376",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GOPR0376/GOPR0376_frame_000097_rgb_anon.png",
+      "rgb_sha256": "fedde23d5367d76b1170b2fff9253bd822cb1fada880269a319f58b1084e9557",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GOPR0376/GOPR0376_frame_000097_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "a4d42ddc6b1903fa091365b91d9a8ba848aea3be494ca6a112c8e2f6b5b9d053"
+    },
+    {
+      "id": "GOPR0376_frame_000349",
+      "split": "train",
+      "sequence": "GOPR0376",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GOPR0376/GOPR0376_frame_000349_rgb_anon.png",
+      "rgb_sha256": "29b38d437da8980a720822460f3a88b04c3c2649305b4bc4e165333edda10dc2",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GOPR0376/GOPR0376_frame_000349_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "d6866a3b1898f97d94d0513aacf2c09779f4536832853b7b817c84f725cf7605"
+    },
+    {
+      "id": "GOPR0376_frame_000584",
+      "split": "train",
+      "sequence": "GOPR0376",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GOPR0376/GOPR0376_frame_000584_rgb_anon.png",
+      "rgb_sha256": "07f7eccf86f5ffaad0a78df53ce1f9fa491ad447753f01d992be88d925e3f649",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GOPR0376/GOPR0376_frame_000584_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "332d8e33b2ae189cf3a0584763f2a6f44d08cc9648e53cb04c72075e575c3543"
+    },
+    {
+      "id": "GOPR0376_frame_001013",
+      "split": "train",
+      "sequence": "GOPR0376",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GOPR0376/GOPR0376_frame_001013_rgb_anon.png",
+      "rgb_sha256": "c894dfbaa4e010ae3571230a16c2bf4efbb971c2afc9aad04628855164bfdbd2",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GOPR0376/GOPR0376_frame_001013_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "39e83fdf7c78b77cdc09a8df115247da3897e4cb04b048fbe05cb02271d39244"
+    },
+    {
+      "id": "GP010376_frame_000005",
+      "split": "train",
+      "sequence": "GP010376",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP010376/GP010376_frame_000005_rgb_anon.png",
+      "rgb_sha256": "86943d22bfaa214633e1fec97861290206b8bf66e728dbba7265e7fef9fb0446",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP010376/GP010376_frame_000005_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "82178e9b6c064be00f03552606d02245a13e6b6e165688d2feee59e45e5d1e5a"
+    },
+    {
+      "id": "GP010376_frame_000137",
+      "split": "train",
+      "sequence": "GP010376",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP010376/GP010376_frame_000137_rgb_anon.png",
+      "rgb_sha256": "821331bc2bc16bf57d3843dcca6b2df6d5c3aa9005a6f3beee5264e9787b29b8",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP010376/GP010376_frame_000137_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "219065a726baa641f51a62d98a614dbebf82ce2e2f5b26f3089c4b1d598966e1"
+    },
+    {
+      "id": "GP010376_frame_000223",
+      "split": "train",
+      "sequence": "GP010376",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP010376/GP010376_frame_000223_rgb_anon.png",
+      "rgb_sha256": "a0f8ca4756973ab4186e257fa2f8f074800196ccdbc14647cb40f967f5e80ff9",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP010376/GP010376_frame_000223_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "877a1fbe50c1c90cea548646b852ae53af25e9d181d8c8a042b9315881b27309"
+    },
+    {
+      "id": "GP010376_frame_000291",
+      "split": "train",
+      "sequence": "GP010376",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP010376/GP010376_frame_000291_rgb_anon.png",
+      "rgb_sha256": "5c31c1447ea0561e17a94d877af5834041093bfca51d56f9492cb8c12720042f",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP010376/GP010376_frame_000291_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "0ddd4fafc8eea039f38b35ea064f0372f667395df63d04a3e21950e1f68c1aea"
+    },
+    {
+      "id": "GP010397_frame_000096",
+      "split": "train",
+      "sequence": "GP010397",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP010397/GP010397_frame_000096_rgb_anon.png",
+      "rgb_sha256": "d3dde855a29839f055751a886164a71d577070023d8fa442e2ff573bdb0937a3",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP010397/GP010397_frame_000096_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "21a174f4de5320451a2264835b5e5093a9e35d1aa53bfa9836353b407ccd437d"
+    },
+    {
+      "id": "GP010397_frame_000577",
+      "split": "train",
+      "sequence": "GP010397",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP010397/GP010397_frame_000577_rgb_anon.png",
+      "rgb_sha256": "d75831fe711d54547edb345e412830b6d72ea68a4234c4f80815511731cea178",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP010397/GP010397_frame_000577_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "62f3c794d2c53cdfb602381983ad1cca9874d36825d33d7f60616481d90db7f6"
+    },
+    {
+      "id": "GP010397_frame_000800",
+      "split": "train",
+      "sequence": "GP010397",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP010397/GP010397_frame_000800_rgb_anon.png",
+      "rgb_sha256": "76292444535f7b26915f9be48b1f105f2937406e8fad22c463860b11e9c1728b",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP010397/GP010397_frame_000800_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "2750d6686dae58d04d12647bf95b9ed83b8981fbcc872cc0f8f31cfb3cfb6ce9"
+    },
+    {
+      "id": "GP010397_frame_001019",
+      "split": "train",
+      "sequence": "GP010397",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP010397/GP010397_frame_001019_rgb_anon.png",
+      "rgb_sha256": "7240f34baa36e1a962874e53f3c9a0d18bc890e261f17d00913dbdd120acff2e",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP010397/GP010397_frame_001019_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "132620053838285f163886e1121e577a49673823eece26812dbd933d2b19d285"
+    },
+    {
+      "id": "GP020397_frame_000001",
+      "split": "train",
+      "sequence": "GP020397",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP020397/GP020397_frame_000001_rgb_anon.png",
+      "rgb_sha256": "130c77bb4d680dc5c16b60ee0b749b0d3ec99fed1f38d2ef4d8ec7de322daaf1",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP020397/GP020397_frame_000001_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "e48126edd2b425c09b6325a4289665c6cf8ab9410204ec2f5ea2a93abcc11a79"
+    },
+    {
+      "id": "GP020397_frame_000256",
+      "split": "train",
+      "sequence": "GP020397",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP020397/GP020397_frame_000256_rgb_anon.png",
+      "rgb_sha256": "60e3635584f0b85ecd14997b2cd158244a514e3b68a032c10c1a40790b41b2b0",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP020397/GP020397_frame_000256_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "53066815c6b8bc08c4327084924bdc5c20e51611d4a84740853bc5840575d260"
+    },
+    {
+      "id": "GP020397_frame_000335",
+      "split": "train",
+      "sequence": "GP020397",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP020397/GP020397_frame_000335_rgb_anon.png",
+      "rgb_sha256": "9579c26d8eb9f9f2732655aa9190c0c8bb08b7bca491022e6564f32c754cc285",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP020397/GP020397_frame_000335_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "91337447c1b182b28e51ba020f32949e6d2cf5ca3d78675add802d91c4d00fe4"
+    },
+    {
+      "id": "GP020397_frame_000479",
+      "split": "train",
+      "sequence": "GP020397",
+      "width": 1920,
+      "height": 1080,
+      "rgb": "data/external/acdc/rgb_anon/night/train/GP020397/GP020397_frame_000479_rgb_anon.png",
+      "rgb_sha256": "76b4991ede878fa46e44a901c1c4d5bc9e2d5b16356e9296a8217d55fdd78b48",
+      "labelTrainIds": "data/external/acdc/gt/night/train/GP020397/GP020397_frame_000479_gt_labelTrainIds.png",
+      "labelTrainIds_sha256": "049a6d2f3112770f6bb2ce24d439f44affdc76b0190cb77f154ac0f3dad4e454"
+    }
+  ]
+}

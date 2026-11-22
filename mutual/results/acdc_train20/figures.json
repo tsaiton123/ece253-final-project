@@ -1,0 +1,11 @@
+{
+  "selection": "mutual/results/acdc_train20/figures/selection_contact_sheet.png",
+  "aggregate": "mutual/results/acdc_train20/figures/aggregate_metrics.png",
+  "examples": [
+    "mutual/results/acdc_train20/figures/GOPR0351_comparison.png",
+    "mutual/results/acdc_train20/figures/GOPR0376_comparison.png",
+    "mutual/results/acdc_train20/figures/GP010376_comparison.png",
+    "mutual/results/acdc_train20/figures/GP010397_comparison.png",
+    "mutual/results/acdc_train20/figures/GP020397_comparison.png"
+  ]
+}

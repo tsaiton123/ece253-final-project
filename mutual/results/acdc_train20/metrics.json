@@ -1,0 +1,4349 @@
+{
+  "status": "complete",
+  "dataset": "ACDC night/train",
+  "images": 20,
+  "run_directory": "outputs/mutual/acdc_train20/20261122T041150_848588Z",
+  "selection_sha256": "dda2e24afd6b7f5acd84054c7b94204c159bf43bb400282f724478d11f2be984",
+  "metric": "Pooled project-class semantic mIoU; not instance AP or official ACDC 19-class mIoU",
+  "aggregation": "Sum the 5x5 confusion matrices across all 20 images, then compute each target class IoU and their mean. Do not average per-image mIoU.",
+  "class_mapping": {
+    "1": 13,
+    "2": 2,
+    "3": 6,
+    "4": 7
+  },
+  "score_threshold": 0.5,
+  "mask_threshold": 0.5,
+  "candidate_threshold": 0.01,
+  "overlap_policy": "Highest instance score wins per pixel. At ties, later instances win; fixed class order car/building/traffic light/sign.",
+  "ignore_policy": "Ignore only labelTrainIds 255. Other labeled classes remain in the evaluation domain and can contribute false positives. Do not exclude invIds automatically.",
+  "absent_class_policy": "A class with zero pooled union is N/A; predicted pixels without GT contribute false positives and IoU=0.",
+  "sign_scope": "ACDC GT covers traffic signs; the fixed SAM prompt sign is broader. This mismatch is retained and disclosed.",
+  "limitations": [
+    "Sequence-balanced 20-image training subset; exploratory, not validation/test performance.",
+    "Fixed pilot parameters, no accuracy-based tuning in this run.",
+    "Nighttime ACDC capture is in front of the windshield. Reflection branches test transfer, not verified windshield-reflection removal.",
+    "ACDC semantic labels are not corrected RGB reference images; no PSNR/SSIM is computed.",
+    "One measured inference pass with no warmup; runtime is a diagnostic."
+  ],
+  "results": {
+    "original": {
+      "per_class": {
+        "car": {
+          "IoU": 0.8745701291214071,
+          "TP": 477852,
+          "FP": 17306,
+          "FN": 51227,
+          "union": 546385,
+          "GT_pixels": 529079
+        },
+        "building": {
+          "IoU": 0.7163408693062271,
+          "TP": 3963653,
+          "FP": 214486,
+          "FN": 1355055,
+          "union": 5533194,
+          "GT_pixels": 5318708
+        },
+        "traffic light": {
+          "IoU": 0.5525596319761635,
+          "TP": 33752,
+          "FP": 2810,
+          "FN": 24521,
+          "union": 61083,
+          "GT_pixels": 58273
+        },
+        "sign": {
+          "IoU": 0.31422414791816305,
+          "TP": 67808,
+          "FP": 106542,
+          "FN": 41445,
+          "union": 215795,
+          "GT_pixels": 109253
+        }
+      },
+      "mIoU": 0.6144236945804902,
+      "classes_with_union": 4,
+      "confusion_matrix": [
+        [
+          30007007,
+          15356,
+          197897,
+          1921,
+          85889
+        ],
+        [
+          48977,
+          477852,
+          2167,
+          0,
+          83
+        ],
+        [
+          1331864,
+          1904,
+          3963653,
+          889,
+          20398
+        ],
+        [
+          22498,
+          0,
+          1851,
+          33752,
+          172
+        ],
+        [
+          28828,
+          46,
+          12571,
+          0,
+          67808
+        ]
+      ]
+    },
+    "a_global": {
+      "per_class": {
+        "car": {
+          "IoU": 0.8748631246988743,
+          "TP": 479376,
+          "FP": 18865,
+          "FN": 49703,
+          "union": 547944,
+          "GT_pixels": 529079
+        },
+        "building": {
+          "IoU": 0.7572085961114207,
+          "TP": 4188095,
+          "FP": 212258,
+          "FN": 1130613,
+          "union": 5530966,
+          "GT_pixels": 5318708
+        },
+        "traffic light": {
+          "IoU": 0.5552351628300995,
+          "TP": 34082,
+          "FP": 3110,
+          "FN": 24191,
+          "union": 61383,
+          "GT_pixels": 58273
+        },
+        "sign": {
+          "IoU": 0.31437837737804425,
+          "TP": 67951,
+          "FP": 106891,
+          "FN": 41302,
+          "union": 216144,
+          "GT_pixels": 109253
+        }
+      },
+      "mIoU": 0.6254213152546096,
+      "classes_with_union": 4,
+      "confusion_matrix": [
+        [
+          30008845,
+          16866,
+          194101,
+          2115,
+          86143
+        ],
+        [
+          47472,
+          479376,
+          2146,
+          0,
+          85
+        ],
+        [
+          1107191,
+          1977,
+          4188095,
+          989,
+          20456
+        ],
+        [
+          22210,
+          0,
+          1774,
+          34082,
+          207
+        ],
+        [
+          27037,
+          22,
+          14237,
+          6,
+          67951
+        ]
+      ]
+    },
+    "b_local": {
+      "per_class": {
+        "car": {
+          "IoU": 0.8745134126479847,
+          "TP": 478964,
+          "FP": 18613,
+          "FN": 50115,
+          "union": 547692,
+          "GT_pixels": 529079
+        },
+        "building": {
+          "IoU": 0.7572039206017634,
+          "TP": 4192180,
+          "FP": 217687,
+          "FN": 1126528,
+          "union": 5536395,
+          "GT_pixels": 5318708
+        },
+        "traffic light": {
+          "IoU": 0.5549185667752443,
+          "TP": 34072,
+          "FP": 3127,
+          "FN": 24201,
+          "union": 61400,
+          "GT_pixels": 58273
+        },
+        "sign": {
+          "IoU": 0.3264667007465333,
+          "TP": 70888,
+          "FP": 107884,
+          "FN": 38365,
+          "union": 217137,
+          "GT_pixels": 109253
+        }
+      },
+      "mIoU": 0.6282756501928813,
+      "classes_with_union": 4,
+      "confusion_matrix": [
+        [
+          29999897,
+          16565,
+          202632,
+          2099,
+          86877
+        ],
+        [
+          47959,
+          478964,
+          2072,
+          0,
+          84
+        ],
+        [
+          1102759,
+          2028,
+          4192180,
+          1024,
+          20717
+        ],
+        [
+          22296,
+          0,
+          1699,
+          34072,
+          206
+        ],
+        [
+          27057,
+          20,
+          11284,
+          4,
+          70888
+        ]
+      ]
+    },
+    "lb_half": {
+      "per_class": {
+        "car": {
+          "IoU": 0.8720849984165311,
+          "TP": 476393,
+          "FP": 17190,
+          "FN": 52686,
+          "union": 546269,
+          "GT_pixels": 529079
+        },
+        "building": {
+          "IoU": 0.7293122379446905,
+          "TP": 4050377,
+          "FP": 234986,
+          "FN": 1268331,
+          "union": 5553694,
+          "GT_pixels": 5318708
+        },
+        "traffic light": {
+          "IoU": 0.5549973818562639,
+          "TP": 33917,
+          "FP": 2839,
+          "FN": 24356,
+          "union": 61112,
+          "GT_pixels": 58273
+        },
+        "sign": {
+          "IoU": 0.2816753584789484,
+          "TP": 60385,
+          "FP": 105125,
+          "FN": 48868,
+          "union": 214378,
+          "GT_pixels": 109253
+        }
+      },
+      "mIoU": 0.6095174941741086,
+      "classes_with_union": 4,
+      "confusion_matrix": [
+        [
+          29994417,
+          15134,
+          212524,
+          1910,
+          84085
+        ],
+        [
+          50522,
+          476393,
+          2083,
+          0,
+          81
+        ],
+        [
+          1244590,
+          2001,
+          4050377,
+          926,
+          20814
+        ],
+        [
+          22466,
+          0,
+          1745,
+          33917,
+          145
+        ],
+        [
+          30176,
+          55,
+          18634,
+          3,
+          60385
+        ]
+      ]
+    },
+    "lb_full": {
+      "per_class": {
+        "car": {
+          "IoU": 0.862103531588958,
+          "TP": 469574,
+          "FP": 15605,
+          "FN": 59505,
+          "union": 544684,
+          "GT_pixels": 529079
+        },
+        "building": {
+          "IoU": 0.5997258793533247,
+          "TP": 3713601,
+          "FP": 873456,
+          "FN": 1605107,
+          "union": 6192164,
+          "GT_pixels": 5318708
+        },
+        "traffic light": {
+          "IoU": 0.6343250769456251,
+          "TP": 38952,
+          "FP": 3134,
+          "FN": 19321,
+          "union": 61407,
+          "GT_pixels": 58273
+        },
+        "sign": {
+          "IoU": 0.26875361759598687,
+          "TP": 55718,
+          "FP": 98067,
+          "FN": 53535,
+          "union": 207320,
+          "GT_pixels": 109253
+        }
+      },
+      "mIoU": 0.5912270263709737,
+      "classes_with_union": 4,
+      "confusion_matrix": [
+        [
+          29366723,
+          13495,
+          848900,
+          2249,
+          76703
+        ],
+        [
+          57402,
+          469574,
+          2023,
+          0,
+          80
+        ],
+        [
+          1580997,
+          2055,
+          3713601,
+          882,
+          21173
+        ],
+        [
+          17188,
+          0,
+          2022,
+          38952,
+          111
+        ],
+        [
+          32966,
+          55,
+          20511,
+          3,
+          55718
+        ]
+      ]
+    }
+  },
+  "summary": [
+    {
+      "branch": "original",
+      "images": 20,
+      "mIoU_percent": 61.442369458049015,
+      "delta_vs_original_pp": 0.0,
+      "car_IoU_percent": 87.45701291214071,
+      "building_IoU_percent": 71.63408693062271,
+      "traffic light_IoU_percent": 55.25596319761635,
+      "sign_IoU_percent": 31.422414791816305,
+      "mean_SAM_seconds_per_image": 12.285327133093961,
+      "mean_preprocessing_seconds_per_image": 0.0
+    },
+    {
+      "branch": "a_global",
+      "images": 20,
+      "mIoU_percent": 62.54213152546097,
+      "delta_vs_original_pp": 1.0997620674119468,
+      "car_IoU_percent": 87.48631246988742,
+      "building_IoU_percent": 75.72085961114206,
+      "traffic light_IoU_percent": 55.523516283009954,
+      "sign_IoU_percent": 31.437837737804426,
+      "mean_SAM_seconds_per_image": 12.478458221000619,
+      "mean_preprocessing_seconds_per_image": 0.08442888539284468
+    },
+    {
+      "branch": "b_local",
+      "images": 20,
+      "mIoU_percent": 62.82756501928814,
+      "delta_vs_original_pp": 1.3851955612391165,
+      "car_IoU_percent": 87.45134126479847,
+      "building_IoU_percent": 75.72039206017635,
+      "traffic light_IoU_percent": 55.49185667752443,
+      "sign_IoU_percent": 32.64667007465333,
+      "mean_SAM_seconds_per_image": 12.501923212921247,
+      "mean_preprocessing_seconds_per_image": 0.3122545290971175
+    },
+    {
+      "branch": "lb_half",
+      "images": 20,
+      "mIoU_percent": 60.95174941741086,
+      "delta_vs_original_pp": -0.4906200406381567,
+      "car_IoU_percent": 87.20849984165311,
+      "building_IoU_percent": 72.93122379446905,
+      "traffic light_IoU_percent": 55.49973818562639,
+      "sign_IoU_percent": 28.167535847894843,
+      "mean_SAM_seconds_per_image": 12.18754845825024,
+      "mean_preprocessing_seconds_per_image": 1.6270781501429155
+    },
+    {
+      "branch": "lb_full",
+      "images": 20,
+      "mIoU_percent": 59.12270263709737,
+      "delta_vs_original_pp": -2.319666820951649,
+      "car_IoU_percent": 86.2103531588958,
+      "building_IoU_percent": 59.97258793533247,
+      "traffic light_IoU_percent": 63.43250769456251,
+      "sign_IoU_percent": 26.875361759598686,
+      "mean_SAM_seconds_per_image": 12.321854279213586,
+      "mean_preprocessing_seconds_per_image": 1.6260822645621373
+    }
+  ],
+  "per_image": [
+    {
+      "frame": "GOPR0351_frame_000204",
+      "sequence": "GOPR0351",
+      "branch": "original",
+      "mIoU": 0.5388041548581269,
+      "classes_with_union": 3,
+      "car_IoU": 0.8426966292134831,
+      "building_IoU": 0.712910811095982,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.06080502426491579
+    },
+    {
+      "frame": "GOPR0351_frame_000204",
+      "sequence": "GOPR0351",
+      "branch": "a_global",
+      "mIoU": 0.5395423758918295,
+      "classes_with_union": 3,
+      "car_IoU": 0.8426966292134831,
+      "building_IoU": 0.7139127791136203,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.06201771934838525
+    },
+    {
+      "frame": "GOPR0351_frame_000204",
+      "sequence": "GOPR0351",
+      "branch": "b_local",
+      "mIoU": 0.5391943657607124,
+      "classes_with_union": 3,
+      "car_IoU": 0.8426966292134831,
+      "building_IoU": 0.7131015710434827,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.06178489702517163
+    },
+    {
+      "frame": "GOPR0351_frame_000204",
+      "sequence": "GOPR0351",
+      "branch": "lb_half",
+      "mIoU": 0.568637271165781,
+      "classes_with_union": 3,
+      "car_IoU": 0.8426966292134831,
+      "building_IoU": 0.80019743280457,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.06301775147928994
+    },
+    {
+      "frame": "GOPR0351_frame_000204",
+      "sequence": "GOPR0351",
+      "branch": "lb_full",
+      "mIoU": 0.504123901176791,
+      "classes_with_union": 3,
+      "car_IoU": 0.8395522388059702,
+      "building_IoU": 0.6098017132451126,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.06301775147928994
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "sequence": "GOPR0351",
+      "branch": "original",
+      "mIoU": 0.8222268818013497,
+      "classes_with_union": 3,
+      "car_IoU": 0.9133015411694877,
+      "building_IoU": 0.9535948539648741,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5997842502696872
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "sequence": "GOPR0351",
+      "branch": "a_global",
+      "mIoU": 0.8231168093419997,
+      "classes_with_union": 3,
+      "car_IoU": 0.9145465337617946,
+      "building_IoU": 0.9554486773826097,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5993552168815943
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "sequence": "GOPR0351",
+      "branch": "b_local",
+      "mIoU": 0.8234204845501942,
+      "classes_with_union": 3,
+      "car_IoU": 0.9148940526154161,
+      "building_IoU": 0.9565579934036644,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5988094076315019
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "sequence": "GOPR0351",
+      "branch": "lb_half",
+      "mIoU": 0.8232745826467068,
+      "classes_with_union": 3,
+      "car_IoU": 0.9174678665874009,
+      "building_IoU": 0.9549647475747671,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5973911337779522
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "sequence": "GOPR0351",
+      "branch": "lb_full",
+      "mIoU": 0.8169999337281652,
+      "classes_with_union": 3,
+      "car_IoU": 0.9073886639676113,
+      "building_IoU": 0.9463656871431018,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5972454500737826
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "sequence": "GOPR0351",
+      "branch": "original",
+      "mIoU": 0.7245018416877054,
+      "classes_with_union": 3,
+      "car_IoU": 0.7069106801420377,
+      "building_IoU": 0.7201674604079509,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.7464273845131273
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "sequence": "GOPR0351",
+      "branch": "a_global",
+      "mIoU": 0.7414176431739031,
+      "classes_with_union": 3,
+      "car_IoU": 0.7397482744620382,
+      "building_IoU": 0.7294406016270638,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.7550640534326071
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "sequence": "GOPR0351",
+      "branch": "b_local",
+      "mIoU": 0.761067284075716,
+      "classes_with_union": 3,
+      "car_IoU": 0.7402597402597403,
+      "building_IoU": 0.7313431959782478,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.8115989159891599
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "sequence": "GOPR0351",
+      "branch": "lb_half",
+      "mIoU": 0.7198822356053602,
+      "classes_with_union": 3,
+      "car_IoU": 0.6965986394557823,
+      "building_IoU": 0.6980447699322924,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.7650032974280061
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "sequence": "GOPR0351",
+      "branch": "lb_full",
+      "mIoU": 0.6328435926937847,
+      "classes_with_union": 3,
+      "car_IoU": 0.7047465808527755,
+      "building_IoU": 0.6175947650865043,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5761894321420741
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "sequence": "GOPR0351",
+      "branch": "original",
+      "mIoU": 0.3284073115334396,
+      "classes_with_union": 4,
+      "car_IoU": 0.0,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.5014347202295553,
+      "sign_IoU": 0.8121945259042033
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "sequence": "GOPR0351",
+      "branch": "a_global",
+      "mIoU": 0.33931067169094664,
+      "classes_with_union": 4,
+      "car_IoU": 0.0,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.5136986301369864,
+      "sign_IoU": 0.8435440566268001
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "sequence": "GOPR0351",
+      "branch": "b_local",
+      "mIoU": 0.3392131657209851,
+      "classes_with_union": 4,
+      "car_IoU": 0.0,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.5106237148732008,
+      "sign_IoU": 0.8462289480107396
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "sequence": "GOPR0351",
+      "branch": "lb_half",
+      "mIoU": 0.3206672916675452,
+      "classes_with_union": 4,
+      "car_IoU": 0.0,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.4892241379310345,
+      "sign_IoU": 0.7934450287391464
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "sequence": "GOPR0351",
+      "branch": "lb_full",
+      "mIoU": 0.12287195793078147,
+      "classes_with_union": 4,
+      "car_IoU": 0.0,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.4787692307692308,
+      "sign_IoU": 0.012718600953895072
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "sequence": "GOPR0376",
+      "branch": "original",
+      "mIoU": 0.3673271244823192,
+      "classes_with_union": 4,
+      "car_IoU": 0.8391715116279069,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.6301369863013698
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "sequence": "GOPR0376",
+      "branch": "a_global",
+      "mIoU": 0.3699582257239089,
+      "classes_with_union": 4,
+      "car_IoU": 0.8496959165942659,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.6301369863013698
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "sequence": "GOPR0376",
+      "branch": "b_local",
+      "mIoU": 0.3683521500598154,
+      "classes_with_union": 4,
+      "car_IoU": 0.8432716139378919,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.6301369863013698
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "sequence": "GOPR0376",
+      "branch": "lb_half",
+      "mIoU": 0.36847517506781907,
+      "classes_with_union": 4,
+      "car_IoU": 0.8458015267175573,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.628099173553719
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "sequence": "GOPR0376",
+      "branch": "lb_full",
+      "mIoU": 0.3630085196273896,
+      "classes_with_union": 4,
+      "car_IoU": 0.8581965434955529,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.5938375350140056
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "sequence": "GOPR0376",
+      "branch": "original",
+      "mIoU": 0.8081268643057669,
+      "classes_with_union": 4,
+      "car_IoU": 0.8659136212624585,
+      "building_IoU": 0.9637513084023218,
+      "traffic light_IoU": 0.5534307628524047,
+      "sign_IoU": 0.8494117647058823
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "sequence": "GOPR0376",
+      "branch": "a_global",
+      "mIoU": 0.8090461214868159,
+      "classes_with_union": 4,
+      "car_IoU": 0.8655812594619001,
+      "building_IoU": 0.9607310388290061,
+      "traffic light_IoU": 0.5551554404145078,
+      "sign_IoU": 0.8547167472418495
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "sequence": "GOPR0376",
+      "branch": "b_local",
+      "mIoU": 0.8095551061694777,
+      "classes_with_union": 4,
+      "car_IoU": 0.8656668878566689,
+      "building_IoU": 0.961736575384835,
+      "traffic light_IoU": 0.5549309639147216,
+      "sign_IoU": 0.8558859975216853
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "sequence": "GOPR0376",
+      "branch": "lb_half",
+      "mIoU": 0.8060072955589843,
+      "classes_with_union": 4,
+      "car_IoU": 0.8621695436586854,
+      "building_IoU": 0.9629303889991562,
+      "traffic light_IoU": 0.5527754034242495,
+      "sign_IoU": 0.8461538461538461
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "sequence": "GOPR0376",
+      "branch": "lb_full",
+      "mIoU": 0.8404233429565329,
+      "classes_with_union": 4,
+      "car_IoU": 0.896155119152692,
+      "building_IoU": 0.9488826219873451,
+      "traffic light_IoU": 0.6824110978829132,
+      "sign_IoU": 0.8342445328031809
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "sequence": "GOPR0376",
+      "branch": "original",
+      "mIoU": 0.3468913520405157,
+      "classes_with_union": 3,
+      "car_IoU": 0.0,
+      "building_IoU": 0.725602730919976,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.3150713252015712
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "sequence": "GOPR0376",
+      "branch": "a_global",
+      "mIoU": 0.34828278509904637,
+      "classes_with_union": 3,
+      "car_IoU": 0.0,
+      "building_IoU": 0.7247568411540443,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.32009151414309484
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "sequence": "GOPR0376",
+      "branch": "b_local",
+      "mIoU": 0.3477459893705788,
+      "classes_with_union": 3,
+      "car_IoU": 0.0,
+      "building_IoU": 0.7244996406579081,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.3187383274538286
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "sequence": "GOPR0376",
+      "branch": "lb_half",
+      "mIoU": 0.34718818765654147,
+      "classes_with_union": 3,
+      "car_IoU": 0.0,
+      "building_IoU": 0.7229360871176488,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.31862847585197573
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "sequence": "GOPR0376",
+      "branch": "lb_full",
+      "mIoU": 0.3492932844654251,
+      "classes_with_union": 3,
+      "car_IoU": 0.0,
+      "building_IoU": 0.7266702953501768,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.3212095580460985
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "sequence": "GOPR0376",
+      "branch": "original",
+      "mIoU": 0.5730673697839818,
+      "classes_with_union": 3,
+      "car_IoU": 0.832792377761491,
+      "building_IoU": 0.8864097315904544,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "sequence": "GOPR0376",
+      "branch": "a_global",
+      "mIoU": 0.5825530406808812,
+      "classes_with_union": 3,
+      "car_IoU": 0.8550754178556869,
+      "building_IoU": 0.8925837041869569,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "sequence": "GOPR0376",
+      "branch": "b_local",
+      "mIoU": 0.582161529920922,
+      "classes_with_union": 3,
+      "car_IoU": 0.8535245651510528,
+      "building_IoU": 0.892960024611713,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "sequence": "GOPR0376",
+      "branch": "lb_half",
+      "mIoU": 0.5697098167723532,
+      "classes_with_union": 3,
+      "car_IoU": 0.8338554720133667,
+      "building_IoU": 0.8752739783036928,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "sequence": "GOPR0376",
+      "branch": "lb_full",
+      "mIoU": 0.47594992807837205,
+      "classes_with_union": 3,
+      "car_IoU": 0.8357285219762929,
+      "building_IoU": 0.5921212622588233,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "sequence": "GP010376",
+      "branch": "original",
+      "mIoU": 0.5659325234976151,
+      "classes_with_union": 4,
+      "car_IoU": 0.8080111702591849,
+      "building_IoU": 0.8823625181726875,
+      "traffic light_IoU": 0.4164904862579281,
+      "sign_IoU": 0.15686591930065968
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "sequence": "GP010376",
+      "branch": "a_global",
+      "mIoU": 0.582063377315354,
+      "classes_with_union": 4,
+      "car_IoU": 0.8073731108587403,
+      "building_IoU": 0.8927442758913198,
+      "traffic light_IoU": 0.4820295983086681,
+      "sign_IoU": 0.14610652420268738
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "sequence": "GP010376",
+      "branch": "b_local",
+      "mIoU": 0.6068328558166418,
+      "classes_with_union": 4,
+      "car_IoU": 0.8109995635093845,
+      "building_IoU": 0.8982609381378261,
+      "traffic light_IoU": 0.4820295983086681,
+      "sign_IoU": 0.23604132331068858
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "sequence": "GP010376",
+      "branch": "lb_half",
+      "mIoU": 0.501885202896651,
+      "classes_with_union": 4,
+      "car_IoU": 0.7981460625487309,
+      "building_IoU": 0.7506209646826932,
+      "traffic light_IoU": 0.4587737843551797,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "sequence": "GP010376",
+      "branch": "lb_full",
+      "mIoU": 0.4321103867638211,
+      "classes_with_union": 4,
+      "car_IoU": 0.7843524562006183,
+      "building_IoU": 0.4451461733070971,
+      "traffic light_IoU": 0.4989429175475687,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "sequence": "GP010376",
+      "branch": "original",
+      "mIoU": 0.5638033664410733,
+      "classes_with_union": 4,
+      "car_IoU": 0.931026819728755,
+      "building_IoU": 0.3081627999152989,
+      "traffic light_IoU": 0.2886178861788618,
+      "sign_IoU": 0.7274059599413776
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "sequence": "GP010376",
+      "branch": "a_global",
+      "mIoU": 0.6962020411136822,
+      "classes_with_union": 4,
+      "car_IoU": 0.932439123479674,
+      "building_IoU": 0.8307566278219944,
+      "traffic light_IoU": 0.2886178861788618,
+      "sign_IoU": 0.7329945269741986
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "sequence": "GP010376",
+      "branch": "b_local",
+      "mIoU": 0.6970283303781063,
+      "classes_with_union": 4,
+      "car_IoU": 0.9324973810355227,
+      "building_IoU": 0.8303102184406885,
+      "traffic light_IoU": 0.2886178861788618,
+      "sign_IoU": 0.7366878358573522
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "sequence": "GP010376",
+      "branch": "lb_half",
+      "mIoU": 0.6714780598135546,
+      "classes_with_union": 4,
+      "car_IoU": 0.9296261248960047,
+      "building_IoU": 0.8047998588276816,
+      "traffic light_IoU": 0.2886178861788618,
+      "sign_IoU": 0.6628683693516699
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "sequence": "GP010376",
+      "branch": "lb_full",
+      "mIoU": 0.6200030791702902,
+      "classes_with_union": 4,
+      "car_IoU": 0.9281112198345427,
+      "building_IoU": 0.8021961901408826,
+      "traffic light_IoU": 0.1638655462184874,
+      "sign_IoU": 0.5858393604872478
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "sequence": "GP010376",
+      "branch": "original",
+      "mIoU": 0.5891900544756031,
+      "classes_with_union": 4,
+      "car_IoU": 0.6463316312819135,
+      "building_IoU": 0.778666800020003,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.9317617866004962
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "sequence": "GP010376",
+      "branch": "a_global",
+      "mIoU": 0.48151989779562154,
+      "classes_with_union": 4,
+      "car_IoU": 0.6344958096782914,
+      "building_IoU": 0.7779361388242942,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.5136476426799007
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "sequence": "GP010376",
+      "branch": "b_local",
+      "mIoU": 0.479277504247131,
+      "classes_with_union": 4,
+      "car_IoU": 0.625748502994012,
+      "building_IoU": 0.7777138713146116,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.5136476426799007
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "sequence": "GP010376",
+      "branch": "lb_half",
+      "mIoU": 0.47859668765697294,
+      "classes_with_union": 4,
+      "car_IoU": 0.6423004568664338,
+      "building_IoU": 0.782011852074113,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.49007444168734493
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "sequence": "GP010376",
+      "branch": "lb_full",
+      "mIoU": 0.5051523539674174,
+      "classes_with_union": 4,
+      "car_IoU": 0.7460402684563758,
+      "building_IoU": 0.7857910925504513,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.48877805486284287
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "sequence": "GP010376",
+      "branch": "original",
+      "mIoU": 0.7617185307835337,
+      "classes_with_union": 4,
+      "car_IoU": 0.6584925530314427,
+      "building_IoU": 0.8745989913301375,
+      "traffic light_IoU": 0.8565217391304348,
+      "sign_IoU": 0.6572608396421198
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "sequence": "GP010376",
+      "branch": "a_global",
+      "mIoU": 0.8057606902560597,
+      "classes_with_union": 4,
+      "car_IoU": 0.6638566912539515,
+      "building_IoU": 0.909745075981467,
+      "traffic light_IoU": 0.9608695652173913,
+      "sign_IoU": 0.6885714285714286
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "sequence": "GP010376",
+      "branch": "b_local",
+      "mIoU": 0.8040663489877166,
+      "classes_with_union": 4,
+      "car_IoU": 0.6636994568497284,
+      "building_IoU": 0.9113466910739058,
+      "traffic light_IoU": 0.9565217391304348,
+      "sign_IoU": 0.6846975088967971
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "sequence": "GP010376",
+      "branch": "lb_half",
+      "mIoU": 0.7099246257463667,
+      "classes_with_union": 4,
+      "car_IoU": 0.6443034149289816,
+      "building_IoU": 0.8568665659507075,
+      "traffic light_IoU": 0.691304347826087,
+      "sign_IoU": 0.6472241742796908
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "sequence": "GP010376",
+      "branch": "lb_full",
+      "mIoU": 0.5324054803615519,
+      "classes_with_union": 4,
+      "car_IoU": 0.3725768321513002,
+      "building_IoU": 0.46850576900705393,
+      "traffic light_IoU": 0.6909871244635193,
+      "sign_IoU": 0.597552195824334
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "sequence": "GP010397",
+      "branch": "original",
+      "mIoU": 0.47058991272832396,
+      "classes_with_union": 4,
+      "car_IoU": 0.8338203658339447,
+      "building_IoU": 0.8276842940960053,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.2208549909833457
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "sequence": "GP010397",
+      "branch": "a_global",
+      "mIoU": 0.47236784232301066,
+      "classes_with_union": 4,
+      "car_IoU": 0.8354416195622401,
+      "building_IoU": 0.8283903842393524,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.22563936549045
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "sequence": "GP010397",
+      "branch": "b_local",
+      "mIoU": 0.4718710887566798,
+      "classes_with_union": 4,
+      "car_IoU": 0.834775786707844,
+      "building_IoU": 0.8281067603119876,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.22460180800688764
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "sequence": "GP010397",
+      "branch": "lb_half",
+      "mIoU": 0.46586860652261164,
+      "classes_with_union": 4,
+      "car_IoU": 0.8162642001365696,
+      "building_IoU": 0.8249168242882778,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.22229340166559897
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "sequence": "GP010397",
+      "branch": "lb_full",
+      "mIoU": 0.45119134452964305,
+      "classes_with_union": 4,
+      "car_IoU": 0.7513709063214014,
+      "building_IoU": 0.8284106810040004,
+      "traffic light_IoU": 0.0,
+      "sign_IoU": 0.22498379079317052
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "sequence": "GP010397",
+      "branch": "original",
+      "mIoU": 0.716014295775448,
+      "classes_with_union": 4,
+      "car_IoU": 0.7551523113556121,
+      "building_IoU": 0.8202962778538528,
+      "traffic light_IoU": 0.5656379548595117,
+      "sign_IoU": 0.7229706390328152
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "sequence": "GP010397",
+      "branch": "a_global",
+      "mIoU": 0.7141903513004926,
+      "classes_with_union": 4,
+      "car_IoU": 0.7565356134680685,
+      "building_IoU": 0.8206013724267,
+      "traffic light_IoU": 0.5663928815879534,
+      "sign_IoU": 0.7132315377192484
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "sequence": "GP010397",
+      "branch": "b_local",
+      "mIoU": 0.7133214880594986,
+      "classes_with_union": 4,
+      "car_IoU": 0.7562482104143657,
+      "building_IoU": 0.8185554345980605,
+      "traffic light_IoU": 0.5654694248692885,
+      "sign_IoU": 0.7130128823562795
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "sequence": "GP010397",
+      "branch": "lb_half",
+      "mIoU": 0.7188913107576066,
+      "classes_with_union": 4,
+      "car_IoU": 0.7597905845494269,
+      "building_IoU": 0.796715643623946,
+      "traffic light_IoU": 0.5965778594395957,
+      "sign_IoU": 0.7224811554174578
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "sequence": "GP010397",
+      "branch": "lb_full",
+      "mIoU": 0.7052202686337227,
+      "classes_with_union": 4,
+      "car_IoU": 0.755326544800229,
+      "building_IoU": 0.7498284039703184,
+      "traffic light_IoU": 0.5841766329346826,
+      "sign_IoU": 0.7315494928296608
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "sequence": "GP010397",
+      "branch": "original",
+      "mIoU": 0.5888101601828858,
+      "classes_with_union": 3,
+      "car_IoU": 0.8687321646962902,
+      "building_IoU": 0.49601655647332465,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.4016817593790427
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "sequence": "GP010397",
+      "branch": "a_global",
+      "mIoU": 0.5854897705236178,
+      "classes_with_union": 3,
+      "car_IoU": 0.8659919028340081,
+      "building_IoU": 0.49859408597210225,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.3918833227647432
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "sequence": "GP010397",
+      "branch": "b_local",
+      "mIoU": 0.5904874390563774,
+      "classes_with_union": 3,
+      "car_IoU": 0.8685388685388685,
+      "building_IoU": 0.4971080251157248,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.40581542351453853
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "sequence": "GP010397",
+      "branch": "lb_half",
+      "mIoU": 0.42070632926992824,
+      "classes_with_union": 3,
+      "car_IoU": 0.8760262725779967,
+      "building_IoU": 0.0,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.38609271523178806
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "sequence": "GP010397",
+      "branch": "lb_full",
+      "mIoU": 0.42041791980927706,
+      "classes_with_union": 3,
+      "car_IoU": 0.8825475599669148,
+      "building_IoU": 0.0,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.37870619946091644
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "sequence": "GP010397",
+      "branch": "original",
+      "mIoU": 0.7431543011681557,
+      "classes_with_union": 3,
+      "car_IoU": 0.9689028864970646,
+      "building_IoU": 0.715121148236925,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5454388687704776
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "sequence": "GP010397",
+      "branch": "a_global",
+      "mIoU": 0.7394682913336261,
+      "classes_with_union": 3,
+      "car_IoU": 0.969997861354679,
+      "building_IoU": 0.7015131905845919,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5468938220616073
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "sequence": "GP010397",
+      "branch": "b_local",
+      "mIoU": 0.7398455798765119,
+      "classes_with_union": 3,
+      "car_IoU": 0.9698340413826828,
+      "building_IoU": 0.7032330194974967,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.5464696787493558
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "sequence": "GP010397",
+      "branch": "lb_half",
+      "mIoU": 0.6012446693649549,
+      "classes_with_union": 3,
+      "car_IoU": 0.9692345331661518,
+      "building_IoU": 0.7028100730399408,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.1316894018887723
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "sequence": "GP010397",
+      "branch": "lb_full",
+      "mIoU": 0.7555180918518817,
+      "classes_with_union": 3,
+      "car_IoU": 0.9675723316314125,
+      "building_IoU": 0.4152133827363164,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.883768561187916
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "sequence": "GP020397",
+      "branch": "original",
+      "mIoU": 0.5683755738847761,
+      "classes_with_union": 4,
+      "car_IoU": 0.8770374606805833,
+      "building_IoU": 0.06433178086835796,
+      "traffic light_IoU": 0.6115755627009646,
+      "sign_IoU": 0.7205574912891987
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "sequence": "GP020397",
+      "branch": "a_global",
+      "mIoU": 0.6112688141823301,
+      "classes_with_union": 4,
+      "car_IoU": 0.8771827706635623,
+      "building_IoU": 0.2490189457887826,
+      "traffic light_IoU": 0.6037974683544304,
+      "sign_IoU": 0.715076071922545
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "sequence": "GP020397",
+      "branch": "b_local",
+      "mIoU": 0.5642697715284606,
+      "classes_with_union": 4,
+      "car_IoU": 0.8712011577424024,
+      "building_IoU": 0.06392627622165636,
+      "traffic light_IoU": 0.6073697585768743,
+      "sign_IoU": 0.7145818935729095
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "sequence": "GP020397",
+      "branch": "lb_half",
+      "mIoU": 0.5642712566243384,
+      "classes_with_union": 4,
+      "car_IoU": 0.8734862516027925,
+      "building_IoU": 0.06203223288488911,
+      "traffic light_IoU": 0.5979836168872086,
+      "sign_IoU": 0.7235829251224632
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "sequence": "GP020397",
+      "branch": "lb_full",
+      "mIoU": 0.5624136394836166,
+      "classes_with_union": 4,
+      "car_IoU": 0.8740056818181818,
+      "building_IoU": 0.061609232866159,
+      "traffic light_IoU": 0.5924764890282131,
+      "sign_IoU": 0.7215631542219121
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "sequence": "GP020397",
+      "branch": "original",
+      "mIoU": 0.6155698407619277,
+      "classes_with_union": 3,
+      "car_IoU": 0.9064595834804094,
+      "building_IoU": 0.9096662619126468,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.03058367689272678
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "sequence": "GP020397",
+      "branch": "a_global",
+      "mIoU": 0.6157582811405432,
+      "classes_with_union": 3,
+      "car_IoU": 0.9066496163682864,
+      "building_IoU": 0.9096294660926518,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.03099576096069147
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "sequence": "GP020397",
+      "branch": "b_local",
+      "mIoU": 0.6157514294125207,
+      "classes_with_union": 3,
+      "car_IoU": 0.9076638151512479,
+      "building_IoU": 0.9088567538727601,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.030733719213554236
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "sequence": "GP020397",
+      "branch": "lb_half",
+      "mIoU": 0.30960739224416495,
+      "classes_with_union": 3,
+      "car_IoU": 0.8978259910922961,
+      "building_IoU": 0.0,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.03099618564019878
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "sequence": "GP020397",
+      "branch": "lb_full",
+      "mIoU": 0.30589135908571247,
+      "classes_with_union": 3,
+      "car_IoU": 0.8846577151661897,
+      "building_IoU": 0.0,
+      "traffic light_IoU": null,
+      "sign_IoU": 0.03301636209094773
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "sequence": "GP020397",
+      "branch": "original",
+      "mIoU": 0.3389231445596166,
+      "classes_with_union": 4,
+      "car_IoU": 0.8505246195821354,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.5051679586563308,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "sequence": "GP020397",
+      "branch": "a_global",
+      "mIoU": 0.3393408982478817,
+      "classes_with_union": 4,
+      "car_IoU": 0.8534312289438992,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.49605317823016204,
+      "sign_IoU": 0.007879185817465528
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "sequence": "GP020397",
+      "branch": "b_local",
+      "mIoU": 0.3405903848763415,
+      "classes_with_union": 4,
+      "car_IoU": 0.8530289438514911,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.5014565126924677,
+      "sign_IoU": 0.007876082961407193
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "sequence": "GP020397",
+      "branch": "lb_half",
+      "mIoU": 0.33609865442399733,
+      "classes_with_union": 4,
+      "car_IoU": 0.8582806062389641,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.4781659388646288,
+      "sign_IoU": 0.007948072592396344
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "sequence": "GP020397",
+      "branch": "lb_full",
+      "mIoU": 0.34317714126901133,
+      "classes_with_union": 4,
+      "car_IoU": 0.8717809212912586,
+      "building_IoU": 0.0,
+      "traffic light_IoU": 0.5009276437847866,
+      "sign_IoU": 0.0
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "sequence": "GP020397",
+      "branch": "original",
+      "mIoU": 0.6300868903665225,
+      "classes_with_union": 4,
+      "car_IoU": 0.8309893112593426,
+      "building_IoU": 0.3999440744318471,
+      "traffic light_IoU": 0.6117269544924154,
+      "sign_IoU": 0.677687221282485
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "sequence": "GP020397",
+      "branch": "a_global",
+      "mIoU": 0.6253253859736632,
+      "classes_with_union": 4,
+      "car_IoU": 0.7932460372157133,
+      "building_IoU": 0.40594236620726687,
+      "traffic light_IoU": 0.6195589088798608,
+      "sign_IoU": 0.6825542315918118
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "sequence": "GP020397",
+      "branch": "b_local",
+      "mIoU": 0.6669928962794677,
+      "classes_with_union": 4,
+      "car_IoU": 0.791384354789036,
+      "building_IoU": 0.5766036518768829,
+      "traffic light_IoU": 0.61746331541479,
+      "sign_IoU": 0.6825202630371616
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "sequence": "GP020397",
+      "branch": "lb_half",
+      "mIoU": 0.6280066202359316,
+      "classes_with_union": 4,
+      "car_IoU": 0.8337417152038562,
+      "building_IoU": 0.39468638729115313,
+      "traffic light_IoU": 0.6143628667347832,
+      "sign_IoU": 0.6692355117139334
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "sequence": "GP020397",
+      "branch": "lb_full",
+      "mIoU": 0.5679318583442293,
+      "classes_with_union": 4,
+      "car_IoU": 0.8323321910905059,
+      "building_IoU": 0.16683217477656406,
+      "traffic light_IoU": 0.6069142125480154,
+      "sign_IoU": 0.665648854961832
+    }
+  ],
+  "per_sequence": {
+    "GOPR0351": {
+      "original": {
+        "per_class": {
+          "car": {
+            "IoU": 0.884034920298307,
+            "TP": 50024,
+            "FP": 2535,
+            "FN": 4027,
+            "union": 56586,
+            "GT_pixels": 54051
+          },
+          "building": {
+            "IoU": 0.7244422705403177,
+            "TP": 941972,
+            "FP": 109123,
+            "FN": 249177,
+            "union": 1300272,
+            "GT_pixels": 1191149
+          },
+          "traffic light": {
+            "IoU": 0.5014347202295553,
+            "TP": 699,
+            "FP": 200,
+            "FN": 495,
+            "union": 1394,
+            "GT_pixels": 1194
+          },
+          "sign": {
+            "IoU": 0.6377664908932096,
+            "TP": 19714,
+            "FP": 923,
+            "FN": 10274,
+            "union": 30911,
+            "GT_pixels": 29988
+          }
+        },
+        "mIoU": 0.6869196004903474,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6351028,
+            2254,
+            104602,
+            200,
+            842
+          ],
+          [
+            4027,
+            50024,
+            0,
+            0,
+            0
+          ],
+          [
+            248815,
+            281,
+            941972,
+            0,
+            81
+          ],
+          [
+            495,
+            0,
+            0,
+            699,
+            0
+          ],
+          [
+            5753,
+            0,
+            4521,
+            0,
+            19714
+          ]
+        ]
+      },
+      "a_global": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8891811265467512,
+            "TP": 50373,
+            "FP": 2600,
+            "FN": 3678,
+            "union": 56651,
+            "GT_pixels": 54051
+          },
+          "building": {
+            "IoU": 0.7276869841157474,
+            "TP": 945694,
+            "FP": 108440,
+            "FN": 245455,
+            "union": 1299589,
+            "GT_pixels": 1191149
+          },
+          "traffic light": {
+            "IoU": 0.5136986301369864,
+            "TP": 750,
+            "FP": 266,
+            "FN": 444,
+            "union": 1460,
+            "GT_pixels": 1194
+          },
+          "sign": {
+            "IoU": 0.6490245315819972,
+            "TP": 20160,
+            "FP": 1074,
+            "FN": 9828,
+            "union": 31062,
+            "GT_pixels": 29988
+          }
+        },
+        "mIoU": 0.6948978180953705,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6351414,
+            2325,
+            103986,
+            266,
+            935
+          ],
+          [
+            3678,
+            50373,
+            0,
+            0,
+            0
+          ],
+          [
+            245041,
+            275,
+            945694,
+            0,
+            139
+          ],
+          [
+            444,
+            0,
+            0,
+            750,
+            0
+          ],
+          [
+            5374,
+            0,
+            4454,
+            0,
+            20160
+          ]
+        ]
+      },
+      "b_local": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8895342678577733,
+            "TP": 50385,
+            "FP": 2591,
+            "FN": 3666,
+            "union": 56642,
+            "GT_pixels": 54051
+          },
+          "building": {
+            "IoU": 0.7277973304847011,
+            "TP": 945654,
+            "FP": 108188,
+            "FN": 245495,
+            "union": 1299337,
+            "GT_pixels": 1191149
+          },
+          "traffic light": {
+            "IoU": 0.5106237148732008,
+            "TP": 745,
+            "FP": 265,
+            "FN": 449,
+            "union": 1459,
+            "GT_pixels": 1194
+          },
+          "sign": {
+            "IoU": 0.6666131827225467,
+            "TP": 20773,
+            "FP": 1174,
+            "FN": 9215,
+            "union": 31162,
+            "GT_pixels": 29988
+          }
+        },
+        "mIoU": 0.6986421239845555,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6351074,
+            2289,
+            104348,
+            265,
+            950
+          ],
+          [
+            3666,
+            50385,
+            0,
+            0,
+            0
+          ],
+          [
+            244969,
+            302,
+            945654,
+            0,
+            224
+          ],
+          [
+            449,
+            0,
+            0,
+            745,
+            0
+          ],
+          [
+            5375,
+            0,
+            3840,
+            0,
+            20773
+          ]
+        ]
+      },
+      "lb_half": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8861610301400877,
+            "TP": 50100,
+            "FP": 2485,
+            "FN": 3951,
+            "union": 56536,
+            "GT_pixels": 54051
+          },
+          "building": {
+            "IoU": 0.7697319533893657,
+            "TP": 933310,
+            "FP": 21364,
+            "FN": 257839,
+            "union": 1212513,
+            "GT_pixels": 1191149
+          },
+          "traffic light": {
+            "IoU": 0.4892241379310345,
+            "TP": 681,
+            "FP": 198,
+            "FN": 513,
+            "union": 1392,
+            "GT_pixels": 1194
+          },
+          "sign": {
+            "IoU": 0.6402385660108262,
+            "TP": 19752,
+            "FP": 863,
+            "FN": 10236,
+            "union": 30851,
+            "GT_pixels": 29988
+          }
+        },
+        "mIoU": 0.6963389218678285,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6438756,
+            2199,
+            16954,
+            198,
+            819
+          ],
+          [
+            3950,
+            50100,
+            1,
+            0,
+            0
+          ],
+          [
+            257509,
+            286,
+            933310,
+            0,
+            44
+          ],
+          [
+            513,
+            0,
+            0,
+            681,
+            0
+          ],
+          [
+            5827,
+            0,
+            4409,
+            0,
+            19752
+          ]
+        ]
+      },
+      "lb_full": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8784925956971221,
+            "TP": 50306,
+            "FP": 3213,
+            "FN": 3745,
+            "union": 57264,
+            "GT_pixels": 54051
+          },
+          "building": {
+            "IoU": 0.6304565153793747,
+            "TP": 950376,
+            "FP": 316292,
+            "FN": 240773,
+            "union": 1507441,
+            "GT_pixels": 1191149
+          },
+          "traffic light": {
+            "IoU": 0.4787692307692308,
+            "TP": 778,
+            "FP": 431,
+            "FN": 416,
+            "union": 1625,
+            "GT_pixels": 1194
+          },
+          "sign": {
+            "IoU": 0.37751264427441317,
+            "TP": 11644,
+            "FP": 856,
+            "FN": 18344,
+            "union": 30844,
+            "GT_pixels": 29988
+          }
+        },
+        "mIoU": 0.5913077465300351,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6144255,
+            2936,
+            310481,
+            431,
+            823
+          ],
+          [
+            3745,
+            50306,
+            0,
+            0,
+            0
+          ],
+          [
+            240463,
+            277,
+            950376,
+            0,
+            33
+          ],
+          [
+            416,
+            0,
+            0,
+            778,
+            0
+          ],
+          [
+            12533,
+            0,
+            5811,
+            0,
+            11644
+          ]
+        ]
+      }
+    },
+    "GOPR0376": {
+      "original": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8484043852933031,
+            "TP": 52081,
+            "FP": 4120,
+            "FN": 5186,
+            "union": 61387,
+            "GT_pixels": 57267
+          },
+          "building": {
+            "IoU": 0.7812216480612205,
+            "TP": 950628,
+            "FP": 36603,
+            "FN": 229617,
+            "union": 1216848,
+            "GT_pixels": 1180245
+          },
+          "traffic light": {
+            "IoU": 0.5492888923179796,
+            "TP": 21358,
+            "FP": 232,
+            "FN": 17293,
+            "union": 38883,
+            "GT_pixels": 38651
+          },
+          "sign": {
+            "IoU": 0.6426173244795941,
+            "TP": 8613,
+            "FP": 3448,
+            "FN": 1342,
+            "union": 13403,
+            "GT_pixels": 9955
+          }
+        },
+        "mIoU": 0.7053830625380244,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6106469,
+            3517,
+            36512,
+            135,
+            1008
+          ],
+          [
+            5186,
+            52081,
+            0,
+            0,
+            0
+          ],
+          [
+            226525,
+            557,
+            950628,
+            97,
+            2438
+          ],
+          [
+            17291,
+            0,
+            0,
+            21358,
+            2
+          ],
+          [
+            1205,
+            46,
+            91,
+            0,
+            8613
+          ]
+        ]
+      },
+      "a_global": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8540323364546545,
+            "TP": 52716,
+            "FP": 4459,
+            "FN": 4551,
+            "union": 61726,
+            "GT_pixels": 57267
+          },
+          "building": {
+            "IoU": 0.7825600898952566,
+            "TP": 951309,
+            "FP": 35392,
+            "FN": 228936,
+            "union": 1215637,
+            "GT_pixels": 1180245
+          },
+          "traffic light": {
+            "IoU": 0.5510015170605024,
+            "TP": 21429,
+            "FP": 240,
+            "FN": 17222,
+            "union": 38891,
+            "GT_pixels": 38651
+          },
+          "sign": {
+            "IoU": 0.6481149012567325,
+            "TP": 8664,
+            "FP": 3413,
+            "FN": 1291,
+            "union": 13368,
+            "GT_pixels": 9955
+          }
+        },
+        "mIoU": 0.7089272111667865,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6107351,
+            3831,
+            35315,
+            136,
+            1008
+          ],
+          [
+            4551,
+            52716,
+            0,
+            0,
+            0
+          ],
+          [
+            225823,
+            606,
+            951309,
+            104,
+            2403
+          ],
+          [
+            17220,
+            0,
+            0,
+            21429,
+            2
+          ],
+          [
+            1192,
+            22,
+            77,
+            0,
+            8664
+          ]
+        ]
+      },
+      "b_local": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8524199432509121,
+            "TP": 52573,
+            "FP": 4408,
+            "FN": 4694,
+            "union": 61675,
+            "GT_pixels": 57267
+          },
+          "building": {
+            "IoU": 0.7827055541382404,
+            "TP": 951089,
+            "FP": 34885,
+            "FN": 229156,
+            "union": 1215130,
+            "GT_pixels": 1180245
+          },
+          "traffic light": {
+            "IoU": 0.550779040468967,
+            "TP": 21422,
+            "FP": 243,
+            "FN": 17229,
+            "union": 38894,
+            "GT_pixels": 38651
+          },
+          "sign": {
+            "IoU": 0.6479157328552219,
+            "TP": 8673,
+            "FP": 3431,
+            "FN": 1282,
+            "union": 13386,
+            "GT_pixels": 9955
+          }
+        },
+        "mIoU": 0.7084550676783354,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6107928,
+            3758,
+            34808,
+            137,
+            1010
+          ],
+          [
+            4694,
+            52573,
+            0,
+            0,
+            0
+          ],
+          [
+            226001,
+            630,
+            951089,
+            106,
+            2419
+          ],
+          [
+            17227,
+            0,
+            0,
+            21422,
+            2
+          ],
+          [
+            1185,
+            20,
+            77,
+            0,
+            8673
+          ]
+        ]
+      },
+      "lb_half": {
+        "per_class": {
+          "car": {
+            "IoU": 0.847776241970892,
+            "TP": 52134,
+            "FP": 4228,
+            "FN": 5133,
+            "union": 61495,
+            "GT_pixels": 57267
+          },
+          "building": {
+            "IoU": 0.7761867307277489,
+            "TP": 946368,
+            "FP": 39008,
+            "FN": 233877,
+            "union": 1219253,
+            "GT_pixels": 1180245
+          },
+          "traffic light": {
+            "IoU": 0.5486400329065761,
+            "TP": 21341,
+            "FP": 247,
+            "FN": 17310,
+            "union": 38898,
+            "GT_pixels": 38651
+          },
+          "sign": {
+            "IoU": 0.6186391812022488,
+            "TP": 8583,
+            "FP": 3919,
+            "FN": 1372,
+            "union": 13874,
+            "GT_pixels": 9955
+          }
+        },
+        "mIoU": 0.6978105467018665,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6103942,
+            3644,
+            38923,
+            131,
+            1001
+          ],
+          [
+            5133,
+            52134,
+            0,
+            0,
+            0
+          ],
+          [
+            230316,
+            529,
+            946368,
+            116,
+            2916
+          ],
+          [
+            17308,
+            0,
+            0,
+            21341,
+            2
+          ],
+          [
+            1232,
+            55,
+            85,
+            0,
+            8583
+          ]
+        ]
+      },
+      "lb_full": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8710982370274185,
+            "TP": 52326,
+            "FP": 2802,
+            "FN": 4941,
+            "union": 60069,
+            "GT_pixels": 57267
+          },
+          "building": {
+            "IoU": 0.6637457009934165,
+            "TP": 952039,
+            "FP": 254098,
+            "FN": 228206,
+            "union": 1434343,
+            "GT_pixels": 1180245
+          },
+          "traffic light": {
+            "IoU": 0.6773099745690873,
+            "TP": 26367,
+            "FP": 278,
+            "FN": 12284,
+            "union": 38929,
+            "GT_pixels": 38651
+          },
+          "sign": {
+            "IoU": 0.5794963288272833,
+            "TP": 8445,
+            "FP": 4618,
+            "FN": 1510,
+            "union": 14573,
+            "GT_pixels": 9955
+          }
+        },
+        "mIoU": 0.6979125603543014,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5890188,
+            2268,
+            254001,
+            201,
+            983
+          ],
+          [
+            4941,
+            52326,
+            0,
+            0,
+            0
+          ],
+          [
+            224017,
+            479,
+            952039,
+            77,
+            3633
+          ],
+          [
+            12282,
+            0,
+            0,
+            26367,
+            2
+          ],
+          [
+            1358,
+            55,
+            97,
+            0,
+            8445
+          ]
+        ]
+      }
+    },
+    "GP010376": {
+      "original": {
+        "per_class": {
+          "car": {
+            "IoU": 0.9071563603107242,
+            "TP": 162674,
+            "FP": 3215,
+            "FN": 13434,
+            "union": 179323,
+            "GT_pixels": 176108
+          },
+          "building": {
+            "IoU": 0.68738091827233,
+            "TP": 767722,
+            "FP": 36429,
+            "FN": 312729,
+            "union": 1116880,
+            "GT_pixels": 1080451
+          },
+          "traffic light": {
+            "IoU": 0.37319422150882825,
+            "TP": 465,
+            "FP": 17,
+            "FN": 764,
+            "union": 1246,
+            "GT_pixels": 1229
+          },
+          "sign": {
+            "IoU": 0.35015993333870926,
+            "TP": 13027,
+            "FP": 1128,
+            "FN": 23048,
+            "union": 37203,
+            "GT_pixels": 36075
+          }
+        },
+        "mIoU": 0.579472858357648,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5624042,
+            3086,
+            28700,
+            17,
+            167
+          ],
+          [
+            13143,
+            162674,
+            291,
+            0,
+            0
+          ],
+          [
+            311639,
+            129,
+            767722,
+            0,
+            961
+          ],
+          [
+            764,
+            0,
+            0,
+            465,
+            0
+          ],
+          [
+            15610,
+            0,
+            7438,
+            0,
+            13027
+          ]
+        ]
+      },
+      "a_global": {
+        "per_class": {
+          "car": {
+            "IoU": 0.9083598686154996,
+            "TP": 162888,
+            "FP": 3213,
+            "FN": 13220,
+            "union": 179321,
+            "GT_pixels": 176108
+          },
+          "building": {
+            "IoU": 0.8717562342847358,
+            "TP": 967292,
+            "FP": 29139,
+            "FN": 113159,
+            "union": 1109590,
+            "GT_pixels": 1080451
+          },
+          "traffic light": {
+            "IoU": 0.4173354735152488,
+            "TP": 520,
+            "FP": 17,
+            "FN": 709,
+            "union": 1246,
+            "GT_pixels": 1229
+          },
+          "sign": {
+            "IoU": 0.33618693802832067,
+            "TP": 12488,
+            "FP": 1071,
+            "FN": 23587,
+            "union": 37146,
+            "GT_pixels": 36075
+          }
+        },
+        "mIoU": 0.6334096286109512,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5632987,
+            3124,
+            19716,
+            17,
+            168
+          ],
+          [
+            12901,
+            162888,
+            319,
+            0,
+            0
+          ],
+          [
+            112167,
+            89,
+            967292,
+            0,
+            903
+          ],
+          [
+            709,
+            0,
+            0,
+            520,
+            0
+          ],
+          [
+            14483,
+            0,
+            9104,
+            0,
+            12488
+          ]
+        ]
+      },
+      "b_local": {
+        "per_class": {
+          "car": {
+            "IoU": 0.9085082170231281,
+            "TP": 162861,
+            "FP": 3154,
+            "FN": 13247,
+            "union": 179262,
+            "GT_pixels": 176108
+          },
+          "building": {
+            "IoU": 0.8740575763136083,
+            "TP": 966990,
+            "FP": 25872,
+            "FN": 113461,
+            "union": 1106323,
+            "GT_pixels": 1080451
+          },
+          "traffic light": {
+            "IoU": 0.41653290529695025,
+            "TP": 519,
+            "FP": 17,
+            "FN": 710,
+            "union": 1246,
+            "GT_pixels": 1229
+          },
+          "sign": {
+            "IoU": 0.39621681000991343,
+            "TP": 14788,
+            "FP": 1248,
+            "FN": 21287,
+            "union": 37323,
+            "GT_pixels": 36075
+          }
+        },
+        "mIoU": 0.6488288771609,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5633946,
+            3069,
+            18760,
+            17,
+            220
+          ],
+          [
+            12943,
+            162861,
+            304,
+            0,
+            0
+          ],
+          [
+            112348,
+            85,
+            966990,
+            0,
+            1028
+          ],
+          [
+            710,
+            0,
+            0,
+            519,
+            0
+          ],
+          [
+            14479,
+            0,
+            6808,
+            0,
+            14788
+          ]
+        ]
+      },
+      "lb_half": {
+        "per_class": {
+          "car": {
+            "IoU": 0.9046732202898389,
+            "TP": 162245,
+            "FP": 3233,
+            "FN": 13863,
+            "union": 179341,
+            "GT_pixels": 176108
+          },
+          "building": {
+            "IoU": 0.79237672857898,
+            "TP": 960859,
+            "FP": 132178,
+            "FN": 119592,
+            "union": 1212629,
+            "GT_pixels": 1080451
+          },
+          "traffic light": {
+            "IoU": 0.35874799357945425,
+            "TP": 447,
+            "FP": 17,
+            "FN": 782,
+            "union": 1246,
+            "GT_pixels": 1229
+          },
+          "sign": {
+            "IoU": 0.21731748726655348,
+            "TP": 8064,
+            "FP": 1032,
+            "FN": 28011,
+            "union": 37107,
+            "GT_pixels": 36075
+          }
+        },
+        "mIoU": 0.5682788574287067,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5534563,
+            3081,
+            118253,
+            17,
+            98
+          ],
+          [
+            13452,
+            162245,
+            411,
+            0,
+            0
+          ],
+          [
+            118506,
+            152,
+            960859,
+            0,
+            934
+          ],
+          [
+            782,
+            0,
+            0,
+            447,
+            0
+          ],
+          [
+            14497,
+            0,
+            13514,
+            0,
+            8064
+          ]
+        ]
+      },
+      "lb_full": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8952963773618617,
+            "TP": 160344,
+            "FP": 2988,
+            "FN": 15764,
+            "union": 179096,
+            "GT_pixels": 176108
+          },
+          "building": {
+            "IoU": 0.5623416727454836,
+            "TP": 750089,
+            "FP": 253416,
+            "FN": 330362,
+            "union": 1333867,
+            "GT_pixels": 1080451
+          },
+          "traffic light": {
+            "IoU": 0.35132957292506045,
+            "TP": 436,
+            "FP": 12,
+            "FN": 793,
+            "union": 1241,
+            "GT_pixels": 1229
+          },
+          "sign": {
+            "IoU": 0.1974627984155872,
+            "TP": 7378,
+            "FP": 1289,
+            "FN": 28697,
+            "union": 37364,
+            "GT_pixels": 36075
+          }
+        },
+        "mIoU": 0.5016076053619982,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5413707,
+            2852,
+            239045,
+            12,
+            396
+          ],
+          [
+            15490,
+            160344,
+            274,
+            0,
+            0
+          ],
+          [
+            329333,
+            136,
+            750089,
+            0,
+            893
+          ],
+          [
+            793,
+            0,
+            0,
+            436,
+            0
+          ],
+          [
+            14600,
+            0,
+            14097,
+            0,
+            7378
+          ]
+        ]
+      }
+    },
+    "GP010397": {
+      "original": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8523089456458045,
+            "TP": 119267,
+            "FP": 4753,
+            "FN": 15914,
+            "union": 139934,
+            "GT_pixels": 135181
+          },
+          "building": {
+            "IoU": 0.7770946857074259,
+            "TP": 1223440,
+            "FP": 23710,
+            "FN": 327227,
+            "union": 1574377,
+            "GT_pixels": 1550667
+          },
+          "traffic light": {
+            "IoU": 0.5564744533816699,
+            "TP": 4912,
+            "FP": 735,
+            "FN": 3180,
+            "union": 8827,
+            "GT_pixels": 8092
+          },
+          "sign": {
+            "IoU": 0.5396286099232617,
+            "TP": 18424,
+            "FP": 11522,
+            "FN": 4196,
+            "union": 34142,
+            "GT_pixels": 22620
+          }
+        },
+        "mIoU": 0.6813766736645406,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5680350,
+            4194,
+            19713,
+            85,
+            1314
+          ],
+          [
+            14055,
+            119267,
+            1776,
+            0,
+            83
+          ],
+          [
+            315969,
+            559,
+            1223440,
+            650,
+            10049
+          ],
+          [
+            1253,
+            0,
+            1851,
+            4912,
+            76
+          ],
+          [
+            3826,
+            0,
+            370,
+            0,
+            18424
+          ]
+        ]
+      },
+      "a_global": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8536674240150898,
+            "TP": 119481,
+            "FP": 4781,
+            "FN": 15700,
+            "union": 139962,
+            "GT_pixels": 135181
+          },
+          "building": {
+            "IoU": 0.7746640349884334,
+            "TP": 1218263,
+            "FP": 21967,
+            "FN": 332404,
+            "union": 1572634,
+            "GT_pixels": 1550667
+          },
+          "traffic light": {
+            "IoU": 0.5574267430111148,
+            "TP": 4965,
+            "FP": 815,
+            "FN": 3127,
+            "union": 8907,
+            "GT_pixels": 8092
+          },
+          "sign": {
+            "IoU": 0.5383986928104575,
+            "TP": 18452,
+            "FP": 11652,
+            "FN": 4168,
+            "union": 34272,
+            "GT_pixels": 22620
+          }
+        },
+        "mIoU": 0.6810392237062738,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5681895,
+            4174,
+            18130,
+            84,
+            1373
+          ],
+          [
+            13923,
+            119481,
+            1692,
+            0,
+            85
+          ],
+          [
+            320972,
+            607,
+            1218263,
+            731,
+            10094
+          ],
+          [
+            1253,
+            0,
+            1774,
+            4965,
+            100
+          ],
+          [
+            3797,
+            0,
+            371,
+            0,
+            18452
+          ]
+        ]
+      },
+      "b_local": {
+        "per_class": {
+          "car": {
+            "IoU": 0.853229564198219,
+            "TP": 119389,
+            "FP": 4745,
+            "FN": 15792,
+            "union": 139926,
+            "GT_pixels": 135181
+          },
+          "building": {
+            "IoU": 0.7740084181047119,
+            "TP": 1217177,
+            "FP": 21896,
+            "FN": 333490,
+            "union": 1572563,
+            "GT_pixels": 1550667
+          },
+          "traffic light": {
+            "IoU": 0.5564254557655743,
+            "TP": 4975,
+            "FP": 849,
+            "FN": 3117,
+            "union": 8941,
+            "GT_pixels": 8092
+          },
+          "sign": {
+            "IoU": 0.5383494579787854,
+            "TP": 18474,
+            "FP": 11696,
+            "FN": 4146,
+            "union": 34316,
+            "GT_pixels": 22620
+          }
+        },
+        "mIoU": 0.6805032240118226,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5681792,
+            4156,
+            18231,
+            85,
+            1392
+          ],
+          [
+            14072,
+            119389,
+            1636,
+            0,
+            84
+          ],
+          [
+            322016,
+            589,
+            1217177,
+            764,
+            10121
+          ],
+          [
+            1319,
+            0,
+            1699,
+            4975,
+            99
+          ],
+          [
+            3816,
+            0,
+            330,
+            0,
+            18474
+          ]
+        ]
+      },
+      "lb_half": {
+        "per_class": {
+          "car": {
+            "IoU": 0.843259157626949,
+            "TP": 118004,
+            "FP": 4757,
+            "FN": 17177,
+            "union": 139938,
+            "GT_pixels": 135181
+          },
+          "building": {
+            "IoU": 0.7319256257129267,
+            "TP": 1155622,
+            "FP": 28212,
+            "FN": 395045,
+            "union": 1578879,
+            "GT_pixels": 1550667
+          },
+          "traffic light": {
+            "IoU": 0.5871383363471971,
+            "TP": 5195,
+            "FP": 756,
+            "FN": 2897,
+            "union": 8848,
+            "GT_pixels": 8092
+          },
+          "sign": {
+            "IoU": 0.47019692108439054,
+            "TP": 15974,
+            "FP": 11353,
+            "FN": 6646,
+            "union": 33973,
+            "GT_pixels": 22620
+          }
+        },
+        "mIoU": 0.6581300101928659,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5676018,
+            4085,
+            24295,
+            87,
+            1171
+          ],
+          [
+            15526,
+            118004,
+            1570,
+            0,
+            81
+          ],
+          [
+            383645,
+            672,
+            1155622,
+            669,
+            10059
+          ],
+          [
+            1110,
+            0,
+            1745,
+            5195,
+            42
+          ],
+          [
+            6044,
+            0,
+            602,
+            0,
+            15974
+          ]
+        ]
+      },
+      "lb_full": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8057017069033957,
+            "TP": 111634,
+            "FP": 3374,
+            "FN": 23547,
+            "union": 138555,
+            "GT_pixels": 135181
+          },
+          "building": {
+            "IoU": 0.6523145963054293,
+            "TP": 1033796,
+            "FP": 34145,
+            "FN": 516871,
+            "union": 1584812,
+            "GT_pixels": 1550667
+          },
+          "traffic light": {
+            "IoU": 0.5751811594202898,
+            "TP": 5080,
+            "FP": 740,
+            "FN": 3012,
+            "union": 8832,
+            "GT_pixels": 8092
+          },
+          "sign": {
+            "IoU": 0.603567301709579,
+            "TP": 20371,
+            "FP": 11131,
+            "FN": 2249,
+            "union": 33751,
+            "GT_pixels": 22620
+          }
+        },
+        "mIoU": 0.6591911910846735,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            5671775,
+            2659,
+            29868,
+            83,
+            1271
+          ],
+          [
+            21718,
+            111634,
+            1749,
+            0,
+            80
+          ],
+          [
+            505734,
+            715,
+            1033796,
+            657,
+            9765
+          ],
+          [
+            975,
+            0,
+            2022,
+            5080,
+            15
+          ],
+          [
+            1743,
+            0,
+            506,
+            0,
+            20371
+          ]
+        ]
+      }
+    },
+    "GP020397": {
+      "original": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8593834455590674,
+            "TP": 93806,
+            "FP": 2683,
+            "FN": 12666,
+            "union": 109155,
+            "GT_pixels": 106472
+          },
+          "building": {
+            "IoU": 0.24595695422345507,
+            "TP": 79891,
+            "FP": 8621,
+            "FN": 236305,
+            "union": 324817,
+            "GT_pixels": 316196
+          },
+          "traffic light": {
+            "IoU": 0.5886518214851393,
+            "TP": 6318,
+            "FP": 1626,
+            "FN": 2789,
+            "union": 10733,
+            "GT_pixels": 9107
+          },
+          "sign": {
+            "IoU": 0.08019094032116322,
+            "TP": 8030,
+            "FP": 89521,
+            "FN": 2585,
+            "union": 100136,
+            "GT_pixels": 10615
+          }
+        },
+        "mIoU": 0.4435457903972062,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6245118,
+            2305,
+            8370,
+            1484,
+            82558
+          ],
+          [
+            12566,
+            93806,
+            100,
+            0,
+            0
+          ],
+          [
+            228916,
+            378,
+            79891,
+            142,
+            6869
+          ],
+          [
+            2695,
+            0,
+            0,
+            6318,
+            94
+          ],
+          [
+            2434,
+            0,
+            151,
+            0,
+            8030
+          ]
+        ]
+      },
+      "a_global": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8516013202277756,
+            "TP": 93918,
+            "FP": 3812,
+            "FN": 12554,
+            "union": 110284,
+            "GT_pixels": 106472
+          },
+          "building": {
+            "IoU": 0.3164375921994747,
+            "TP": 105537,
+            "FP": 17320,
+            "FN": 210659,
+            "union": 333516,
+            "GT_pixels": 316196
+          },
+          "traffic light": {
+            "IoU": 0.5899439286699145,
+            "TP": 6418,
+            "FP": 1772,
+            "FN": 2689,
+            "union": 10879,
+            "GT_pixels": 9107
+          },
+          "sign": {
+            "IoU": 0.08162837999521416,
+            "TP": 8187,
+            "FP": 89681,
+            "FN": 2428,
+            "union": 100296,
+            "GT_pixels": 10615
+          }
+        },
+        "mIoU": 0.4599028052730948,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6235198,
+            3412,
+            16954,
+            1612,
+            82659
+          ],
+          [
+            12419,
+            93918,
+            135,
+            0,
+            0
+          ],
+          [
+            203188,
+            400,
+            105537,
+            154,
+            6917
+          ],
+          [
+            2584,
+            0,
+            0,
+            6418,
+            105
+          ],
+          [
+            2191,
+            0,
+            231,
+            6,
+            8187
+          ]
+        ]
+      },
+      "b_local": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8508807754090773,
+            "TP": 93756,
+            "FP": 3715,
+            "FN": 12716,
+            "union": 110187,
+            "GT_pixels": 106472
+          },
+          "building": {
+            "IoU": 0.324362614490354,
+            "TP": 111270,
+            "FP": 26846,
+            "FN": 204926,
+            "union": 343042,
+            "GT_pixels": 316196
+          },
+          "traffic light": {
+            "IoU": 0.5903314917127072,
+            "TP": 6411,
+            "FP": 1753,
+            "FN": 2696,
+            "union": 10860,
+            "GT_pixels": 9107
+          },
+          "sign": {
+            "IoU": 0.08103021297672115,
+            "TP": 8180,
+            "FP": 90335,
+            "FN": 2435,
+            "union": 100950,
+            "GT_pixels": 10615
+          }
+        },
+        "mIoU": 0.46165127364721487,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6225157,
+            3293,
+            26485,
+            1595,
+            83305
+          ],
+          [
+            12584,
+            93756,
+            132,
+            0,
+            0
+          ],
+          [
+            197425,
+            422,
+            111270,
+            154,
+            6925
+          ],
+          [
+            2591,
+            0,
+            0,
+            6411,
+            105
+          ],
+          [
+            2202,
+            0,
+            229,
+            4,
+            8180
+          ]
+        ]
+      },
+      "lb_half": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8618838278618562,
+            "TP": 93910,
+            "FP": 2487,
+            "FN": 12562,
+            "union": 108959,
+            "GT_pixels": 106472
+          },
+          "building": {
+            "IoU": 0.16408813025845892,
+            "TP": 54218,
+            "FP": 14224,
+            "FN": 261978,
+            "union": 330420,
+            "GT_pixels": 316196
+          },
+          "traffic light": {
+            "IoU": 0.5828672632363907,
+            "TP": 6253,
+            "FP": 1621,
+            "FN": 2854,
+            "union": 10728,
+            "GT_pixels": 9107
+          },
+          "sign": {
+            "IoU": 0.08127986365434754,
+            "TP": 8012,
+            "FP": 87958,
+            "FN": 2603,
+            "union": 98573,
+            "GT_pixels": 10615
+          }
+        },
+        "mIoU": 0.42252977125276336,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6241138,
+            2125,
+            14099,
+            1477,
+            80996
+          ],
+          [
+            12461,
+            93910,
+            101,
+            0,
+            0
+          ],
+          [
+            254614,
+            362,
+            54218,
+            141,
+            6861
+          ],
+          [
+            2753,
+            0,
+            0,
+            6253,
+            101
+          ],
+          [
+            2576,
+            0,
+            24,
+            3,
+            8012
+          ]
+        ]
+      },
+      "lb_full": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8656700091157703,
+            "TP": 94964,
+            "FP": 3228,
+            "FN": 11508,
+            "union": 109700,
+            "GT_pixels": 106472
+          },
+          "building": {
+            "IoU": 0.0823060527402691,
+            "TP": 27301,
+            "FP": 15505,
+            "FN": 288895,
+            "union": 331701,
+            "GT_pixels": 316196
+          },
+          "traffic light": {
+            "IoU": 0.5835807050092764,
+            "TP": 6291,
+            "FP": 1673,
+            "FN": 2816,
+            "union": 10780,
+            "GT_pixels": 9107
+          },
+          "sign": {
+            "IoU": 0.08679561175485748,
+            "TP": 7880,
+            "FP": 80173,
+            "FN": 2735,
+            "union": 90788,
+            "GT_pixels": 10615
+          }
+        },
+        "mIoU": 0.4045880946550433,
+        "classes_with_union": 4,
+        "confusion_matrix": [
+          [
+            6246798,
+            2780,
+            15505,
+            1522,
+            73230
+          ],
+          [
+            11508,
+            94964,
+            0,
+            0,
+            0
+          ],
+          [
+            281450,
+            448,
+            27301,
+            148,
+            6849
+          ],
+          [
+            2722,
+            0,
+            0,
+            6291,
+            94
+          ],
+          [
+            2732,
+            0,
+            0,
+            3,
+            7880
+          ]
+        ]
+      }
+    }
+  },
+  "ground_truth_support": [
+    {
+      "frame": "GOPR0351_frame_000204",
+      "sequence": "GOPR0351",
+      "valid_pixels": 2002947,
+      "ignored_pixels": 70653,
+      "car": 233,
+      "building": 691401,
+      "traffic light": 0,
+      "sign": 3347
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "sequence": "GOPR0351",
+      "valid_pixels": 1883498,
+      "ignored_pixels": 190102,
+      "car": 46654,
+      "building": 134317,
+      "traffic light": 0,
+      "sign": 9588
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "sequence": "GOPR0351",
+      "valid_pixels": 2016844,
+      "ignored_pixels": 56756,
+      "car": 7026,
+      "building": 337635,
+      "traffic light": 0,
+      "sign": 8909
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "sequence": "GOPR0351",
+      "valid_pixels": 1832019,
+      "ignored_pixels": 241581,
+      "car": 138,
+      "building": 27796,
+      "traffic light": 1194,
+      "sign": 8144
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "sequence": "GOPR0376",
+      "valid_pixels": 1981239,
+      "ignored_pixels": 92361,
+      "car": 12285,
+      "building": 57195,
+      "traffic light": 291,
+      "sign": 231
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "sequence": "GOPR0376",
+      "valid_pixels": 1542971,
+      "ignored_pixels": 530629,
+      "car": 35746,
+      "building": 167479,
+      "traffic light": 38360,
+      "sign": 7807
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "sequence": "GOPR0376",
+      "valid_pixels": 1914257,
+      "ignored_pixels": 159343,
+      "car": 451,
+      "building": 531480,
+      "traffic light": 0,
+      "sign": 1794
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "sequence": "GOPR0376",
+      "valid_pixels": 1995292,
+      "ignored_pixels": 78308,
+      "car": 8785,
+      "building": 424091,
+      "traffic light": 0,
+      "sign": 123
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "sequence": "GP010376",
+      "valid_pixels": 1820482,
+      "ignored_pixels": 253118,
+      "car": 11016,
+      "building": 415207,
+      "traffic light": 473,
+      "sign": 24665
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "sequence": "GP010376",
+      "valid_pixels": 1818005,
+      "ignored_pixels": 255595,
+      "car": 155478,
+      "building": 368072,
+      "traffic light": 229,
+      "sign": 9493
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "sequence": "GP010376",
+      "valid_pixels": 1577957,
+      "ignored_pixels": 495643,
+      "car": 3465,
+      "building": 39989,
+      "traffic light": 297,
+      "sign": 802
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "sequence": "GP010376",
+      "valid_pixels": 1733431,
+      "ignored_pixels": 340169,
+      "car": 6149,
+      "building": 257183,
+      "traffic light": 230,
+      "sign": 1115
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "sequence": "GP010397",
+      "valid_pixels": 1827095,
+      "ignored_pixels": 246505,
+      "car": 77246,
+      "building": 508099,
+      "traffic light": 134,
+      "sign": 2390
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "sequence": "GP010397",
+      "valid_pixels": 1984292,
+      "ignored_pixels": 89308,
+      "car": 23406,
+      "building": 590722,
+      "traffic light": 7958,
+      "sign": 13778
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "sequence": "GP010397",
+      "valid_pixels": 1775676,
+      "ignored_pixels": 297924,
+      "car": 2298,
+      "building": 105848,
+      "traffic light": 0,
+      "sign": 828
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "sequence": "GP010397",
+      "valid_pixels": 1835153,
+      "ignored_pixels": 238447,
+      "car": 32231,
+      "building": 345998,
+      "traffic light": 0,
+      "sign": 5624
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "sequence": "GP020397",
+      "valid_pixels": 1719022,
+      "ignored_pixels": 354578,
+      "car": 6356,
+      "building": 122244,
+      "traffic light": 1079,
+      "sign": 1216
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "sequence": "GP020397",
+      "valid_pixels": 1540461,
+      "ignored_pixels": 533139,
+      "car": 22426,
+      "building": 27177,
+      "traffic light": 0,
+      "sign": 3105
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "sequence": "GP020397",
+      "valid_pixels": 1843139,
+      "ignored_pixels": 230461,
+      "car": 54048,
+      "building": 55737,
+      "traffic light": 1808,
+      "sign": 280
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "sequence": "GP020397",
+      "valid_pixels": 1679603,
+      "ignored_pixels": 393997,
+      "car": 23642,
+      "building": 111038,
+      "traffic light": 6220,
+      "sign": 6014
+    }
+  ],
+  "semantic_files": [
+    {
+      "frame": "GOPR0351_frame_000204",
+      "branch": "original",
+      "file": "semantic/GOPR0351_frame_000204__original.png",
+      "sha256": "3e48c126fcb5f92e33b0e84072e724f98fd6303bb9014dac107226a1280c897e"
+    },
+    {
+      "frame": "GOPR0351_frame_000204",
+      "branch": "a_global",
+      "file": "semantic/GOPR0351_frame_000204__a_global.png",
+      "sha256": "2a350c7e62556ebb5c0b5227d63f4b8b64d47b3ff95b9f4e4d8a3f1a328e5811"
+    },
+    {
+      "frame": "GOPR0351_frame_000204",
+      "branch": "b_local",
+      "file": "semantic/GOPR0351_frame_000204__b_local.png",
+      "sha256": "41d65a36c76d04453f610135c0465858c5db72c6a023f538ecb6d89f4290bb49"
+    },
+    {
+      "frame": "GOPR0351_frame_000204",
+      "branch": "lb_half",
+      "file": "semantic/GOPR0351_frame_000204__lb_half.png",
+      "sha256": "a754493f21537b908c3a923db19bcb4f390518368cad669c84b8926db356290a"
+    },
+    {
+      "frame": "GOPR0351_frame_000204",
+      "branch": "lb_full",
+      "file": "semantic/GOPR0351_frame_000204__lb_full.png",
+      "sha256": "1c92da0894e5f7e32d861fc9e10aa9f6ff7ff9ef1495dbc525a25d2993025891"
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "branch": "original",
+      "file": "semantic/GOPR0351_frame_000327__original.png",
+      "sha256": "2f6f0d5edcd7d0c02a5bd605985bedc6775c1562d28ec25b2f256365f9fcde4e"
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "branch": "a_global",
+      "file": "semantic/GOPR0351_frame_000327__a_global.png",
+      "sha256": "03dbd88c980381ce9d20a4daaa5000c9418db8731f4200b3d3a32dada59cbe8a"
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "branch": "b_local",
+      "file": "semantic/GOPR0351_frame_000327__b_local.png",
+      "sha256": "44fcfb4710a55d235803fc1fa9b4b5aabc813f05a6d09d4deac614e72a379786"
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "branch": "lb_half",
+      "file": "semantic/GOPR0351_frame_000327__lb_half.png",
+      "sha256": "85ab50853b6e31256319762edb5d4778e9e360d57db700d7334084f28d970d39"
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "branch": "lb_full",
+      "file": "semantic/GOPR0351_frame_000327__lb_full.png",
+      "sha256": "37f9d6809cce307f89ca91ed3fa56d76c369bcb6ce52a942e6230bb6378fa8d8"
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "branch": "original",
+      "file": "semantic/GOPR0351_frame_000485__original.png",
+      "sha256": "d459c481639f70f409ef4275f6d7eae0c6dffd1706a6347995d23da8843d28b3"
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "branch": "a_global",
+      "file": "semantic/GOPR0351_frame_000485__a_global.png",
+      "sha256": "05bdb721b5a773edd83937675fccdc4c541c6ad2d9ee162424d8b4f26c20cadb"
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "branch": "b_local",
+      "file": "semantic/GOPR0351_frame_000485__b_local.png",
+      "sha256": "52bb7cb347c2b60deb4dacbff3d7690fb196a68face87bbc03096772d78d9da1"
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "branch": "lb_half",
+      "file": "semantic/GOPR0351_frame_000485__lb_half.png",
+      "sha256": "01fa8c7f7eb267efcc0028c43b87ac4f96608349ec0b1a6d4ec5a597474b6fec"
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "branch": "lb_full",
+      "file": "semantic/GOPR0351_frame_000485__lb_full.png",
+      "sha256": "93ffb00cc6f5e9724ae92b401091a815a3c1ed50888b75afd9ef801be9be8360"
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "branch": "original",
+      "file": "semantic/GOPR0351_frame_000595__original.png",
+      "sha256": "b24e9b2deb32ed6014e75107f70b33deb941b2fa567e8953925d77ad57d18826"
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "branch": "a_global",
+      "file": "semantic/GOPR0351_frame_000595__a_global.png",
+      "sha256": "725adf6374f0b34e8c5bd973b022978470a88a8c2cc484c36c0258b43338e75f"
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "branch": "b_local",
+      "file": "semantic/GOPR0351_frame_000595__b_local.png",
+      "sha256": "df0918bffa07f70d5441a3cd9ccc77dbf94d29c2e177386a96ed5b81cddebe5f"
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "branch": "lb_half",
+      "file": "semantic/GOPR0351_frame_000595__lb_half.png",
+      "sha256": "33167affc1ab59fb8f20c713dd41c938eb86fddd3dd8f65925151a7a3432075d"
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "branch": "lb_full",
+      "file": "semantic/GOPR0351_frame_000595__lb_full.png",
+      "sha256": "fae6ce37243a82f5e4b0772ff38b8e49d14586987fba1ce5e2564b1e711eef61"
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "branch": "original",
+      "file": "semantic/GOPR0376_frame_000097__original.png",
+      "sha256": "0d22ef310e72b9c2ef18a7b2c9c877e8cc93e3945b0fe25dfbadac4f96048d73"
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "branch": "a_global",
+      "file": "semantic/GOPR0376_frame_000097__a_global.png",
+      "sha256": "9447353edfe6de7de31599e96d630cd18d5e0ebd1fa7bb734ef0cdbc5d1f8a23"
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "branch": "b_local",
+      "file": "semantic/GOPR0376_frame_000097__b_local.png",
+      "sha256": "22903ded9d64095d97f64dfe28f38b07861ec458472c2e35318d10eefd650e79"
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "branch": "lb_half",
+      "file": "semantic/GOPR0376_frame_000097__lb_half.png",
+      "sha256": "4f51102e9f7e284b40952c5852880fae43ccbafc83abef5ea257934be88e0378"
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "branch": "lb_full",
+      "file": "semantic/GOPR0376_frame_000097__lb_full.png",
+      "sha256": "075229cc1a73fd242246f6d67547fb542982488b474ef09db47a2f6d78efa30f"
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "branch": "original",
+      "file": "semantic/GOPR0376_frame_000349__original.png",
+      "sha256": "158b556e4c93dc3da864bb9a927e1c501582fc974ea806072f0734afee373032"
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "branch": "a_global",
+      "file": "semantic/GOPR0376_frame_000349__a_global.png",
+      "sha256": "7e959bbe5825efda23945fa940acd393cd0304c8a5d30b7a2a7f5ef4a35b2c69"
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "branch": "b_local",
+      "file": "semantic/GOPR0376_frame_000349__b_local.png",
+      "sha256": "b55bfa2141f7728e18cd5669c5f0e068d6f30923850a4c2a73c0f2212c38e5a5"
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "branch": "lb_half",
+      "file": "semantic/GOPR0376_frame_000349__lb_half.png",
+      "sha256": "c2e24ad4b1faced5cefde88585588bfe1b2b8af15cd2cc0e69a64cdd07cd55b3"
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "branch": "lb_full",
+      "file": "semantic/GOPR0376_frame_000349__lb_full.png",
+      "sha256": "451be2fe8e2292e633abe335e16bc4a14abb2136bcc1c6b3e54123df241a7006"
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "branch": "original",
+      "file": "semantic/GOPR0376_frame_000584__original.png",
+      "sha256": "7959df12e9f463f964da6efaf1e0ac0490194d3520855d89896cb484cfe428f8"
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "branch": "a_global",
+      "file": "semantic/GOPR0376_frame_000584__a_global.png",
+      "sha256": "59c8a9878afdc02f97c6b9df72346e7489974812499a117e893341820993fadd"
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "branch": "b_local",
+      "file": "semantic/GOPR0376_frame_000584__b_local.png",
+      "sha256": "73bd50b0772553ed4e1092e4ef44bf71da0b0cdc7fb2738cc3d1a9e7179043eb"
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "branch": "lb_half",
+      "file": "semantic/GOPR0376_frame_000584__lb_half.png",
+      "sha256": "2f3a05a29da8cafb984a280eb12e971e4a4059fd8f0d2f35f9b2bd9328a96f49"
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "branch": "lb_full",
+      "file": "semantic/GOPR0376_frame_000584__lb_full.png",
+      "sha256": "f5938e917b3fee32c60d12ed39dc33809baacfb54d1f134e46873257a6ace42b"
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "branch": "original",
+      "file": "semantic/GOPR0376_frame_001013__original.png",
+      "sha256": "d306deccd5d4ef32a4b51312f2853ca4c0aaf633ac137e956f2c8cc02a1497cb"
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "branch": "a_global",
+      "file": "semantic/GOPR0376_frame_001013__a_global.png",
+      "sha256": "2709040d15db9e79d7c5cb879fe64b854c99c2efd55963914342ecd055265dd7"
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "branch": "b_local",
+      "file": "semantic/GOPR0376_frame_001013__b_local.png",
+      "sha256": "d6d5a864f86eb9a9c3f24163c8b278d8daed6c89eb65c83dcc3744a45a15f4a6"
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "branch": "lb_half",
+      "file": "semantic/GOPR0376_frame_001013__lb_half.png",
+      "sha256": "0908786b7824d3fcab69100320f9abc54ba537ab699fad73170a9626ba278a45"
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "branch": "lb_full",
+      "file": "semantic/GOPR0376_frame_001013__lb_full.png",
+      "sha256": "916bfa0c9a3266695c5c47a991e050744db62e0a36e02a1d8163fbb46c8825b0"
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "branch": "original",
+      "file": "semantic/GP010376_frame_000005__original.png",
+      "sha256": "172e11aeb89409088cb3cdd136cb4481ec4daa8b13f32c258d9e40b1083f85d8"
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "branch": "a_global",
+      "file": "semantic/GP010376_frame_000005__a_global.png",
+      "sha256": "cbcd62da0680c79a74dc0debc62ba9d4dea4a12fadf184ef3e8d9c911df8622d"
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "branch": "b_local",
+      "file": "semantic/GP010376_frame_000005__b_local.png",
+      "sha256": "4ceb4fc43de83795ea18da3b3e702b1c9a61befde70b26bd1068ef6cdf03085a"
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "branch": "lb_half",
+      "file": "semantic/GP010376_frame_000005__lb_half.png",
+      "sha256": "2160475c97aa5167ca2bea27a62bdb6850664a39ae22e539861d7580a5f2d67e"
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "branch": "lb_full",
+      "file": "semantic/GP010376_frame_000005__lb_full.png",
+      "sha256": "9a9c1e80dbb967da3a1646a9d91b545a2fdf8aad4b94edef18e050a5baae1b77"
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "branch": "original",
+      "file": "semantic/GP010376_frame_000137__original.png",
+      "sha256": "98973767f3095cd07e61aa494b5bb44474949685e43df1aba17be8d620b079e2"
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "branch": "a_global",
+      "file": "semantic/GP010376_frame_000137__a_global.png",
+      "sha256": "bb8c7af1a97bd9c52810e2ca97816b3cfb6b1818104838ae899b487f7d453d2e"
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "branch": "b_local",
+      "file": "semantic/GP010376_frame_000137__b_local.png",
+      "sha256": "f593860ec50a5def8ea35af179dd58eadda58227cb4e156184eec5860daa6468"
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "branch": "lb_half",
+      "file": "semantic/GP010376_frame_000137__lb_half.png",
+      "sha256": "42828da1c45dea14af7d5c7b61db05dcd48166f1acf1f917f4c1ff5e94fc49ce"
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "branch": "lb_full",
+      "file": "semantic/GP010376_frame_000137__lb_full.png",
+      "sha256": "b797985ad1028f2c7681d0ba7a79fbd4e7bb01700e0ee1f7bf1a1c843a333215"
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "branch": "original",
+      "file": "semantic/GP010376_frame_000223__original.png",
+      "sha256": "a22a5b21b550bfd896ef0683108c0fe8a4c56bfd4e8c96a3574bf8d6b633be24"
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "branch": "a_global",
+      "file": "semantic/GP010376_frame_000223__a_global.png",
+      "sha256": "4b9b68ff986464c5edecea6c1d1ecf1f1ad854b12c220fa7fbc6db0c9f46d594"
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "branch": "b_local",
+      "file": "semantic/GP010376_frame_000223__b_local.png",
+      "sha256": "a028ea09f23a39e1124f7d3ed3208fdabcd87ea289ba775ffbc20b53f67fad72"
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "branch": "lb_half",
+      "file": "semantic/GP010376_frame_000223__lb_half.png",
+      "sha256": "6185d923de7930ca64215d89f98ec22591cc857a73699ef0a2851bd4d52253f6"
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "branch": "lb_full",
+      "file": "semantic/GP010376_frame_000223__lb_full.png",
+      "sha256": "31872c0d36d66e89a3a85a73af04b1861d1fb06e4c83af4a2602e7fd25f4b880"
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "branch": "original",
+      "file": "semantic/GP010376_frame_000291__original.png",
+      "sha256": "e729b10071e2475a6f6f2441933210001017bfc7229368552f8bea6813bb153a"
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "branch": "a_global",
+      "file": "semantic/GP010376_frame_000291__a_global.png",
+      "sha256": "4fe9291079f4d557aa2caabdda98ce16fa13a9677150277858092b6bd897e06e"
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "branch": "b_local",
+      "file": "semantic/GP010376_frame_000291__b_local.png",
+      "sha256": "3976a96bca1f4f6cb4af373093ec7f1f802b503817dab98204dddac49a6296da"
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "branch": "lb_half",
+      "file": "semantic/GP010376_frame_000291__lb_half.png",
+      "sha256": "12084eb68527a47ce914b4e80babb635c5ae9bebc7356cf222a574f0cb46a46e"
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "branch": "lb_full",
+      "file": "semantic/GP010376_frame_000291__lb_full.png",
+      "sha256": "181eaada0ab4cb2d8cc4a4190cc9b774b9a6b4a1914f299c45beafc73359b4e8"
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "branch": "original",
+      "file": "semantic/GP010397_frame_000096__original.png",
+      "sha256": "ef560afb61633a4cfb763c3dd90338f9860c222a115bc5d246fbd0083474473b"
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "branch": "a_global",
+      "file": "semantic/GP010397_frame_000096__a_global.png",
+      "sha256": "bc6b656f26831a8d825eb4783e6ed5fc47d862f5c04d9392cc2c111a82fd0a2d"
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "branch": "b_local",
+      "file": "semantic/GP010397_frame_000096__b_local.png",
+      "sha256": "73a2932fcbb7473512a7a9e80ee2bf019557f047da0c627d3b812e4aea98b57f"
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "branch": "lb_half",
+      "file": "semantic/GP010397_frame_000096__lb_half.png",
+      "sha256": "4664988c9e70cccd32c38610bf9cd21477575c0b2f1178675c446c536220afff"
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "branch": "lb_full",
+      "file": "semantic/GP010397_frame_000096__lb_full.png",
+      "sha256": "7e56c183267b9b6d2b799f794c94e4bc7441e7e7d17f958365f331c4df678e59"
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "branch": "original",
+      "file": "semantic/GP010397_frame_000577__original.png",
+      "sha256": "a37a0a47ab59459aa8e866e604153474f8ec952a0612cc0fdaeaa129ce880d1f"
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "branch": "a_global",
+      "file": "semantic/GP010397_frame_000577__a_global.png",
+      "sha256": "726f5264379fcbb0b2b3b55f1d91d49c04e37c5606d7550cb20ec18cc050b92d"
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "branch": "b_local",
+      "file": "semantic/GP010397_frame_000577__b_local.png",
+      "sha256": "3f3860c438b26c39c6f73b5c034a23cd739802b48d893cfc02bb025fc8831a9b"
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "branch": "lb_half",
+      "file": "semantic/GP010397_frame_000577__lb_half.png",
+      "sha256": "bb3e4eb19f031b8508318b64e2e26336b7998603084a199573d16396fc43397b"
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "branch": "lb_full",
+      "file": "semantic/GP010397_frame_000577__lb_full.png",
+      "sha256": "cbb78ca8b0f7e1253e019ef97f249df454cc0f317889d78b34cc79651a8d82a6"
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "branch": "original",
+      "file": "semantic/GP010397_frame_000800__original.png",
+      "sha256": "3c1b798c521972e54c52a5171ae240f93bb1f82be221aa97232aaae6d58f1b56"
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "branch": "a_global",
+      "file": "semantic/GP010397_frame_000800__a_global.png",
+      "sha256": "272d6976fd2a9a42b475e10e84592fd864d6b57a45c495113f5b8b357957df0f"
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "branch": "b_local",
+      "file": "semantic/GP010397_frame_000800__b_local.png",
+      "sha256": "214702068c572cebe1ed3b824076ead3622d729707eec4a9cafdc5aa554979d2"
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "branch": "lb_half",
+      "file": "semantic/GP010397_frame_000800__lb_half.png",
+      "sha256": "1de7a5e9d239ba0b84e9c9b5aff847cc04f58a6f836b21ef676c6e2608417933"
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "branch": "lb_full",
+      "file": "semantic/GP010397_frame_000800__lb_full.png",
+      "sha256": "f38824a28ba32dbca63094f0d9da60d06c94894cd9f249aec3c259d869fde14c"
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "branch": "original",
+      "file": "semantic/GP010397_frame_001019__original.png",
+      "sha256": "243c94ce658274616fbaef05c5ca4d584ef6c4928e3a10dbaba1ba2d2a60a669"
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "branch": "a_global",
+      "file": "semantic/GP010397_frame_001019__a_global.png",
+      "sha256": "7395e6c358f488a0b54a97ee67627a39f51b38c25fe5698f2ed0d020ceef8752"
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "branch": "b_local",
+      "file": "semantic/GP010397_frame_001019__b_local.png",
+      "sha256": "4b25aca5704e3e54e735a7be613e071daecd9e03d8beb25d3012d6a9d34c59cc"
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "branch": "lb_half",
+      "file": "semantic/GP010397_frame_001019__lb_half.png",
+      "sha256": "0dfd6762a2eb1d7093ba3c89de90ca1c64172eaeaeed3015bf2b1be17419b680"
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "branch": "lb_full",
+      "file": "semantic/GP010397_frame_001019__lb_full.png",
+      "sha256": "2a49ec33ce02114fc8ddb50a072fe343577c919c6ede20422efd96bf447e4a67"
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "branch": "original",
+      "file": "semantic/GP020397_frame_000001__original.png",
+      "sha256": "655437ac370a5766476ae2f7036ad89c8933fefb4a805c14cbe18627163961a9"
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "branch": "a_global",
+      "file": "semantic/GP020397_frame_000001__a_global.png",
+      "sha256": "240888d222d324ece2da6e085f33d2fdb4552257aee6d8b6e5db4c0fb05b9629"
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "branch": "b_local",
+      "file": "semantic/GP020397_frame_000001__b_local.png",
+      "sha256": "1cd4f5e7c5af1c79d3f9fecaf0ca06a181f3d8a2037b440652671673b5416ccd"
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "branch": "lb_half",
+      "file": "semantic/GP020397_frame_000001__lb_half.png",
+      "sha256": "4eb50f3c706801658360bb6577ff5b2ae15d7bd48aa6393c0b7a3cc86cd1fb43"
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "branch": "lb_full",
+      "file": "semantic/GP020397_frame_000001__lb_full.png",
+      "sha256": "61d53d7705e9ad7c6e3cbbdc61cc03526794af601405e765fd14ddd5c20ebb84"
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "branch": "original",
+      "file": "semantic/GP020397_frame_000256__original.png",
+      "sha256": "b8006a72cfeb879a2a8830b1dccf1780f9684f4b68e5b6415799b2aac139542d"
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "branch": "a_global",
+      "file": "semantic/GP020397_frame_000256__a_global.png",
+      "sha256": "ff7256a6552498b90d7a8f6ef6649bfd7f3ff90509154b789611185857c855f0"
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "branch": "b_local",
+      "file": "semantic/GP020397_frame_000256__b_local.png",
+      "sha256": "f331f7aa947a881d23c63245c6eb7e7701455e115e02d6b2db23a6e416abdbd9"
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "branch": "lb_half",
+      "file": "semantic/GP020397_frame_000256__lb_half.png",
+      "sha256": "7cca382a67a1c1bbae0fc4a8a6624f9fb10f8cb377193781c2d567230bd1f94d"
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "branch": "lb_full",
+      "file": "semantic/GP020397_frame_000256__lb_full.png",
+      "sha256": "b09d702fe07380227604274e5cc87e15be11da56b7621b3b299ea2d6855e1aef"
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "branch": "original",
+      "file": "semantic/GP020397_frame_000335__original.png",
+      "sha256": "4847a4a6a13f80572e78f46f45d95cb4acca2baa9f6a0079418f2c5c8641ea40"
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "branch": "a_global",
+      "file": "semantic/GP020397_frame_000335__a_global.png",
+      "sha256": "79017d1634f3fed427bc09135dc29c53ba95be764d15c9f39419b7e3955d6250"
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "branch": "b_local",
+      "file": "semantic/GP020397_frame_000335__b_local.png",
+      "sha256": "7fbe2c37c5cd90e9484e2da7683774998f6b4234868c8641f2ce7ba475ca6410"
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "branch": "lb_half",
+      "file": "semantic/GP020397_frame_000335__lb_half.png",
+      "sha256": "fcc508379555b9bf249c9b3a73fadb411cc7e0e4f7bf0540103fe8864bb61cf3"
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "branch": "lb_full",
+      "file": "semantic/GP020397_frame_000335__lb_full.png",
+      "sha256": "cce8ce749b57b4227281dbb24b13c41061befc67d86c055ebfe6fd344f83daa1"
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "branch": "original",
+      "file": "semantic/GP020397_frame_000479__original.png",
+      "sha256": "5e03bf6f61190e6e46c3a28fe86292610a1fb06641b04871fb298fd4b698f869"
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "branch": "a_global",
+      "file": "semantic/GP020397_frame_000479__a_global.png",
+      "sha256": "d2959c53200d66ccd2d3576933335319036b83b8d41249a2bf30db07715dcaf2"
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "branch": "b_local",
+      "file": "semantic/GP020397_frame_000479__b_local.png",
+      "sha256": "835a1ab84ed6192d3ab85f18310d33501eeb7488e3eb6b7d3d190657feab519d"
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "branch": "lb_half",
+      "file": "semantic/GP020397_frame_000479__lb_half.png",
+      "sha256": "88a0b14c10b260d68a34494bc3537c39e92fbebff2ed1ccd6baeb8cc9cbdbf33"
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "branch": "lb_full",
+      "file": "semantic/GP020397_frame_000479__lb_full.png",
+      "sha256": "40cc7fe094e65e4d371aa9aa3f5e7d1cb6ed1f26ad9b72a16dd852e2f67c4f43"
+    }
+  ],
+  "verification": {
+    "all_400_prediction_hashes_checked": true,
+    "all_100_input_hashes_checked": true,
+    "sources_and_settings_unchanged": true,
+    "independent_boolean_count_checks": true
+  },
+  "model": {
+    "backend": "transformers.Sam3Model",
+    "device": "mps",
+    "device_name": "mps",
+    "precision": "float32",
+    "model_provenance": {
+      "model_id": "facebook/sam3",
+      "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+      "files_sha256": {
+        "config.json": "4616385e4b21f2e5e22c875b65679185cbccfa95de42542b9166f7dc3d57160f",
+        "merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+        "model.safetensors": "6d06f0a5f84e435071fe6603e61d0b4cc7b40e0d39d487cfd4d67d8cc11cc14a",
+        "processor_config.json": "6420cf2671fa9309ea95bc0144a8b9861666d1c5f43c8db09e410dacda974fce",
+        "special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+        "tokenizer.json": "6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35",
+        "tokenizer_config.json": "39670ad98457fe8f14ca59f6bb74591e9fc850974380a63993e5b8ffc865baa2",
+        "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+      }
+    },
+    "processor": {
+      "data_format": "channels_first",
+      "do_convert_rgb": true,
+      "do_normalize": true,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "image_processor_type": "Sam3ImageProcessor",
+      "image_std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "mask_size": {
+        "height": 288,
+        "width": 288
+      },
+      "resample": 2,
+      "rescale_factor": 0.00392156862745098,
+      "size": {
+        "height": 1008,
+        "width": 1008
+      }
+    },
+    "temporal_tracking": false,
+    "extra_nms": "none",
+    "mask_postprocess_chunk_size": 16,
+    "mps_cache_policy": "release unused cache after each prompt"
+  },
+  "environment": {
+    "created_at_utc": "2026-11-22T04:11:50.846926+00:00",
+    "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.0.13.3)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "torch": "2.10.0",
+      "torchvision": "0.25.0",
+      "transformers": "5.22.2",
+      "huggingface_hub": "2.4.0",
+      "safetensors": "0.8.0"
+    },
+    "implementation_sha256": {
+      "__init__.py": "c7ec42dabd8da0e51a926b4a2ada2697f54bb35e3bf21c82224212487a41bcac",
+      "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "categories.py": "09d89baff486c8a4b5e8ac6297b83bc524e2b5956f949d23fa44858282035e37",
+      "cli.py": "da45b7137450ae0473b551539b1f4eb847b879fb8a28d9906a4f243bb6fda814",
+      "common.py": "1c9eeb3df1c8e895592989e19eab14aa67a8c80ced50d193b7e24151628fdbdf",
+      "media.py": "1d7cea185c01b1a7d21df4114ab5a3d1f917896ffd50134c827b3422048abaed",
+      "model.py": "ee93442767a91e921f04992acbd24b54697736b1b1f39f9b02f09f517d419efa",
+      "pipeline.py": "f178c9f28a81d770fba16f79fbb654b81e517317761a8336baf6e447cb14191c",
+      "results.py": "ffb0cd1422cf2a09ba3b6c8d559c41b674b05d9851e8be6e7f582064e8e6fe3f"
+    }
+  },
+  "actual_prompt_predictions": 400,
+  "sources": [
+    "https://acdc.vision.ee.ethz.ch/overview",
+    "https://github.com/mcordts/cityscapesScripts/blob/master/cityscapesscripts/helpers/labels.py"
+  ]
+}

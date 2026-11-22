@@ -2,6 +2,12 @@
 
 個人曝光程式與實驗 notebook 放在這裡。共用的 `sam3_baseline/`、`evaluation/`、資料與 LaTeX 保持在 repo 根目錄；現有 SAM 3 notebook 01–04 保留在根目錄的 `notebooks/`。
 
+## Shared ACDC training pilot
+
+The five-branch ACDC experiment compares both team members' methods and now lives in [mutual/02_acdc_train_benchmark.ipynb](../mutual/02_acdc_train_benchmark.ipynb). Its shared runner, fixed selection, results and resume instructions are documented in [mutual/README.md](../mutual/README.md). The completed 20-image train pilot and its 400 predictions were preserved during relocation.
+
+Exposure-specific implementations and individual experiments remain in this workspace; combined exposure/reflection comparisons belong in `mutual/`.
+
 ## 現在先做什麼
 
 開啟 [05_dataset_review.ipynb](notebooks/05_dataset_review.ipynb)，查看第一批五張道路候選影格及人工審核狀態。這份 notebook **只需 CPU，不載入 SAM 3 或 Exposure-slot**。
@@ -54,7 +60,7 @@ python -m evaluation.pilot check \
 | `../evaluation/` | 兩人共用的資料／標註檢查與新增的 mask AP 評分器；正式評估仍待完成 |
 | `../outputs/yun_tong/` | 本機檢查圖、HTML、實驗輸出，Git 忽略 |
 
-06 與 07 已建立；07 用於 local 濾波敏感度分析。Exposure-slot 的實作 notebook 另行安排，08 exposure evaluation 仍待完成。正式 development SAM／AP 搜尋尚未執行。
+06 與 07 已建立；07 用於 local 濾波敏感度分析。ACDC train 的五分支 semantic mIoU 實驗已移至共用的 mutual/02。Exposure-slot 的實作 notebook、自製資料完整 instance AP 與正式參數搜尋仍待完成。
 
 ## 共用環境與模型
 

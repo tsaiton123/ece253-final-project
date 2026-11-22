@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "frames": 20,
+  "branches": 5,
+  "actual_prompt_predictions": 400,
+  "prepared_images": 100,
+  "semantic_label_maps": 100,
+  "executed_code_cells": 9,
+  "notebook_errors": 0,
+  "embedded_figures": 7,
+  "all_classes_have_pooled_union": true,
+  "all_branch_valid_pixel_totals_match": true,
+  "per_sequence_confusion_sums_match_pooled": true,
+  "source_input_prediction_hash_verification": {
+    "all_400_prediction_hashes_checked": true,
+    "all_100_input_hashes_checked": true,
+    "sources_and_settings_unchanged": true,
+    "independent_boolean_count_checks": true
+  },
+  "luma_scalar_crosscheck_max_absolute_difference": 0,
+  "real_first_frame_all_five_branches_match_existing_semantic_scorer": true,
+  "synthetic_tests_passed": {
+    "batch_sampling_metrics_and_cache": 7,
+    "existing_semantic_metrics": 4
+  },
+  "figures_visually_reviewed": true,
+  "visually_reviewed_figure_count": 7,
+  "complete_run_replay_verified_without_new_model_calls": true,
+  "original_notebook_execution_wall_seconds": 1876.1,
+  "deliverable_sha256": {
+    "mutual/02_acdc_train_benchmark.ipynb": "7dfa94582313b7b770c9c6678a83e763ae2fe171b3d6b22a0a82610b3252b095",
+    "mutual/results/acdc_train20/summary.csv": "4453afe291e22ecf23a7405e87376780f5765e64227693f2261233e4f9a47a82",
+    "mutual/results/acdc_train20/metrics.json": "79033c26eb2b2de33d1e2714a441871b9c6126e6fc7e14d44a994d977a063261"
+  },
+  "relocation_verified": true,
+  "relocation_record": "mutual/results/acdc_train20/relocation.json"
+}

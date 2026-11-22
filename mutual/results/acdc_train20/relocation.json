@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "relocated_at_utc": "2026-11-22T06:29:09.006971+00:00",
+  "reason": "The notebook compares both team members' methods and belongs in the shared mutual workspace.",
+  "old_run_directory": "outputs/yun_tong/acdc_train20/20261122T041150_848588Z",
+  "new_run_directory": "outputs/mutual/acdc_train20/20261122T041150_848588Z",
+  "old_signature": "3b2508bc8bd00887555f4d49e87be01f8e37c081d491047c2d7e84ec93229da8",
+  "new_signature": "e8067737926099af91d250cf52980b49bae091a9cb8f5dd85c5681cc29b2df8a",
+  "path_changes": {
+    "yun_tong/configs/acdc_train20_selection.json": "mutual/configs/acdc_train20_selection.json",
+    "yun_tong/results/acdc_train20": "mutual/results/acdc_train20",
+    "yun_tong/acdc_benchmark.py": "mutual/acdc_benchmark.py",
+    "outputs/yun_tong/acdc_train20": "outputs/mutual/acdc_train20"
+  },
+  "notebook_move": {
+    "from": "yun_tong/notebooks/08_acdc_train_benchmark.ipynb",
+    "to": "mutual/02_acdc_train_benchmark.ipynb"
+  },
+  "runner_change_scope": "Exactly four path strings changed; reversing those substitutions reproduces the original runner byte-for-byte. No numerical, sampling, model, metric or rendering logic changed.",
+  "original_execution_archive": "provenance/pre_mutual_relocation",
+  "archived_files_sha256": {
+    "acdc_benchmark.py": "e93b074b6a43bdbf1b7d179eac6e709d570f88087b13e9b2456792b8772114d5",
+    "08_acdc_train_benchmark.ipynb": "6c919b64f9a5e8935968f75899abbe6e5164562be8aa494cb0154164f467310f",
+    "summary.json": "56e08140d4d9dae92f6556193861607b8cc65dc202ac6b01c366a89b3822d061",
+    "metrics.json": "aa84cb5b50cb37d870475ccabcc6e338895eafab0bf868092bd6e90ec1131d4e",
+    "verification.json": "c05438c7b85a98bec05a94549464882064cfbc99497359004aeff1b491f2b801",
+    "latest_run.json": "a39e33f19ebbec7c4ea9f7646b93a0b7914329d3d7d09542e8ad99cffb4ec533"
+  },
+  "predictions_preserved": 400,
+  "prepared_inputs_preserved": 100,
+  "new_model_calls": 0,
+  "summary_csv_sha256_before_move": "4453afe291e22ecf23a7405e87376780f5765e64227693f2261233e4f9a47a82",
+  "figure_sha256_before_move": {
+    "GOPR0376_comparison.png": "f09563e7c213a6af69b0015c6f1b1185a8b1418b1793eb52c5713284feefc3ff",
+    "aggregate_metrics.png": "113c23e0c4f9a802a8419c3793d21983b24c95bcddba52489c1256a31784d962",
+    "GP010397_comparison.png": "0c37269f6b21380d12a19dedb25e8cf93b93cd05ab571dfb2bdb52b49c9e28d3",
+    "GOPR0351_comparison.png": "aa738a447e22f478e3bc22e9e126d89be60b190a42f3c1510811dff71cfec589",
+    "GP020397_comparison.png": "e9e14f878a1ca797ba7298122dce864f52f54d6160e63a9e604e454d839f4ce7",
+    "selection_contact_sheet.png": "b5b128147816302c75e8248180a981003eea41edd6b3d5330a2395b56a51a82d",
+    "GP010376_comparison.png": "a3a1d9493433e9e3c5e875e3fc1aea4f63c4b207e25a628bc3f9902a2456b8fe"
+  },
+  "cached_notebook_replay_verified": true,
+  "numerical_results_identical": true,
+  "all_seven_figure_files_identical": true,
+  "all_prediction_records_identical": true,
+  "executed_code_cells": 9,
+  "notebook_errors": 0,
+  "embedded_figures": 7
+}

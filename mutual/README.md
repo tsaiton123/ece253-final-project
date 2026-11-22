@@ -1,4 +1,21 @@
-# Shared midterm-report inference
+# Shared preprocessing experiments
+
+## ACDC training pilot — Notebook 02
+
+Open [02_acdc_train_benchmark.ipynb](02_acdc_train_benchmark.ipynb) for the completed 20-image ACDC night/train experiment. It compares Original, Yun-Tong's exposure A/B, and Gary's Li–Brown strengths 0.5/1.0 using frozen SAM 3. The fixed sample contains four frames from each of five training sequences, selected with seed 253 across temporal quartiles. No validation/test images are used.
+
+Run with the existing **Python (SAM 3 demos)** kernel. `RUN_SAM3=True` executes missing predictions and reuses verified completed predictions. `RUN_SAM3=False` evaluates a completed local run without loading the model. `FORCE_NEW_RUN=True` starts fresh inference while retaining the image selection. `SAM3_MODEL_DIR` and `SAM3_DEVICE` can override the existing local checkpoint and backend.
+
+- Runner: [acdc_benchmark.py](acdc_benchmark.py).
+- Frozen selection: [configs/acdc_train20_selection.json](configs/acdc_train20_selection.json).
+- Results and figures: [results/acdc_train20/README.md](results/acdc_train20/README.md).
+- Raw inputs, masks and execution provenance: `outputs/mutual/acdc_train20/` (local only).
+
+All 400 prompt predictions were completed. Scores are **pooled project-class semantic mIoU**, not instance mAP or official ACDC 19-class scores. The notebook documents the broad `sign` versus traffic-sign GT mismatch, overlap/ignore policies, class support, per-sequence results and runtime limits. This is an exploratory training subset.
+
+This shared experiment was relocated from Yun-Tong's workspace without new model inference. [relocation.json](results/acdc_train20/relocation.json) records path changes and preserved hashes; the raw run archives the original execution notebook, runner and metadata. Each person's preprocessing implementation remains in their own workspace.
+
+## Midterm two-image inference — Notebook 01
 
 Open [01_midterm_two_image_inference.ipynb](01_midterm_two_image_inference.ipynb)
 with the existing **Python (SAM 3 demos)** kernel and Run All. The notebook is in

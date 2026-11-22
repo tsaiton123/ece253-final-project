@@ -1,0 +1,129 @@
+{
+  "purpose": "Independent weighted-sum cross-check of the luma calculation after NumPy matmul runtime warnings in preprocessing. Warnings are retained in the executed notebook.",
+  "numpy_version": "2.2.6",
+  "implementation_sha256": "9259bf379ec743b0a839e426e8b498c4d510901a2e0786c0a43c73e92d7a78ad",
+  "all_20_passed": true,
+  "tolerance": 1e-15,
+  "frames": [
+    {
+      "frame": "GOPR0351_frame_000204",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GOPR0351_frame_000327",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GOPR0351_frame_000485",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GOPR0351_frame_000595",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GOPR0376_frame_000097",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GOPR0376_frame_000349",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GOPR0376_frame_000584",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GOPR0376_frame_001013",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP010376_frame_000005",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP010376_frame_000137",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP010376_frame_000223",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP010376_frame_000291",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP010397_frame_000096",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP010397_frame_000577",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP010397_frame_000800",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP010397_frame_001019",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP020397_frame_000001",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP020397_frame_000256",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP020397_frame_000335",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    },
+    {
+      "frame": "GP020397_frame_000479",
+      "max_absolute_difference": 0.0,
+      "all_finite": true,
+      "runtime_warning_count": 3
+    }
+  ]
+}
