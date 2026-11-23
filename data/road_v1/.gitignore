@@ -1,0 +1,16 @@
+# Media, annotations and absolute local symlinks stay on this machine.
+# Promote reviewed, portable metadata explicitly when the dataset is ready.
+raw/*
+!raw/.gitkeep
+linked/*
+!linked/.gitkeep
+prepared/*
+!prepared/.gitkeep
+text/*
+!text/.gitkeep
+tracking/*
+!tracking/.gitkeep
+processed/*
+!processed/.gitkeep
+annotations/*
+!annotations/.gitkeep

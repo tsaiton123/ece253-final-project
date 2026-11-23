@@ -1,5 +1,21 @@
 # Shared preprocessing experiments
 
+## Self-collected dataset selection
+
+See [the sharing and experiment pipeline](DATA_SHARING_PIPELINE.md) to build the
+portable annotated dataset ZIP, transfer it via Drive, and verify Gary's copy.
+`scripts/dataset_package.py` materializes all image links and includes a standalone
+verifier in the release; downloading the data does not automatically run inference.
+
+The current self-collected dataset is fixed at **57 annotated images** (41 road,
+16 helicopter), with 524 polygons across car, building, traffic light, sign and
+tree. [The active manifest](../data/road_v1/active_dataset.json) records the exact
+membership and hashes; local inputs are in `data/road_v1/text/batch_001_57/`.
+The user excluded `video02_candidates__000000.png` because it was absent from the
+CVAT export. No supplementary annotation is required. All five preprocessing
+branches must share this selection and five prompts. This is a dataset update;
+it does not add a completed 57-image inference run.
+
 ## ACDC training pilot — Notebook 02
 
 Open [02_acdc_train_benchmark.ipynb](02_acdc_train_benchmark.ipynb) for the completed 20-image ACDC night/train experiment. It compares Original, Yun-Tong's exposure A/B, and Gary's Li–Brown strengths 0.5/1.0 using frozen SAM 3. The fixed sample contains four frames from each of five training sequences, selected with seed 253 across temporal quartiles. No validation/test images are used.

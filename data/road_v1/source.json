@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "dataset_id": "road_v1",
+  "status": "annotated_57_image_membership_finalized",
+  "source_video_count": 6,
+  "text_selection_target": {
+    "total_frames": 57,
+    "scope": "across_all_six_videos",
+    "approximate": false,
+    "status": "finalized_by_user"
+  },
+  "drive": {
+    "root": "https://drive.google.com/drive/folders/1TkayGgkXDohfEmaDl0-Q2uFh1lqH5q8t",
+    "frames": "https://drive.google.com/drive/folders/1ogZSgtJkm61D8fV24vvNuFlnDmyKA5_N",
+    "tracking": "https://drive.google.com/drive/folders/130ggpG9NyjcmPELQ2Mj6NhhiNsPGl1Ta",
+    "inspection_date": "2026-11-16",
+    "inspection_note": "All 413 individual PNG names and byte sizes verified across six video folders; no missing or duplicate files. Seven ZIPs archived with original IDs and sizes preserved. Three updated text documents read back and exactly matched local content.",
+    "candidates_v1": "https://drive.google.com/drive/folders/114I751oa_pAsgBPUis6-gdtjnb5iN2Af",
+    "selected": "https://drive.google.com/drive/folders/16ufxTQewKMXGtRwekEc0VW4UfB-kBByr",
+    "selected_yun_tong": "https://drive.google.com/drive/folders/1j_2S4cXE5rT_LENaAOuIcF6UiWwZV9le",
+    "selected_gary": "https://drive.google.com/drive/folders/1KGoXtYWcRh1jkms71DPfjsr9fhdgTH4w",
+    "cvat_packages": "https://drive.google.com/drive/folders/1M_FlAc_erjainhWoXPgD_eKvoKadDaYp",
+    "candidate_delivery": "individual PNGs grouped by source video; seven original ZIPs archived as offline backups",
+    "previews": "https://drive.google.com/drive/folders/1UHkCqVU-Ovxuc9e_73z3wVGRUmJhJYoG",
+    "images_by_video": "https://drive.google.com/drive/folders/1WnokSB6qapfk8oeW_ugG7E3lpvgjnGUJ",
+    "archives": "https://drive.google.com/drive/folders/1QPtQwBavbAx59mtUSxjcCritPsEQLQmn",
+    "verified_at_utc": "2026-11-17T05:22:36.054998+00:00",
+    "individual_image_count": 413
+  },
+  "local_links": {
+    "frames": "data/road_v1/linked/frames",
+    "tracking": "data/road_v1/linked/tracking",
+    "processed": "data/road_v1/linked/processed",
+    "raw": "data/road_v1/linked/raw"
+  },
+  "label_schema": "road_car_building_traffic_light_sign_tree_v4",
+  "annotation_protocol_version": "0.4+tree_export_pending_definition",
+  "session_assignment": "01 retains helicopter_demo_01; 02-06 conservatively grouped in night_drive_dev_01",
+  "split_assignment": "per-image demo or development; no held-out test",
+  "model_inference_performed": false,
+  "human_review_approved": false,
+  "candidate_frame_count": 413,
+  "extraction_report": "data/road_v1/extraction.json",
+  "scene_scope": "user explicitly requested all six local videos including helicopter",
+  "local_candidate_catalog": "outputs/road_v1/drive_frames/candidates_v1",
+  "download_manifest": "data/road_v1/downloads.json",
+  "responsibilities": {
+    "gary": "image selection and reporting selected filenames or links only",
+    "yun_tong": "selection consolidation, deduplication, freeze, CVAT packaging, annotation, review, exports, preprocessing and experiments"
+  },
+  "active_dataset": "data/road_v1/active_dataset.json",
+  "active_batch": "data/road_v1/text/batch_001_57",
+  "active_image_count": 57,
+  "active_annotation_count": 524,
+  "tree_completeness_confirmed_by_user": true,
+  "historical_text_selection_target": {
+    "total_frames": 50,
+    "scope": "across_all_six_videos",
+    "approximate": true
+  }
+}

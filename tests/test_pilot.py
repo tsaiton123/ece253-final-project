@@ -10,6 +10,7 @@ from PIL import Image
 
 from evaluation.pilot import CATEGORIES, PilotError, check_annotation_structure, check_annotations, load_registry, prepare_batch, write_json
 from sam3_baseline.common import sha256
+from sam3_baseline.categories import LABEL_SCHEMA, TREE_LABEL_SCHEMA, TREE_CATEGORIES
 
 
 class PilotTests(unittest.TestCase):
@@ -194,6 +195,30 @@ class PilotTests(unittest.TestCase):
                 write_json(self.batch / "annotations.coco.json", coco)
                 with self.assertRaises(PilotError):
                     self.check()
+
+    def test_tree_requires_explicit_batch_schema_and_complete_category_set(self):
+        task, coco = self.batch_and_coco(empty=False)
+        coco["categories"] = TREE_CATEGORIES
+        coco["annotations"][0]["category_id"] = 5
+        write_json(self.batch / "annotations.coco.json", coco)
+        with self.assertRaisesRegex(PilotError, "categories"):
+            check_annotation_structure(self.batch, self.batch / "annotations.coco.json")
+        task.update(label_schema=TREE_LABEL_SCHEMA, categories=TREE_CATEGORIES)
+        write_json(self.batch / "task.json", task)
+        result = check_annotation_structure(self.batch, self.batch / "annotations.coco.json")
+        self.assertEqual(result["category_counts"]["tree"], 1)
+        self.assertFalse(result["human_review_checked"])
+        with self.assertRaisesRegex(PilotError, "review incomplete"):
+            self.check()
+        self.reviewed(task, has_instance=True)
+        self.assertEqual(self.check()["reviewed_images"], 2)
+        coco["categories"] = CATEGORIES
+        coco["annotations"][0]["category_id"] = 1
+        write_json(self.batch / "annotations.coco.json", coco)
+        with self.assertRaisesRegex(PilotError, "categories"):
+            self.check()
+        self.assertEqual(len(CATEGORIES), 4)
+        self.assertEqual(LABEL_SCHEMA, "road_car_building_traffic_light_sign_v3")
 
     def test_review_disagreement_and_prediction_scores_are_rejected(self):
         task, coco = self.batch_and_coco(empty=False)

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "candidate_count": 413,
+  "package_count": 7,
+  "delivery": "individual PNGs grouped by source video; seven original ZIPs archived as offline backups",
+  "packages": [
+    {
+      "file_name": "video01_candidates_part01.zip",
+      "local_path": "outputs/road_v1/download_packages/video01_candidates_part01.zip",
+      "size_bytes": 94502027,
+      "sha256": "8714f778f1fa82a78689ff2bf17bd11ce267982de5b29bf1763c4b0ce27cb567",
+      "frame_count": 124,
+      "clip_id": "video01_candidates",
+      "first_second": 0,
+      "last_second": 123,
+      "drive_file_id": "1O1oqPqNbwbr_YzjIwaZ8WA_8_cJaK8hO",
+      "drive_url": "https://drive.google.com/file/d/1O1oqPqNbwbr_YzjIwaZ8WA_8_cJaK8hO/view?usp=drivesdk",
+      "drive_metadata_verified": true,
+      "drive_parent_id": "1QPtQwBavbAx59mtUSxjcCritPsEQLQmn"
+    },
+    {
+      "file_name": "video01_candidates_part02.zip",
+      "local_path": "outputs/road_v1/download_packages/video01_candidates_part02.zip",
+      "size_bytes": 62071873,
+      "sha256": "38a48cd15f3cdaac98821874d73d186e18cafe8f8af8667baa369434646fb9c8",
+      "frame_count": 93,
+      "clip_id": "video01_candidates",
+      "first_second": 124,
+      "last_second": 216,
+      "drive_file_id": "1JJkhR9qGcZlPvQi8pF9v248lupGeZRge",
+      "drive_url": "https://drive.google.com/file/d/1JJkhR9qGcZlPvQi8pF9v248lupGeZRge/view?usp=drivesdk",
+      "drive_metadata_verified": true,
+      "drive_parent_id": "1QPtQwBavbAx59mtUSxjcCritPsEQLQmn"
+    },
+    {
+      "file_name": "video02_candidates.zip",
+      "local_path": "outputs/road_v1/download_packages/video02_candidates.zip",
+      "size_bytes": 4718183,
+      "sha256": "d36402fb0edb5dfec95b96b11f31813372f935cc78a96ef32895281b97a5c223",
+      "frame_count": 5,
+      "clip_id": "video02_candidates",
+      "first_second": 0,
+      "last_second": 4,
+      "drive_file_id": "15SsuvuK7QlwJiFsAaB9HzvwDBSBZIFjF",
+      "drive_url": "https://drive.google.com/file/d/15SsuvuK7QlwJiFsAaB9HzvwDBSBZIFjF/view?usp=drivesdk",
+      "drive_metadata_verified": true,
+      "drive_parent_id": "1QPtQwBavbAx59mtUSxjcCritPsEQLQmn"
+    },
+    {
+      "file_name": "video03_candidates.zip",
+      "local_path": "outputs/road_v1/download_packages/video03_candidates.zip",
+      "size_bytes": 39132136,
+      "sha256": "678f2bc92cd4d6638c7ce7d0e9ac4ae858a3117d75324e08e944439aa3a0e0d2",
+      "frame_count": 54,
+      "clip_id": "video03_candidates",
+      "first_second": 0,
+      "last_second": 53,
+      "drive_file_id": "1SorvUYwvhL3jLG2_1TA2U3_AKMFlFoew",
+      "drive_url": "https://drive.google.com/file/d/1SorvUYwvhL3jLG2_1TA2U3_AKMFlFoew/view?usp=drivesdk",
+      "drive_metadata_verified": true,
+      "drive_parent_id": "1QPtQwBavbAx59mtUSxjcCritPsEQLQmn"
+    },
+    {
+      "file_name": "video04_candidates.zip",
+      "local_path": "outputs/road_v1/download_packages/video04_candidates.zip",
+      "size_bytes": 52799161,
+      "sha256": "f520acd7724df59c825ac6231c797deb896cfc506b6aa98d11d6a2781485d994",
+      "frame_count": 82,
+      "clip_id": "video04_candidates",
+      "first_second": 0,
+      "last_second": 81,
+      "drive_file_id": "1mNCwH2iqW84pgWURUKy-thxLLb_xZk0J",
+      "drive_url": "https://drive.google.com/file/d/1mNCwH2iqW84pgWURUKy-thxLLb_xZk0J/view?usp=drivesdk",
+      "drive_metadata_verified": true,
+      "drive_parent_id": "1QPtQwBavbAx59mtUSxjcCritPsEQLQmn"
+    },
+    {
+      "file_name": "video05_candidates.zip",
+      "local_path": "outputs/road_v1/download_packages/video05_candidates.zip",
+      "size_bytes": 19541291,
+      "sha256": "d4e00eb25767a93b115062d2bd4fe01eaa88d5160cfd1e2b994c9085db94c699",
+      "frame_count": 31,
+      "clip_id": "video05_candidates",
+      "first_second": 0,
+      "last_second": 30,
+      "drive_file_id": "1q8ZsXUsEUR-TjXmPCNphGZ_khoNM3974",
+      "drive_url": "https://drive.google.com/file/d/1q8ZsXUsEUR-TjXmPCNphGZ_khoNM3974/view?usp=drivesdk",
+      "drive_metadata_verified": true,
+      "drive_parent_id": "1QPtQwBavbAx59mtUSxjcCritPsEQLQmn"
+    },
+    {
+      "file_name": "video06_candidates.zip",
+      "local_path": "outputs/road_v1/download_packages/video06_candidates.zip",
+      "size_bytes": 18982118,
+      "sha256": "702976c26b7be2ecfd00b60c4691bb3c73da1d0fa4c0d021b593b88f02f2329c",
+      "frame_count": 24,
+      "clip_id": "video06_candidates",
+      "first_second": 0,
+      "last_second": 23,
+      "drive_file_id": "1_YSUVrayM1apPqqo9Nx87x_6w1waZPV5",
+      "drive_url": "https://drive.google.com/file/d/1_YSUVrayM1apPqqo9Nx87x_6w1waZPV5/view?usp=drivesdk",
+      "drive_metadata_verified": true,
+      "drive_parent_id": "1QPtQwBavbAx59mtUSxjcCritPsEQLQmn"
+    }
+  ],
+  "all_archive_members_verified_against_catalog": true,
+  "drive_upload_status": "complete_and_metadata_verified",
+  "previews_folder": "https://drive.google.com/drive/folders/1UHkCqVU-Ovxuc9e_73z3wVGRUmJhJYoG",
+  "candidate_folder": "https://drive.google.com/drive/folders/114I751oa_pAsgBPUis6-gdtjnb5iN2Af",
+  "images_by_video": "https://drive.google.com/drive/folders/1WnokSB6qapfk8oeW_ugG7E3lpvgjnGUJ",
+  "archives_folder": "https://drive.google.com/drive/folders/1QPtQwBavbAx59mtUSxjcCritPsEQLQmn",
+  "video_folders": [
+    {
+      "clip_id": "video01_candidates",
+      "drive_folder_id": "1d0DI0HYao9AU-Hzsem80RPBs6Q6Btz-C",
+      "drive_url": "https://drive.google.com/drive/folders/1d0DI0HYao9AU-Hzsem80RPBs6Q6Btz-C",
+      "expected_frame_count": 217,
+      "verified_frame_count": 217,
+      "all_names_and_sizes_match": true
+    },
+    {
+      "clip_id": "video02_candidates",
+      "drive_folder_id": "1Axj2mdZVZOaothZGwsm7cxGoW24elrym",
+      "drive_url": "https://drive.google.com/drive/folders/1Axj2mdZVZOaothZGwsm7cxGoW24elrym",
+      "expected_frame_count": 5,
+      "verified_frame_count": 5,
+      "all_names_and_sizes_match": true
+    },
+    {
+      "clip_id": "video03_candidates",
+      "drive_folder_id": "1ZIJtbbYKD0xiXvhV-iA0G6Az3jgZFN2O",
+      "drive_url": "https://drive.google.com/drive/folders/1ZIJtbbYKD0xiXvhV-iA0G6Az3jgZFN2O",
+      "expected_frame_count": 54,
+      "verified_frame_count": 54,
+      "all_names_and_sizes_match": true
+    },
+    {
+      "clip_id": "video04_candidates",
+      "drive_folder_id": "1yQXfakmb5xd5EOU1nDPpHL1HeN6uhNn0",
+      "drive_url": "https://drive.google.com/drive/folders/1yQXfakmb5xd5EOU1nDPpHL1HeN6uhNn0",
+      "expected_frame_count": 82,
+      "verified_frame_count": 82,
+      "all_names_and_sizes_match": true
+    },
+    {
+      "clip_id": "video05_candidates",
+      "drive_folder_id": "1r0_0f_ffONSJBkBfjrczICOIAQRqFRL1",
+      "drive_url": "https://drive.google.com/drive/folders/1r0_0f_ffONSJBkBfjrczICOIAQRqFRL1",
+      "expected_frame_count": 31,
+      "verified_frame_count": 31,
+      "all_names_and_sizes_match": true
+    },
+    {
+      "clip_id": "video06_candidates",
+      "drive_folder_id": "1ydoisnwHzzlFcG_L1I2oaTcEnjfosL0-",
+      "drive_url": "https://drive.google.com/drive/folders/1ydoisnwHzzlFcG_L1I2oaTcEnjfosL0-",
+      "expected_frame_count": 24,
+      "verified_frame_count": 24,
+      "all_names_and_sizes_match": true
+    }
+  ],
+  "individual_images_status": "complete_and_metadata_verified",
+  "individual_image_count": 413,
+  "verified_at_utc": "2026-11-17T05:22:36.054998+00:00",
+  "verification": "All individual file names and byte sizes match the local catalog; no missing or duplicate files. Local PNG SHA256 matches all seven ZIP contents."
+}

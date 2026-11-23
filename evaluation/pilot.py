@@ -11,7 +11,7 @@ import zipfile
 
 from sam3_baseline.common import sha256
 from sam3_baseline.media import load_frames
-from sam3_baseline.categories import CATEGORIES, LABEL_SCHEMA
+from sam3_baseline.categories import ANNOTATION_SCHEMAS, CATEGORIES, LABEL_SCHEMA
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -154,7 +154,8 @@ def check_annotation_structure(batch_dir, annotations_path):
     """Inspect COCO polygon structure without asserting human review or GT readiness."""
     batch_dir = Path(batch_dir)
     task = read_json(batch_dir / "task.json")
-    if task.get("label_schema") != LABEL_SCHEMA or task.get("categories") != CATEGORIES:
+    task_categories = ANNOTATION_SCHEMAS.get(task.get("label_schema"))
+    if task_categories is None or task.get("categories") != task_categories:
         raise PilotError("Batch uses an old/different label schema; review its labels before migration")
     coco = read_json(annotations_path)
     if not isinstance(coco, dict) or any(not isinstance(coco.get(key), list)
@@ -168,8 +169,8 @@ def check_annotation_structure(batch_dir, annotations_path):
             raise PilotError(f"Batch image missing or changed: {filename}")
     categories = coco.get("categories", [])
     cat_by_id = {row["id"]: row["name"] for row in categories}
-    if len(cat_by_id) != len(categories) or sorted(cat_by_id.values()) != sorted(c["name"] for c in CATEGORIES):
-        raise PilotError("COCO categories must be exactly car, building, traffic light, sign")
+    if len(cat_by_id) != len(categories) or sorted(cat_by_id.values()) != sorted(c["name"] for c in task_categories):
+        raise PilotError("COCO categories must be exactly " + ", ".join(c["name"] for c in task_categories))
     images = coco.get("images", [])
     image_by_id = {row["id"]: row for row in images}
     names = [row["file_name"] for row in images]
@@ -180,7 +181,7 @@ def check_annotation_structure(batch_dir, annotations_path):
         if (image["width"], image["height"]) != (row["width"], row["height"]):
             raise PilotError("Annotation/image dimensions differ")
     counts = {name: 0 for name in expected}
-    category_counts = {c["name"]: 0 for c in CATEGORIES}
+    category_counts = {c["name"]: 0 for c in task_categories}
     seen_ids = set()
     for annotation in coco.get("annotations", []):
         identifier = annotation.get("id")

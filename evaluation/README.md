@@ -1,10 +1,24 @@
 # M1 共用資料與標註準備
 
-已實作 session registry、候選標註包、人工審核狀態與 COCO polygon 初步檢查。2026-11-13 的 [更新版人工標註](../data/annotations/road_pilot_001/README.md) 有 46 個 polygons，已補建築並通過格式檢查；**尚未實作 mask AP evaluator，也沒有核准完整 ground truth。**
+六部影片共同人工選片請使用 [Drive 選片 → CVAT 打包](../data/road_v1/COLLABORATIVE_SELECTION.md)。Gary 只負責選圖；Yun-Tong 負責整理選片、CVAT 打包與標註、複查及實驗。新入口 `python -m evaluation.shared_selection` 提供 `candidates`／`inventory`／`freeze`，保留完整人工選取集合、合併兩人的同圖選擇，輸出可接本模組 `inspect`／`check` 的 batch。下方 `evaluation.pilot prepare` 仍是舊的均勻抽樣流程。
 
-目前 annotation protocol 為 v0.4：廣義 sign 納入商業招牌；兩個外殼不可辨的號誌保留 visible-emitter-only 局部參考。詳細規則與版本理由見 [ANNOTATION_PROTOCOL.md](ANNOTATION_PROTOCOL.md)。`annotation_notes.json` 以 COCO hash 綁定語意／可見性註記；尚未實作評分或 ignore，正式比較須明確處理這些局部參考。類別 IDs 與文字 prompts 未改變。
+已實作 session registry、候選標註包、人工審核狀態與 COCO polygon 初步檢查。2026-11-13 的 [更新版人工標註](../data/annotations/road_pilot_001/README.md) 有 46 個 polygons，已補建築並通過格式檢查；[mask AP evaluator](mask_ap.py) 已實作，但尚未核准完整 ground truth。新的 57 張、五類標註資料與下載方式見 [交接流程](../mutual/DATA_SHARING_PIPELINE.md)；目前評分輸入仍採 pilot run 格式。
 
-目前類別為 `car`、`building`、`traffic light`、`sign`，與 SAM 3 baseline 共用 `sam3_baseline/categories.py`。2026-11-11 的 v3 在 building 替換 person 後新增 sign；原三類 IDs 保留，sign 為 4。舊版 task／COCO export 明確拒絕，必須補查所有目標後重新審核，不能把缺少 sign 的舊三類標註視為四類完整 GT。
+目前 annotation protocol 為 v0.4：廣義 sign 納入商業招牌；兩個外殼不可辨的號誌保留 visible-emitter-only 局部參考。詳細規則與版本理由見 [ANNOTATION_PROTOCOL.md](ANNOTATION_PROTOCOL.md)。`annotation_notes.json` 以 COCO hash 綁定語意／可見性註記；評分器已提供 ignore／strict／drop 三種處理，正式比較須同時交代使用模式與局部參考。類別 IDs 與文字 prompts 未改變。
+
+預設類別為 `car`、`building`、`traffic light`、`sign`，與 SAM 3 baseline 共用 `sam3_baseline/categories.py`。2026-11-11 的 v3 在 building 替換 person 後新增 sign；原三類 IDs 保留，sign 為 4。舊版 task／COCO export 明確拒絕，必須補查所有目標後重新審核，不能把缺少 sign 的舊三類標註視為四類完整 GT。
+
+The self-collected export with `tree` uses the explicit schema
+`road_car_building_traffic_light_sign_tree_v4` (`TREE_CATEGORIES` / `TREE_PROMPTS`;
+tree is canonical ID 5). `evaluation.pilot inspect/check` validates the category
+set declared by the batch, and annotation previews support tree in orange.
+Four-class defaults and historical ACDC results remain unchanged. A five-class
+task must contain all five category names and every expected image; adding a
+category does not certify annotation completeness or produce tree predictions.
+Keep the original frozen package and export, record any missing-image decision,
+and use a separate task manifest when importing a revised inventory. Report
+four-class and five-class averages explicitly; ACDC vegetation is not silently
+relabelled as tree.
 
 ```bash
 python -m evaluation.pilot inventory

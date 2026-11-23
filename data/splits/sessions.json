@@ -57,6 +57,66 @@
       "input_group": "hdr_derived",
       "selection_reason": "Parking-lot vehicle and strong windshield reflection",
       "session_assignment": "conservative grouping of nearby recording times; independence not established"
+    },
+    {
+      "clip_id": "video01_candidates",
+      "session_id": "helicopter_demo_01",
+      "scene_type": "helicopter_demo",
+      "split": "demo",
+      "prepared_dir": "data/road_v1/prepared/video01_candidates",
+      "input_group": "hdr_derived",
+      "session_assignment": "preserved existing demo source assignment",
+      "selection_reason": "Full recording at 1 fps for collaborative manual frame selection; user explicitly includes helicopter footage"
+    },
+    {
+      "clip_id": "video02_candidates",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/road_v1/prepared/video02_candidates",
+      "input_group": "hdr_derived",
+      "session_assignment": "conservative development grouping; independent sessions not established",
+      "selection_reason": "Full recording at 1 fps for collaborative manual frame selection; user explicitly includes helicopter footage"
+    },
+    {
+      "clip_id": "video03_candidates",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/road_v1/prepared/video03_candidates",
+      "input_group": "hdr_derived",
+      "session_assignment": "conservative development grouping; independent sessions not established",
+      "selection_reason": "Full recording at 1 fps for collaborative manual frame selection; user explicitly includes helicopter footage"
+    },
+    {
+      "clip_id": "video04_candidates",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/road_v1/prepared/video04_candidates",
+      "input_group": "hdr_derived",
+      "session_assignment": "conservative development grouping; independent sessions not established",
+      "selection_reason": "Full recording at 1 fps for collaborative manual frame selection; user explicitly includes helicopter footage"
+    },
+    {
+      "clip_id": "video05_candidates",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/road_v1/prepared/video05_candidates",
+      "input_group": "hdr_derived",
+      "session_assignment": "conservative development grouping; independent sessions not established",
+      "selection_reason": "Full recording at 1 fps for collaborative manual frame selection; user explicitly includes helicopter footage"
+    },
+    {
+      "clip_id": "video06_candidates",
+      "session_id": "night_drive_dev_01",
+      "scene_type": "road_windshield",
+      "split": "development",
+      "prepared_dir": "data/road_v1/prepared/video06_candidates",
+      "input_group": "hdr_derived",
+      "session_assignment": "conservative development grouping; independent sessions not established",
+      "selection_reason": "Full recording at 1 fps for collaborative manual frame selection; user explicitly includes helicopter footage"
     }
   ]
 }

@@ -1,5 +1,9 @@
 # 示範與道路 pilot 資料
 
+## 六部影片的新資料入口
+
+[road_v1/](road_v1/README.md) 目前定稿為 **57 張已標註圖片**：41 張道路、16 張直升機，共 524 個 polygon，五類為 car／building／traffic light／sign／tree。實驗入口為 [active_dataset.json](road_v1/active_dataset.json)，本機批次為 `road_v1/text/batch_001_57/`。依使用者決定排除未出現在 CVAT 匯出中的 `video02_candidates__000000.png`，無須補標；原 58 張標註包保留作來源紀錄。六部影片的 413 張候選 PNG 與五張舊 pilot 保持原狀，詳見 [分工流程](road_v1/COLLABORATIVE_SELECTION.md)。
+
 ## 道路標註候選（2026-11-11）
 
 `pilots/road_pilot_001/` 包含五張 720×1280 PNG、來源與色彩轉換紀錄 `task.json`、待人工審核的 `review.json` 與類別設定。影格取自 IMG_6078 的第 8／27 秒、IMG_6079 的第 41 秒、IMG_6080 的第 16 秒、IMG_6088 的第 4 秒。時間是抽樣網格時間，不是原片精確 PTS。

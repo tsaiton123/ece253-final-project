@@ -29,6 +29,8 @@ notebook 保留實際執行的 PNG 與數值輸出，GitHub 可直接閱讀。�
 
 ## Yun-Tong 的工作入口
 
+目前自製資料集定稿為 **57 張、五類（含 tree）、524 個標註**。從 [Drive 下載 v1](https://drive.google.com/file/d/1kWxLyeO0ofshBCZj-BhNFgM9hCiT9Etl/view?usp=drivesdk)，依 [資料交接與共同實驗流程](mutual/DATA_SHARING_PIPELINE.md) 解壓、驗證並放入 `data/external/self_collected57_v1/`。41 張道路與 16 張直升機保留各自的場景分組；所有方法使用相同圖片與 GT。來源、選片與版本紀錄見 [data/road_v1](data/road_v1/README.md)，後續共用五類 benchmark 尚待執行。
+
 [個人工作區](yun_tong/README.md) 將曝光程式與實驗 notebook 放在 `yun_tong/`，共用的資料、`sam3_baseline/`、`evaluation/` 與 LaTeX 留在根目錄。
 
 目前請先用 [標註規則](evaluation/ANNOTATION_PROTOCOL.md) 試標 [五張道路圖片](data/pilots/road_pilot_001/images/)，類別是 `car`、`building`、`traffic light`、`sign`。05 會建立可匯入標註工具的本機 ZIP。五張均為待審核的 development candidates，暫時歸為同一 session；沒有 held-out test，也不保證四類皆有可用實例。

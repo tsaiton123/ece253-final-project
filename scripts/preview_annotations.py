@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from sam3_baseline.common import sha256
 
 COLORS = {"car": (60, 200, 255), "building": (150, 230, 70),
-          "traffic light": (255, 80, 180), "sign": (255, 200, 50)}
+          "traffic light": (255, 80, 180), "sign": (255, 200, 50), "tree": (255, 140, 60)}
 
 
 def main():
@@ -25,6 +25,9 @@ def main():
     task = json.loads((args.batch / "task.json").read_text())
     coco = json.loads(args.annotations.read_text())
     categories = {c["id"]: c["name"] for c in coco["categories"]}
+    unknown = set(categories.values()) - set(COLORS)
+    if unknown:
+        raise ValueError(f"Unsupported preview categories: {sorted(unknown)}")
     images = {im["file_name"]: im for im in coco["images"]}
     assert set(images) == {im["file_name"] for im in task["images"]}
     args.output.mkdir(parents=True, exist_ok=False)
@@ -77,7 +80,10 @@ def main():
         sheet.paste(overlay, (original.width+12, 62))
         draw = ImageDraw.Draw(sheet)
         draw.text((8, 5), f"{row['file_name']} | exported human annotations, UNREVIEWED | crop {tuple(crop)}", fill="black")
-        draw.text((8, 22), "car: cyan | building: green | traffic light: pink | sign: yellow | red box: missing polygon", fill="black")
+        legend = "car: cyan | building: green | traffic light: pink | sign: yellow"
+        if "tree" in categories.values():
+            legend += " | tree: orange"
+        draw.text((8, 22), legend + " | red box: missing polygon", fill="black")
         draw.text((8, 43), "Original", fill="black")
         draw.text((original.width+20, 43), "Exported polygons; # is COCO annotation ID", fill="black")
         filename = f"{index:02d}_{Path(row['file_name']).stem}.png"
