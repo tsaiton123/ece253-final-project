@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "decision_date_local": "2026-11-23",
+  "timezone": "America/Los_Angeles",
+  "status": "metric_adopted; 57_self_collected_semantic_targets_derived_provisional; two_image_runner_integrated_and_executed; full_manifest_scoring_pending",
+  "primary_metric": "pooled_per_class_semantic_IoU_and_mIoU",
+  "objective": "Evaluate class-region coverage without requiring identical instance counts or instance partitions.",
+  "prediction_policy": {
+    "candidate_score_floor": 0.01,
+    "accepted_instance_score_threshold": 0.5,
+    "binary_mask_threshold": 0.5,
+    "same_class_overlap": "Union of accepted masks; overlapping pixels are counted once.",
+    "cross_class_overlap": "For each pixel, select the class of the highest-confidence accepted instance covering that pixel.",
+    "confidence_ties": "Later instance wins, using fixed category order and saved prediction order; retain the existing ACDC rule.",
+    "uncovered_pixels": "other_background",
+    "additional_nms": "none",
+    "raw_instance_masks": "Preserve for provenance, diagnosis and optional later instance evaluation."
+  },
+  "ground_truth_policy": {
+    "self_collected": {
+      "source": "Current frozen 57-image COCO polygon release",
+      "same_class_instances": "Rasterize and union all polygons of the class on the native grid.",
+      "cross_class_overlaps": "A unique foreground category (car, traffic light or sign) overrides building/tree. Multiple foreground categories, or building/tree overlap without foreground, become ignore=255. Never overwrite by JSON annotation order.",
+      "annotation_scope": "Score the literal supplied polygon coverage, including small visible-region traffic-light polygons. Independent review remains pending; scores are provisional, not full-housing quality claims. Older pilot annotation notes do not transfer across annotation hashes.",
+      "original_annotations": "Unchanged; semantic targets are derived evaluation artifacts.",
+      "four_class_projection": "Resolve all five GT classes first; map unambiguous tree pixels to valid other/background when tree is outside the prediction class set."
+    },
+    "acdc": {
+      "source": "labelTrainIds with the existing verified project-class mapping",
+      "ignore_label": 255,
+      "other_labeled_classes": "Remain valid evaluation pixels and can contribute false positives.",
+      "sign_scope": "Report the broad SAM sign prompt versus traffic-sign GT mismatch.",
+      "tree_mapping": "Do not relabel ACDC vegetation as tree."
+    }
+  },
+  "aggregation": {
+    "per_class_IoU": "TP / (TP + FP + FN), using pixel counts",
+    "dataset_score": "Pool confusion counts across the fixed image manifest, then compute per-class IoU and average the included target classes; do not average image-level mIoUs.",
+    "zero_pooled_union": "N/A; exclude from the mean and report class support.",
+    "prediction_without_GT": "False-positive pixels; IoU is 0 when GT is absent but predicted union is nonzero.",
+    "background": "Include in confusion counts but exclude other_background from the reported target-class mean.",
+    "separate_groups": "Report each dataset and split separately; keep self-collected road development and helicopter demonstration groups separate."
+  },
+  "class_scope": {
+    "current_two_image_demo": [
+      "car",
+      "building",
+      "traffic light",
+      "sign"
+    ],
+    "future_self_collected_target": [
+      "car",
+      "building",
+      "traffic light",
+      "sign",
+      "tree"
+    ],
+    "five_class_readiness": "Report a five-class average only after every compared branch has the same five prompts/predictions and validated semantic targets.",
+    "acdc_project_classes": [
+      "car",
+      "building",
+      "traffic light",
+      "sign"
+    ]
+  },
+  "reporting": {
+    "primary": [
+      "per_class_IoU",
+      "pooled_mIoU",
+      "delta_mIoU_vs_original_percentage_points"
+    ],
+    "supporting": [
+      "pixel_TP_FP_FN",
+      "class_support",
+      "ignored_pixel_counts",
+      "runtime",
+      "qualitative_overlays"
+    ],
+    "instance_counts": "Diagnostic only; not an accuracy ranking.",
+    "mask_AP": "Optional secondary analysis, not the primary metric for future runs; preserve historical AP results.",
+    "interpretation": "Duplicate same-class predictions with unchanged final class regions do not reduce semantic IoU; extra regions and missed regions still affect IoU."
+  },
+  "existing_reference_implementation": "mutual/acdc_benchmark.py: merge_instances, confusion_counts, scores_from_confusion",
+  "execution_scope": "This file records policy and implementation status. The separate two-image runner has been executed; it does not constitute a full-dataset benchmark.",
+  "current_implementation": {
+    "semantic_utilities": "evaluation/semantic.py",
+    "two_image_runner": "yun_tong/slot_semantic_demo.py",
+    "two_image_config": "yun_tong/configs/exposure_slot_semantic_demo.json",
+    "results": "yun_tong/results/exposure_slot_demo/semantic/summary.json",
+    "gt_conversion_audit": "yun_tong/results/exposure_slot_demo/semantic/gt_conversion.json",
+    "derived_self_collected_targets": 57,
+    "scored_images": 2,
+    "branches_per_image": 4,
+    "new_model_calls": 0,
+    "remaining": "Independent annotation review, full-manifest inference/scoring, and shared five-prompt inference support for self-collected tree evaluation."
+  }
+}

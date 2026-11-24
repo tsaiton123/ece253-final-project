@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "experiment": "08_exposure_slot_two_image_demo",
+  "seed": 253,
+  "precision": "float32",
+  "scope": "Frozen pretrained enhancement smoke demo; no SAM 3, training, fine-tuning or accuracy evaluation.",
+  "source": {
+    "repository": "https://github.com/kdhRick2222/Exposure-slot",
+    "revision": "a9e711e1592110a6adef8ef02bdfbacac8ce3e82",
+    "directory": "data/external/exposure_slot/source",
+    "files": {
+      "network_level2.py": {
+        "sha256": "0bb2dddaaac33826af4f0e808bdf11cba9dffe514e5f374137cdf7e918e525da",
+        "bytes": 24284,
+        "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/network_level2.py"
+      },
+      "config/basic.py": {
+        "sha256": "f54963a013f64605a463a60ecdcb849a13f812b97fcd4c2484e4e04582d1f164",
+        "bytes": 2216,
+        "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/config/basic.py"
+      },
+      "data/datasets.py": {
+        "sha256": "1f8e3e2b8c3543bf27bc1947b7c6cee866b689ed57026fc38d02f3c2932c56f8",
+        "bytes": 3705,
+        "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/data/datasets.py"
+      },
+      "data/dataloaders.py": {
+        "sha256": "510ec5a17ceb03ceca3510b1ae75ab8dace2bfdb08a3ee8d79d29e1841d54a73",
+        "bytes": 2493,
+        "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/data/dataloaders.py"
+      },
+      "test.py": {
+        "sha256": "6fc8ec0b9fbc975eccddff5303b8c29209e880cf44df06c0505c839e6abd5dca",
+        "bytes": 6982,
+        "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/test.py"
+      },
+      "README.md": {
+        "sha256": "f151cd0103475b1cbf5f58a540d82d0739ffb75b775a0c5e9788e33ede2d4bae",
+        "bytes": 5509,
+        "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/README.md"
+      }
+    }
+  },
+  "checkpoint": {
+    "name": "MSEC_level2.pth",
+    "relative_path": "models/exposure_slot/MSEC_level2.pth",
+    "sha256": "d4d675353301072b274247a53524c6c9df1612724ed475a1b96fab62940f6072",
+    "bytes": 8099138,
+    "source_url": "https://1drv.ms/u/c/1acaeb9b8ad3b4e8/ESoJibo6AeBNpjmZjVYWBqcBo1RC2pXZO3S13wEwiMqZQg?e=LQkgJo",
+    "archive_sha256": "773552ce55cd335361d6d7853bf68f37f25b2f88d817e9a9841f100c53727c13",
+    "archive_bytes": 43611654,
+    "archive_member": "Exposure-slot_ckpt/MSEC_level2.pth"
+  },
+  "frames": [
+    {
+      "id": "self_collected",
+      "title": "Self-collected: video03, 25 s",
+      "width": 720,
+      "height": 1280,
+      "rgb_paths": [
+        "data/external/self_collected57_v1/images/video03_candidates__000025.png",
+        "data/road_v1/text/batch_001_57/images/video03_candidates__000025.png"
+      ],
+      "sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "split": "development",
+      "selection": "Existing 57-image dataset member; chosen before Exposure-slot inference, near the earlier 27-second demo."
+    },
+    {
+      "id": "acdc",
+      "title": "ACDC night/train: GOPR0351 frame 000233",
+      "width": 1920,
+      "height": 1080,
+      "rgb_paths": [
+        "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000233_rgb_anon.png"
+      ],
+      "sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "split": "train",
+      "selection": "Same ACDC frame used in the earlier midterm demo; no result-based selection."
+    }
+  ],
+  "classical_branches": [
+    {
+      "id": "a_global",
+      "title": "A: gamma + highlights",
+      "config": {
+        "method": "global",
+        "gamma": 0.85,
+        "highlight_strength": 1.0,
+        "highlight_knee": 0.75,
+        "guided_radius": 16,
+        "guided_regularization": 0.001,
+        "epsilon": 1e-06
+      }
+    },
+    {
+      "id": "b_local",
+      "title": "B: local base/detail",
+      "config": {
+        "method": "local",
+        "gamma": 0.85,
+        "highlight_strength": 1.0,
+        "highlight_knee": 0.75,
+        "guided_radius": 16,
+        "guided_regularization": 0.001,
+        "epsilon": 1e-06
+      }
+    }
+  ],
+  "inference": {
+    "input": "RGB float32 [0,1]; ToTensor scaling only; no ImageNet mean/std normalization",
+    "padding": "Reflect-pad right/bottom to a multiple of 4, then crop output to the original grid",
+    "resize": false,
+    "tiling": false,
+    "checkpoint_key": "model",
+    "weights_frozen": true,
+    "output": "Clamp [0,1], encode lossless RGB PNG with the project round-to-nearest policy"
+  },
+  "backend_validation_tolerance": 0.0005
+}

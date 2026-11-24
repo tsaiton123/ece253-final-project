@@ -1,0 +1,1547 @@
+{
+  "status": "complete",
+  "run_id": "20261123T184012_985787Z",
+  "source_run": "outputs/yun_tong/exposure_slot_semantic/20261123T184012_985787Z",
+  "sam_source_run": "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z",
+  "sam_run_id": "20261123T043253_788059Z",
+  "sam_summary_sha256": "9ab8cd0bae3f0237841c3b755e262db64fd30078d70fd54236323bbb9d410338",
+  "settings": {
+    "schema_version": 1,
+    "experiment": "08_two_image_semantic_iou",
+    "scope": "One development image and one ACDC training image, scored separately; exploratory, not a held-out or full-dataset benchmark.",
+    "prompts": [
+      "car",
+      "building",
+      "traffic light",
+      "sign"
+    ],
+    "branches": [
+      "original",
+      "a_global",
+      "b_local",
+      "exposure_slot"
+    ],
+    "accepted_instance_score_threshold": 0.5,
+    "binary_mask_threshold": 0.5,
+    "prediction_overlap": "Highest accepted instance confidence per pixel; later equal-score instance wins in fixed class and saved instance order.",
+    "self_collected": {
+      "active_manifest": "data/road_v1/active_dataset.json",
+      "annotations": "data/road_v1/annotations/text/batch_001/annotations.coco.json",
+      "annotations_sha256": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+      "review": "data/road_v1/annotations/text/batch_001/review.json",
+      "all_category_names": [
+        "car",
+        "building",
+        "traffic light",
+        "sign",
+        "tree"
+      ],
+      "foreground_classes": [
+        1,
+        3,
+        4
+      ],
+      "background_classes": [
+        2,
+        5
+      ],
+      "gt_overlap_policy": "Unique foreground car/traffic-light/sign overrides building/tree. Multiple foreground classes, or building/tree overlaps without foreground, become ignore=255. Same-class polygons are unioned.",
+      "unselected_tree": "Resolve GT conflicts using tree annotations, then map unambiguous tree pixels to valid other/background for the four-class score. No tree prediction or IoU is claimed.",
+      "reference_scope": "Literal supplied polygon coverage, including small visible-region traffic-light polygons; not a full-housing quality claim. Independent review remains pending.",
+      "status": "Provisional evaluation against the supplied annotations; no manual review approval is created."
+    },
+    "acdc": {
+      "train_id_mapping": {
+        "13": 1,
+        "2": 2,
+        "6": 3,
+        "7": 4
+      },
+      "ignore_label": 255,
+      "other_classes": "Keep all other labeled pixels valid as other/background; false positive target-class predictions on them count.",
+      "reference_scope": "Four project classes, including traffic-sign GT versus broad sign prompt; not official ACDC 19-class performance."
+    },
+    "mean_policy": "Per branch, exclude only classes with zero union. An absent GT class with predicted pixels has IoU=0 and is included. Report the included class count explicitly.",
+    "dataset_policy": "Pool integer confusion matrices within each dataset/split before computing IoU. Never pool the two different demo datasets together.",
+    "new_inference_calls": 0
+  },
+  "settings_sha256": "e78df8d06c92eeb3bfe5db47ea595fbe459510d013032bb3b5a0838a440a0b32",
+  "environment": {
+    "created_at_utc": "2026-11-23T18:40:12.995822+00:00",
+    "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.0.13.3)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "torch": "2.10.0",
+      "torchvision": "0.25.0",
+      "transformers": "5.22.2",
+      "huggingface_hub": "2.4.0",
+      "safetensors": "0.8.0"
+    },
+    "implementation_sha256": {
+      "__init__.py": "c7ec42dabd8da0e51a926b4a2ada2697f54bb35e3bf21c82224212487a41bcac",
+      "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "categories.py": "430625ce6fbf474f30f7e2f02c30063088a6ffec63dce622227ea97ba99e29e9",
+      "cli.py": "da45b7137450ae0473b551539b1f4eb847b879fb8a28d9906a4f243bb6fda814",
+      "common.py": "1c9eeb3df1c8e895592989e19eab14aa67a8c80ced50d193b7e24151628fdbdf",
+      "media.py": "1d7cea185c01b1a7d21df4114ab5a3d1f917896ffd50134c827b3422048abaed",
+      "model.py": "ee93442767a91e921f04992acbd24b54697736b1b1f39f9b02f09f517d419efa",
+      "pipeline.py": "f178c9f28a81d770fba16f79fbb654b81e517317761a8336baf6e447cb14191c",
+      "results.py": "ffb0cd1422cf2a09ba3b6c8d559c41b674b05d9851e8be6e7f582064e8e6fe3f"
+    }
+  },
+  "new_model_calls": 0,
+  "datasets": {
+    "self_collected": {
+      "scope": "One development frame; provisional literal-polygon evaluation; independent review pending",
+      "gt_conversion_audit": {
+        "image_id": 23,
+        "file_name": "video03_candidates__000025.png",
+        "width": 720,
+        "height": 1280,
+        "source_image_sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+        "split": "development",
+        "scene_type": "road_windshield",
+        "review_status": "pending",
+        "semantic_gt_file": "targets/self_collected57/video03_candidates__000025.png",
+        "sha256": "1e19e83371d30b9d9bf18bddb773a0b0ed190bfc433e89f5152f4e4e6b10cf18",
+        "instances_per_class": {
+          "1": 0,
+          "2": 3,
+          "3": 6,
+          "4": 4,
+          "5": 3
+        },
+        "total_pixels": 921600,
+        "raw_cross_class_overlap_pixels": 8188,
+        "resolved_foreground_over_background_pixels": 2256,
+        "ignored_foreground_conflict_pixels": 0,
+        "ignored_background_conflict_pixels": 5932,
+        "ignored_pixels": 5932,
+        "valid_pixels": 915668,
+        "pairwise_overlap_pixels": {
+          "1:2": 0,
+          "1:3": 0,
+          "1:4": 0,
+          "1:5": 0,
+          "2:3": 0,
+          "2:4": 886,
+          "2:5": 5932,
+          "3:4": 0,
+          "3:5": 848,
+          "4:5": 522
+        },
+        "per_class": {
+          "1": {
+            "union_pixels": 0,
+            "valid_target_pixels": 0,
+            "ignored_union_pixels": 0,
+            "overridden_by_foreground_pixels": 0
+          },
+          "2": {
+            "union_pixels": 113585,
+            "valid_target_pixels": 106767,
+            "ignored_union_pixels": 5932,
+            "overridden_by_foreground_pixels": 886
+          },
+          "3": {
+            "union_pixels": 1184,
+            "valid_target_pixels": 1184,
+            "ignored_union_pixels": 0,
+            "overridden_by_foreground_pixels": 0
+          },
+          "4": {
+            "union_pixels": 2171,
+            "valid_target_pixels": 2171,
+            "ignored_union_pixels": 0,
+            "overridden_by_foreground_pixels": 0
+          },
+          "5": {
+            "union_pixels": 104426,
+            "valid_target_pixels": 97124,
+            "ignored_union_pixels": 5932,
+            "overridden_by_foreground_pixels": 1370
+          }
+        }
+      },
+      "original_annotations_modified": false,
+      "reference_scope": "Literal supplied polygon coverage, including small visible-region traffic-light polygons; not a full-housing quality claim. Independent review remains pending.",
+      "target_file": "targets/self_collected_four_class_gt.png",
+      "target_sha256": "3e5f428d563bb01d1d66f75026a5e6c1cd98de5851ad9483a0c435bfef807ab5",
+      "valid_pixels": 915668,
+      "ignored_pixels": 5932,
+      "GT_pixels": {
+        "car": 0,
+        "building": 106767,
+        "traffic light": 1184,
+        "sign": 2171
+      },
+      "results": {
+        "original": {
+          "per_class": {
+            "car": {
+              "IoU": null,
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "union": 0,
+              "GT_pixels": 0,
+              "predicted_pixels": 0
+            },
+            "building": {
+              "IoU": 0.8352300660973434,
+              "TP": 91740,
+              "FP": 3071,
+              "FN": 15027,
+              "union": 109838,
+              "GT_pixels": 106767,
+              "predicted_pixels": 94811
+            },
+            "traffic light": {
+              "IoU": 0.1803807679896741,
+              "TP": 559,
+              "FP": 1915,
+              "FN": 625,
+              "union": 3099,
+              "GT_pixels": 1184,
+              "predicted_pixels": 2474
+            },
+            "sign": {
+              "IoU": 0.49095525230085685,
+              "TP": 1547,
+              "FP": 980,
+              "FN": 624,
+              "union": 3151,
+              "GT_pixels": 2171,
+              "predicted_pixels": 2527
+            }
+          },
+          "mIoU": 0.5021886954626248,
+          "classes_with_union": 3,
+          "mean_classes": [
+            "building",
+            "traffic light",
+            "sign"
+          ],
+          "confusion_matrix": [
+            [
+              800277,
+              0,
+              2897,
+              1900,
+              472
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14519,
+              0,
+              91740,
+              0,
+              508
+            ],
+            [
+              625,
+              0,
+              0,
+              559,
+              0
+            ],
+            [
+              435,
+              0,
+              174,
+              15,
+              1547
+            ]
+          ],
+          "prediction_file": "predictions/self_collected__original.png",
+          "prediction_sha256": "a1c346a9eacf58e1215acf4ca49574d08c768d22ad2739d9385f5686f82edbbb",
+          "accepted_masks_diagnostic": {
+            "car": 0,
+            "building": 5,
+            "traffic light": 2,
+            "sign": 8
+          }
+        },
+        "a_global": {
+          "per_class": {
+            "car": {
+              "IoU": null,
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "union": 0,
+              "GT_pixels": 0,
+              "predicted_pixels": 0
+            },
+            "building": {
+              "IoU": 0.8346597058636277,
+              "TP": 91770,
+              "FP": 3182,
+              "FN": 14997,
+              "union": 109949,
+              "GT_pixels": 106767,
+              "predicted_pixels": 94952
+            },
+            "traffic light": {
+              "IoU": 0.18120805369127516,
+              "TP": 567,
+              "FP": 1945,
+              "FN": 617,
+              "union": 3129,
+              "GT_pixels": 1184,
+              "predicted_pixels": 2512
+            },
+            "sign": {
+              "IoU": 0.4912891986062718,
+              "TP": 1551,
+              "FP": 986,
+              "FN": 620,
+              "union": 3157,
+              "GT_pixels": 2171,
+              "predicted_pixels": 2537
+            }
+          },
+          "mIoU": 0.5023856527203915,
+          "classes_with_union": 3,
+          "mean_classes": [
+            "building",
+            "traffic light",
+            "sign"
+          ],
+          "confusion_matrix": [
+            [
+              800136,
+              0,
+              3011,
+              1925,
+              474
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14485,
+              0,
+              91770,
+              0,
+              512
+            ],
+            [
+              617,
+              0,
+              0,
+              567,
+              0
+            ],
+            [
+              429,
+              0,
+              171,
+              20,
+              1551
+            ]
+          ],
+          "prediction_file": "predictions/self_collected__a_global.png",
+          "prediction_sha256": "43af57160403d10fd21f616320245a3dd38746495f0f984b12f23a1c2eacd3f7",
+          "accepted_masks_diagnostic": {
+            "car": 0,
+            "building": 5,
+            "traffic light": 2,
+            "sign": 8
+          }
+        },
+        "b_local": {
+          "per_class": {
+            "car": {
+              "IoU": null,
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "union": 0,
+              "GT_pixels": 0,
+              "predicted_pixels": 0
+            },
+            "building": {
+              "IoU": 0.8351057539231294,
+              "TP": 91799,
+              "FP": 3158,
+              "FN": 14968,
+              "union": 109925,
+              "GT_pixels": 106767,
+              "predicted_pixels": 94957
+            },
+            "traffic light": {
+              "IoU": 0.18397144711226476,
+              "TP": 567,
+              "FP": 1898,
+              "FN": 617,
+              "union": 3082,
+              "GT_pixels": 1184,
+              "predicted_pixels": 2465
+            },
+            "sign": {
+              "IoU": 0.49509338398227287,
+              "TP": 1564,
+              "FP": 988,
+              "FN": 607,
+              "union": 3159,
+              "GT_pixels": 2171,
+              "predicted_pixels": 2552
+            }
+          },
+          "mIoU": 0.5047235283392223,
+          "classes_with_union": 3,
+          "mean_classes": [
+            "building",
+            "traffic light",
+            "sign"
+          ],
+          "confusion_matrix": [
+            [
+              800200,
+              0,
+              2991,
+              1881,
+              474
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14454,
+              0,
+              91799,
+              0,
+              514
+            ],
+            [
+              617,
+              0,
+              0,
+              567,
+              0
+            ],
+            [
+              423,
+              0,
+              167,
+              17,
+              1564
+            ]
+          ],
+          "prediction_file": "predictions/self_collected__b_local.png",
+          "prediction_sha256": "b23a4434ab3e41e952a839a6e7e2482dc1dceb4d06d3d8f903a4d5f2e9bb981d",
+          "accepted_masks_diagnostic": {
+            "car": 0,
+            "building": 5,
+            "traffic light": 2,
+            "sign": 8
+          }
+        },
+        "exposure_slot": {
+          "per_class": {
+            "car": {
+              "IoU": 0.0,
+              "TP": 0,
+              "FP": 294554,
+              "FN": 0,
+              "union": 294554,
+              "GT_pixels": 0,
+              "predicted_pixels": 294554
+            },
+            "building": {
+              "IoU": 0.8362561951963401,
+              "TP": 92127,
+              "FP": 3399,
+              "FN": 14640,
+              "union": 110166,
+              "GT_pixels": 106767,
+              "predicted_pixels": 95526
+            },
+            "traffic light": {
+              "IoU": 0.1927117531188444,
+              "TP": 587,
+              "FP": 1862,
+              "FN": 597,
+              "union": 3046,
+              "GT_pixels": 1184,
+              "predicted_pixels": 2449
+            },
+            "sign": {
+              "IoU": 0.49416587827183855,
+              "TP": 1567,
+              "FP": 1000,
+              "FN": 604,
+              "union": 3171,
+              "GT_pixels": 2171,
+              "predicted_pixels": 2567
+            }
+          },
+          "mIoU": 0.3807834566467558,
+          "classes_with_union": 4,
+          "mean_classes": [
+            "car",
+            "building",
+            "traffic light",
+            "sign"
+          ],
+          "confusion_matrix": [
+            [
+              505433,
+              294554,
+              3231,
+              1846,
+              482
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14122,
+              0,
+              92127,
+              0,
+              518
+            ],
+            [
+              597,
+              0,
+              0,
+              587,
+              0
+            ],
+            [
+              420,
+              0,
+              168,
+              16,
+              1567
+            ]
+          ],
+          "prediction_file": "predictions/self_collected__exposure_slot.png",
+          "prediction_sha256": "0ba857d507ee66268d4e8200c382d76a50392db563cbb8d29fba1c4f47ceb94c",
+          "accepted_masks_diagnostic": {
+            "car": 1,
+            "building": 5,
+            "traffic light": 3,
+            "sign": 8
+          }
+        }
+      }
+    },
+    "acdc": {
+      "scope": "One ACDC night/train frame; project classes only; not official benchmark",
+      "reference_scope": "Four project classes, including traffic-sign GT versus broad sign prompt; not official ACDC 19-class performance.",
+      "target_file": "targets/acdc_four_class_gt.png",
+      "target_sha256": "452e614b2a096c23831cc1bf5e7c90019e578bf698e7f101289e25507bd413d4",
+      "valid_pixels": 2002382,
+      "ignored_pixels": 71218,
+      "GT_pixels": {
+        "car": 98954,
+        "building": 355311,
+        "traffic light": 0,
+        "sign": 1269
+      },
+      "results": {
+        "original": {
+          "per_class": {
+            "car": {
+              "IoU": 0.8724337411563917,
+              "TP": 87923,
+              "FP": 1825,
+              "FN": 11031,
+              "union": 100779,
+              "GT_pixels": 98954,
+              "predicted_pixels": 89748
+            },
+            "building": {
+              "IoU": 0.6979182935808474,
+              "TP": 250240,
+              "FP": 3241,
+              "FN": 105071,
+              "union": 358552,
+              "GT_pixels": 355311,
+              "predicted_pixels": 253481
+            },
+            "traffic light": {
+              "IoU": null,
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "union": 0,
+              "GT_pixels": 0,
+              "predicted_pixels": 0
+            },
+            "sign": {
+              "IoU": 0.3269054178145087,
+              "TP": 712,
+              "FP": 909,
+              "FN": 557,
+              "union": 2178,
+              "GT_pixels": 1269,
+              "predicted_pixels": 1621
+            }
+          },
+          "mIoU": 0.6324191508505826,
+          "classes_with_union": 3,
+          "mean_classes": [
+            "car",
+            "building",
+            "sign"
+          ],
+          "confusion_matrix": [
+            [
+              1542069,
+              1532,
+              3241,
+              0,
+              6
+            ],
+            [
+              11031,
+              87923,
+              0,
+              0,
+              0
+            ],
+            [
+              103875,
+              293,
+              250240,
+              0,
+              903
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              557,
+              0,
+              0,
+              0,
+              712
+            ]
+          ],
+          "prediction_file": "predictions/acdc__original.png",
+          "prediction_sha256": "522cee4236cc810fc82c0d58610d6ce1ac04113a4e9e656fb310b524759cba33",
+          "accepted_masks_diagnostic": {
+            "car": 4,
+            "building": 2,
+            "traffic light": 0,
+            "sign": 3
+          }
+        },
+        "a_global": {
+          "per_class": {
+            "car": {
+              "IoU": 0.8760493437906436,
+              "TP": 88912,
+              "FP": 2538,
+              "FN": 10042,
+              "union": 101492,
+              "GT_pixels": 98954,
+              "predicted_pixels": 91450
+            },
+            "building": {
+              "IoU": 0.6994139855410644,
+              "TP": 250279,
+              "FP": 2530,
+              "FN": 105032,
+              "union": 357841,
+              "GT_pixels": 355311,
+              "predicted_pixels": 252809
+            },
+            "traffic light": {
+              "IoU": null,
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "union": 0,
+              "GT_pixels": 0,
+              "predicted_pixels": 0
+            },
+            "sign": {
+              "IoU": 0.314298362107127,
+              "TP": 710,
+              "FP": 990,
+              "FN": 559,
+              "union": 2259,
+              "GT_pixels": 1269,
+              "predicted_pixels": 1700
+            }
+          },
+          "mIoU": 0.629920563812945,
+          "classes_with_union": 3,
+          "mean_classes": [
+            "car",
+            "building",
+            "sign"
+          ],
+          "confusion_matrix": [
+            [
+              1542072,
+              2240,
+              2530,
+              0,
+              6
+            ],
+            [
+              10042,
+              88912,
+              0,
+              0,
+              0
+            ],
+            [
+              103750,
+              298,
+              250279,
+              0,
+              984
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              559,
+              0,
+              0,
+              0,
+              710
+            ]
+          ],
+          "prediction_file": "predictions/acdc__a_global.png",
+          "prediction_sha256": "58d2f949b21b77ce752ce405e2914b53539a2a452a133c9769227c2ee1bfab2e",
+          "accepted_masks_diagnostic": {
+            "car": 5,
+            "building": 2,
+            "traffic light": 0,
+            "sign": 3
+          }
+        },
+        "b_local": {
+          "per_class": {
+            "car": {
+              "IoU": 0.8762536539275415,
+              "TP": 89030,
+              "FP": 2649,
+              "FN": 9924,
+              "union": 101603,
+              "GT_pixels": 98954,
+              "predicted_pixels": 91679
+            },
+            "building": {
+              "IoU": 0.6994154173193108,
+              "TP": 250055,
+              "FP": 2209,
+              "FN": 105256,
+              "union": 357520,
+              "GT_pixels": 355311,
+              "predicted_pixels": 252264
+            },
+            "traffic light": {
+              "IoU": null,
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "union": 0,
+              "GT_pixels": 0,
+              "predicted_pixels": 0
+            },
+            "sign": {
+              "IoU": 0.3195505617977528,
+              "TP": 711,
+              "FP": 956,
+              "FN": 558,
+              "union": 2225,
+              "GT_pixels": 1269,
+              "predicted_pixels": 1667
+            }
+          },
+          "mIoU": 0.6317398776815351,
+          "classes_with_union": 3,
+          "mean_classes": [
+            "car",
+            "building",
+            "sign"
+          ],
+          "confusion_matrix": [
+            [
+              1542297,
+              2336,
+              2209,
+              0,
+              6
+            ],
+            [
+              9924,
+              89030,
+              0,
+              0,
+              0
+            ],
+            [
+              103993,
+              313,
+              250055,
+              0,
+              950
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              558,
+              0,
+              0,
+              0,
+              711
+            ]
+          ],
+          "prediction_file": "predictions/acdc__b_local.png",
+          "prediction_sha256": "6aabd0ed6df55290475a3324156761ec76711901f9901fc77fc50a4a4e3d25e7",
+          "accepted_masks_diagnostic": {
+            "car": 5,
+            "building": 2,
+            "traffic light": 0,
+            "sign": 3
+          }
+        },
+        "exposure_slot": {
+          "per_class": {
+            "car": {
+              "IoU": 0.8826242416173757,
+              "TP": 92815,
+              "FP": 6204,
+              "FN": 6139,
+              "union": 105158,
+              "GT_pixels": 98954,
+              "predicted_pixels": 99019
+            },
+            "building": {
+              "IoU": 0.5784324932730694,
+              "TP": 263122,
+              "FP": 99577,
+              "FN": 92189,
+              "union": 454888,
+              "GT_pixels": 355311,
+              "predicted_pixels": 362699
+            },
+            "traffic light": {
+              "IoU": null,
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "union": 0,
+              "GT_pixels": 0,
+              "predicted_pixels": 0
+            },
+            "sign": {
+              "IoU": 0.45940721649484534,
+              "TP": 713,
+              "FP": 283,
+              "FN": 556,
+              "union": 1552,
+              "GT_pixels": 1269,
+              "predicted_pixels": 996
+            }
+          },
+          "mIoU": 0.6401546504617635,
+          "classes_with_union": 3,
+          "mean_classes": [
+            "car",
+            "building",
+            "sign"
+          ],
+          "confusion_matrix": [
+            [
+              1441426,
+              5839,
+              99577,
+              0,
+              6
+            ],
+            [
+              6139,
+              92815,
+              0,
+              0,
+              0
+            ],
+            [
+              91682,
+              230,
+              263122,
+              0,
+              277
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              421,
+              135,
+              0,
+              0,
+              713
+            ]
+          ],
+          "prediction_file": "predictions/acdc__exposure_slot.png",
+          "prediction_sha256": "9d9b52cedc9b3059ad99dfb794321afbedb464d0d70e0e0b950c385ba6f6e1c1",
+          "accepted_masks_diagnostic": {
+            "car": 6,
+            "building": 2,
+            "traffic light": 0,
+            "sign": 3
+          }
+        }
+      }
+    }
+  },
+  "figures": [
+    {
+      "frame_id": "self_collected",
+      "png": "figures/self_collected_semantic_comparison.png",
+      "jpg": "figures/self_collected_semantic_comparison.jpg",
+      "png_sha256": "c31114777e2cb91e13ebae3a9cd416ded737f54f06721464362d673b579b08ac",
+      "jpg_sha256": "4653b031e3025907f041dd0f02d9954ec305a9dfe60b417594ed0751574c3ac6"
+    },
+    {
+      "frame_id": "acdc",
+      "png": "figures/acdc_semantic_comparison.png",
+      "jpg": "figures/acdc_semantic_comparison.jpg",
+      "png_sha256": "6f73598eb6c1b9d059d5137fea510b836b24a4b9ed06ec168fdec52c0fd809d9",
+      "jpg_sha256": "8c43ad1af3e56d9a3a845c12b3a4b2bca81add195238b02a870492efbb0d1796"
+    }
+  ],
+  "summary_rows": [
+    {
+      "dataset": "self_collected",
+      "images": 1,
+      "branch": "original",
+      "mIoU_percent": 50.21886954626248,
+      "delta_vs_original_pp": 0.0,
+      "classes_with_union": 3,
+      "car_IoU_percent": null,
+      "building_IoU_percent": 83.52300660973434,
+      "traffic light_IoU_percent": 18.03807679896741,
+      "sign_IoU_percent": 49.095525230085684,
+      "valid_pixels": 915668,
+      "ignored_pixels": 5932
+    },
+    {
+      "dataset": "self_collected",
+      "images": 1,
+      "branch": "a_global",
+      "mIoU_percent": 50.238565272039146,
+      "delta_vs_original_pp": 0.019695725776669448,
+      "classes_with_union": 3,
+      "car_IoU_percent": null,
+      "building_IoU_percent": 83.46597058636277,
+      "traffic light_IoU_percent": 18.120805369127517,
+      "sign_IoU_percent": 49.12891986062718,
+      "valid_pixels": 915668,
+      "ignored_pixels": 5932
+    },
+    {
+      "dataset": "self_collected",
+      "images": 1,
+      "branch": "b_local",
+      "mIoU_percent": 50.47235283392223,
+      "delta_vs_original_pp": 0.25348328765975037,
+      "classes_with_union": 3,
+      "car_IoU_percent": null,
+      "building_IoU_percent": 83.51057539231293,
+      "traffic light_IoU_percent": 18.397144711226478,
+      "sign_IoU_percent": 49.509338398227285,
+      "valid_pixels": 915668,
+      "ignored_pixels": 5932
+    },
+    {
+      "dataset": "self_collected",
+      "images": 1,
+      "branch": "exposure_slot",
+      "mIoU_percent": 38.07834566467558,
+      "delta_vs_original_pp": -12.140523881586901,
+      "classes_with_union": 4,
+      "car_IoU_percent": 0.0,
+      "building_IoU_percent": 83.62561951963401,
+      "traffic light_IoU_percent": 19.271175311884438,
+      "sign_IoU_percent": 49.416587827183854,
+      "valid_pixels": 915668,
+      "ignored_pixels": 5932
+    },
+    {
+      "dataset": "acdc",
+      "images": 1,
+      "branch": "original",
+      "mIoU_percent": 63.24191508505827,
+      "delta_vs_original_pp": 0.0,
+      "classes_with_union": 3,
+      "car_IoU_percent": 87.24337411563917,
+      "building_IoU_percent": 69.79182935808474,
+      "traffic light_IoU_percent": null,
+      "sign_IoU_percent": 32.69054178145087,
+      "valid_pixels": 2002382,
+      "ignored_pixels": 71218
+    },
+    {
+      "dataset": "acdc",
+      "images": 1,
+      "branch": "a_global",
+      "mIoU_percent": 62.9920563812945,
+      "delta_vs_original_pp": -0.24985870376376118,
+      "classes_with_union": 3,
+      "car_IoU_percent": 87.60493437906436,
+      "building_IoU_percent": 69.94139855410644,
+      "traffic light_IoU_percent": null,
+      "sign_IoU_percent": 31.429836210712704,
+      "valid_pixels": 2002382,
+      "ignored_pixels": 71218
+    },
+    {
+      "dataset": "acdc",
+      "images": 1,
+      "branch": "b_local",
+      "mIoU_percent": 63.17398776815351,
+      "delta_vs_original_pp": -0.06792731690475895,
+      "classes_with_union": 3,
+      "car_IoU_percent": 87.62536539275415,
+      "building_IoU_percent": 69.94154173193108,
+      "traffic light_IoU_percent": null,
+      "sign_IoU_percent": 31.955056179775283,
+      "valid_pixels": 2002382,
+      "ignored_pixels": 71218
+    },
+    {
+      "dataset": "acdc",
+      "images": 1,
+      "branch": "exposure_slot",
+      "mIoU_percent": 64.01546504617635,
+      "delta_vs_original_pp": 0.7735499611180807,
+      "classes_with_union": 3,
+      "car_IoU_percent": 88.26242416173757,
+      "building_IoU_percent": 57.84324932730694,
+      "traffic light_IoU_percent": null,
+      "sign_IoU_percent": 45.94072164948454,
+      "valid_pixels": 2002382,
+      "ignored_pixels": 71218
+    }
+  ],
+  "per_class_rows": [
+    {
+      "dataset": "self_collected",
+      "branch": "original",
+      "class": "car",
+      "IoU": null,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "union": 0,
+      "GT_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "original",
+      "class": "building",
+      "IoU": 0.8352300660973434,
+      "TP": 91740,
+      "FP": 3071,
+      "FN": 15027,
+      "union": 109838,
+      "GT_pixels": 106767,
+      "predicted_pixels": 94811
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "original",
+      "class": "traffic light",
+      "IoU": 0.1803807679896741,
+      "TP": 559,
+      "FP": 1915,
+      "FN": 625,
+      "union": 3099,
+      "GT_pixels": 1184,
+      "predicted_pixels": 2474
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "original",
+      "class": "sign",
+      "IoU": 0.49095525230085685,
+      "TP": 1547,
+      "FP": 980,
+      "FN": 624,
+      "union": 3151,
+      "GT_pixels": 2171,
+      "predicted_pixels": 2527
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "a_global",
+      "class": "car",
+      "IoU": null,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "union": 0,
+      "GT_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "a_global",
+      "class": "building",
+      "IoU": 0.8346597058636277,
+      "TP": 91770,
+      "FP": 3182,
+      "FN": 14997,
+      "union": 109949,
+      "GT_pixels": 106767,
+      "predicted_pixels": 94952
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "a_global",
+      "class": "traffic light",
+      "IoU": 0.18120805369127516,
+      "TP": 567,
+      "FP": 1945,
+      "FN": 617,
+      "union": 3129,
+      "GT_pixels": 1184,
+      "predicted_pixels": 2512
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "a_global",
+      "class": "sign",
+      "IoU": 0.4912891986062718,
+      "TP": 1551,
+      "FP": 986,
+      "FN": 620,
+      "union": 3157,
+      "GT_pixels": 2171,
+      "predicted_pixels": 2537
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "b_local",
+      "class": "car",
+      "IoU": null,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "union": 0,
+      "GT_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "b_local",
+      "class": "building",
+      "IoU": 0.8351057539231294,
+      "TP": 91799,
+      "FP": 3158,
+      "FN": 14968,
+      "union": 109925,
+      "GT_pixels": 106767,
+      "predicted_pixels": 94957
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "b_local",
+      "class": "traffic light",
+      "IoU": 0.18397144711226476,
+      "TP": 567,
+      "FP": 1898,
+      "FN": 617,
+      "union": 3082,
+      "GT_pixels": 1184,
+      "predicted_pixels": 2465
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "b_local",
+      "class": "sign",
+      "IoU": 0.49509338398227287,
+      "TP": 1564,
+      "FP": 988,
+      "FN": 607,
+      "union": 3159,
+      "GT_pixels": 2171,
+      "predicted_pixels": 2552
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "exposure_slot",
+      "class": "car",
+      "IoU": 0.0,
+      "TP": 0,
+      "FP": 294554,
+      "FN": 0,
+      "union": 294554,
+      "GT_pixels": 0,
+      "predicted_pixels": 294554
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "exposure_slot",
+      "class": "building",
+      "IoU": 0.8362561951963401,
+      "TP": 92127,
+      "FP": 3399,
+      "FN": 14640,
+      "union": 110166,
+      "GT_pixels": 106767,
+      "predicted_pixels": 95526
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "exposure_slot",
+      "class": "traffic light",
+      "IoU": 0.1927117531188444,
+      "TP": 587,
+      "FP": 1862,
+      "FN": 597,
+      "union": 3046,
+      "GT_pixels": 1184,
+      "predicted_pixels": 2449
+    },
+    {
+      "dataset": "self_collected",
+      "branch": "exposure_slot",
+      "class": "sign",
+      "IoU": 0.49416587827183855,
+      "TP": 1567,
+      "FP": 1000,
+      "FN": 604,
+      "union": 3171,
+      "GT_pixels": 2171,
+      "predicted_pixels": 2567
+    },
+    {
+      "dataset": "acdc",
+      "branch": "original",
+      "class": "car",
+      "IoU": 0.8724337411563917,
+      "TP": 87923,
+      "FP": 1825,
+      "FN": 11031,
+      "union": 100779,
+      "GT_pixels": 98954,
+      "predicted_pixels": 89748
+    },
+    {
+      "dataset": "acdc",
+      "branch": "original",
+      "class": "building",
+      "IoU": 0.6979182935808474,
+      "TP": 250240,
+      "FP": 3241,
+      "FN": 105071,
+      "union": 358552,
+      "GT_pixels": 355311,
+      "predicted_pixels": 253481
+    },
+    {
+      "dataset": "acdc",
+      "branch": "original",
+      "class": "traffic light",
+      "IoU": null,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "union": 0,
+      "GT_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "dataset": "acdc",
+      "branch": "original",
+      "class": "sign",
+      "IoU": 0.3269054178145087,
+      "TP": 712,
+      "FP": 909,
+      "FN": 557,
+      "union": 2178,
+      "GT_pixels": 1269,
+      "predicted_pixels": 1621
+    },
+    {
+      "dataset": "acdc",
+      "branch": "a_global",
+      "class": "car",
+      "IoU": 0.8760493437906436,
+      "TP": 88912,
+      "FP": 2538,
+      "FN": 10042,
+      "union": 101492,
+      "GT_pixels": 98954,
+      "predicted_pixels": 91450
+    },
+    {
+      "dataset": "acdc",
+      "branch": "a_global",
+      "class": "building",
+      "IoU": 0.6994139855410644,
+      "TP": 250279,
+      "FP": 2530,
+      "FN": 105032,
+      "union": 357841,
+      "GT_pixels": 355311,
+      "predicted_pixels": 252809
+    },
+    {
+      "dataset": "acdc",
+      "branch": "a_global",
+      "class": "traffic light",
+      "IoU": null,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "union": 0,
+      "GT_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "dataset": "acdc",
+      "branch": "a_global",
+      "class": "sign",
+      "IoU": 0.314298362107127,
+      "TP": 710,
+      "FP": 990,
+      "FN": 559,
+      "union": 2259,
+      "GT_pixels": 1269,
+      "predicted_pixels": 1700
+    },
+    {
+      "dataset": "acdc",
+      "branch": "b_local",
+      "class": "car",
+      "IoU": 0.8762536539275415,
+      "TP": 89030,
+      "FP": 2649,
+      "FN": 9924,
+      "union": 101603,
+      "GT_pixels": 98954,
+      "predicted_pixels": 91679
+    },
+    {
+      "dataset": "acdc",
+      "branch": "b_local",
+      "class": "building",
+      "IoU": 0.6994154173193108,
+      "TP": 250055,
+      "FP": 2209,
+      "FN": 105256,
+      "union": 357520,
+      "GT_pixels": 355311,
+      "predicted_pixels": 252264
+    },
+    {
+      "dataset": "acdc",
+      "branch": "b_local",
+      "class": "traffic light",
+      "IoU": null,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "union": 0,
+      "GT_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "dataset": "acdc",
+      "branch": "b_local",
+      "class": "sign",
+      "IoU": 0.3195505617977528,
+      "TP": 711,
+      "FP": 956,
+      "FN": 558,
+      "union": 2225,
+      "GT_pixels": 1269,
+      "predicted_pixels": 1667
+    },
+    {
+      "dataset": "acdc",
+      "branch": "exposure_slot",
+      "class": "car",
+      "IoU": 0.8826242416173757,
+      "TP": 92815,
+      "FP": 6204,
+      "FN": 6139,
+      "union": 105158,
+      "GT_pixels": 98954,
+      "predicted_pixels": 99019
+    },
+    {
+      "dataset": "acdc",
+      "branch": "exposure_slot",
+      "class": "building",
+      "IoU": 0.5784324932730694,
+      "TP": 263122,
+      "FP": 99577,
+      "FN": 92189,
+      "union": 454888,
+      "GT_pixels": 355311,
+      "predicted_pixels": 362699
+    },
+    {
+      "dataset": "acdc",
+      "branch": "exposure_slot",
+      "class": "traffic light",
+      "IoU": null,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "union": 0,
+      "GT_pixels": 0,
+      "predicted_pixels": 0
+    },
+    {
+      "dataset": "acdc",
+      "branch": "exposure_slot",
+      "class": "sign",
+      "IoU": 0.45940721649484534,
+      "TP": 713,
+      "FP": 283,
+      "FN": 556,
+      "union": 1552,
+      "GT_pixels": 1269,
+      "predicted_pixels": 996
+    }
+  ],
+  "protected_sha256": {
+    "yun_tong/configs/exposure_slot_sam_demo.json": "a43b321fe8197e802338aabfad523e4fb7ca9494f2ddb796468d5e1e8abeb09d",
+    "configs/baseline.json": "dd13998b02adf3e7cf41a26f44ff1bf6f84b878c486bf827c61c608bf947a0ca",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/self_collected__original.png": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/self_collected__a_global.png": "3cda48900ed582c2cf3587bb4930e63a11afd4d78bcf808595294823b272b2ac",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/self_collected__b_local.png": "121823f562782c44ce96bce16d4bcaac8830f08e6b1800919aad062a683cf373",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/self_collected__exposure_slot.png": "707d3b82d294407f49ed7df33e188d67553d59b2c915ace4d881a0c186f4210c",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/acdc__original.png": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/acdc__a_global.png": "43256f18db5577c5018c34fd669bac1a3b2ef3e913039da18f7aa52f6b531494",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/acdc__b_local.png": "479855de3854b1aaa5ff1cae17089196480ae27c9cc6738aedc8a85639bbbb9b",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/acdc__exposure_slot.png": "d50e86843d68e31c4de9e33143ba2963b041a385ebed51d377cf184519d65c14",
+    "data/road_v1/annotations/text/batch_001/annotations.coco.json": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+    "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelTrainIds.png": "5580f82704b516a18c12ccf1275091713c1fc3a1251fbbf5565ec95e4e63f4e7",
+    "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelIds.png": "00d88cd15ccc4a36f55138a7a1b7c83948661010ad69ff2d638bc88d4c3f55d3",
+    "yun_tong/configs/exposure_slot_semantic_demo.json": "e78df8d06c92eeb3bfe5db47ea595fbe459510d013032bb3b5a0838a440a0b32",
+    "data/road_v1/active_dataset.json": "fe9f0f6b153c0f84ad2d72ac36c11a6bdfd9f2857d71633fe0881eb4b5ee0bc1",
+    "data/road_v1/annotations/text/batch_001/review.json": "6120d31a253d9a0d23e6637505bf5b92431fac334529f4a875d6459fdd9143cb"
+  },
+  "prediction_sha256": {
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__original__car.npz": "81b2defd845274804be94b2dcafce7447870405c7f49d878063491d1703467c1",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__original__building.npz": "7bfb85993b5969d038bc6f54540a01bdc5ef59d353adf71eb214eec881391990",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__original__traffic_light.npz": "585fa76bba32b59aa796335989f1a1a3ee9c34602024e04119ff2d92cf226657",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__original__sign.npz": "07aa4de0712ac073d81e2c9d62312cfe37bc07c6056fc85307967182c7331993",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__a_global__car.npz": "7f1d4cc0ed124ba231bf8ece8a3095d41708abff8dd2ed562d933a5038a0a3dc",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__a_global__building.npz": "f63e743808da9cbd8e66407dec55059018d72604f1716b965544370d1d378e1e",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__a_global__traffic_light.npz": "cc61abfc8b4222616b405ce4d23ccd57509ec088cd428e330093840bac6598db",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__a_global__sign.npz": "33aed72b5ccdac1a4e28ca8b429e748325de11b172780d076d0b99a2ffd14c21",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__b_local__car.npz": "a936efc00963b7f7de8b56dda0f0e572965730f99724e4ce866d222b54e454d1",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__b_local__building.npz": "6146d23c53fa6083fd9f529fd1cec777a8dc989da7584e3b5a8427d4f636cec8",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__b_local__traffic_light.npz": "c7b0a66f733742ae8832f958f7632284e8f1e2a4de330a74b5e6adb0d115bfb9",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__b_local__sign.npz": "2bb783d52c0ae22485e449e4a10ab87ad15755e3eddf5d71b7aefc4f8fa14362",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__exposure_slot__car.npz": "2fd7f629028dd1a532163bb20009b87c9db96c50a0b7c3f4937c639cc6dbec52",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__exposure_slot__building.npz": "0e084b0ca575ece0a271bc77c03222063378e6f42a1a6c1fc08059c8c9258a61",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__exposure_slot__traffic_light.npz": "013788e110bdfa357ce65969311457bf434b264bcf0ae4d843db7487b6e66dc2",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/self_collected__exposure_slot__sign.npz": "c53ae8d33b665e4810354d985a67e1d5661f5bda17b6d667812856fe24043296",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__original__car.npz": "bb8b2964a32f670e59609215f3375b68998b02667f6fdde01d479df73c0db011",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__original__building.npz": "41a7a8c3ad018067220b3137b0a776f46957d558da5e1ea1f39f033fdd8c673b",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__original__traffic_light.npz": "2136e65652b0845bfde111f34b0a7a1d7b43ac2e0931c4c5b3456c0e8c4c69b6",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__original__sign.npz": "353e8221ebbb821456af46bac46bdd9d57f29023f6555fcf6e2e0575303037d1",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__a_global__car.npz": "415b025de98d0f69d8c5e1e3b6fb98676979196d8ee1a5d087b6b9b649468799",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__a_global__building.npz": "8e8e1ba4412fdf13bdb9b613dcbe092da88553f3c2f6d6d521a2c6c2a0f8e80d",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__a_global__traffic_light.npz": "d02892a597a43da8556df9fbbb2e6a81b805c7a20f35a4c521a36b349efde5d1",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__a_global__sign.npz": "067f341fdda793335e9963ed9b8550fa416b98d1aaca8474b0c0de139f0282f7",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__b_local__car.npz": "20f1eee9798786533eeecfd2a905b7511c99080346ccf1aca10634cda5f894bd",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__b_local__building.npz": "55e5996daefafa6b6de84c5c2f6054616cc79df23f198c5319ee40086638fc1d",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__b_local__traffic_light.npz": "508229050f737b8d84ddc7dddecf3df14200fa030920c1bba101f4f5b348d7ff",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__b_local__sign.npz": "c68f992bf560dcf126de860801ca9821699e37432531f898ffc22f5382b7f5d0",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__exposure_slot__car.npz": "b14d37ac9766e1afc91a0417ad406b99c7c86b53caf5392513a144492178e5fc",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__exposure_slot__building.npz": "10e22fc7010d55ccc203b77133364692e654c08987d935ce44dfa1939b620e65",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__exposure_slot__traffic_light.npz": "4894a64d22b5b991a91e3c3c541a38146c9998f428412da5e4d259c2b65b90a1",
+    "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z/masks/acdc__exposure_slot__sign.npz": "b98f03ff33c5be551162e5ba654a6d106e68d927e2ed43b91e5e1007e65f6937"
+  },
+  "implementation_sha256": {
+    "evaluation/semantic.py": "c676cd2edf3ab9acc214120d5da69a9a32f5324a66776825adf81e09080db237",
+    "evaluation/mask_ap.py": "baa191223b4e45c1612f4bc21c5a01e3b0f9a63d47dca66d81223ff0d4e75951",
+    "yun_tong/slot_semantic_demo.py": "09d8d0ffd7b1a665f1eca0444cf62d82768234dc9c0a4ddc568e535d08168362",
+    "mutual/acdc_benchmark.py": "3592fc7799fdb56a3fe005383c8bbb1a5dcc408c0fce0ff00288246f0384ca77"
+  },
+  "verification": {
+    "existing_merger_pixel_matches": 8,
+    "independent_confusion_checks": 8,
+    "protected_files_unchanged": true,
+    "converted_gt_images": 57,
+    "scored_images": 2,
+    "verified_prediction_files": 32,
+    "new_model_calls": 0
+  },
+  "gt_conversion": {
+    "status": "converted_provisional",
+    "images": 57,
+    "categories": {
+      "1": "car",
+      "2": "building",
+      "3": "traffic light",
+      "4": "sign",
+      "5": "tree"
+    },
+    "ignore_value": 255,
+    "background_value": 0,
+    "policy": "Unique foreground car/traffic-light/sign overrides building/tree. Multiple foreground classes, or building/tree overlaps without foreground, become ignore=255. Same-class polygons are unioned.",
+    "annotation_sha256": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+    "review_sha256": "6120d31a253d9a0d23e6637505bf5b92431fac334529f4a875d6459fdd9143cb",
+    "review_modified": false,
+    "model_predictions_used_for_conversion": false,
+    "totals": {
+      "total_pixels": 52531200,
+      "raw_cross_class_overlap_pixels": 437524,
+      "resolved_foreground_over_background_pixels": 175312,
+      "ignored_foreground_conflict_pixels": 639,
+      "ignored_background_conflict_pixels": 261573,
+      "ignored_pixels": 262212,
+      "valid_pixels": 52268988
+    }
+  }
+}

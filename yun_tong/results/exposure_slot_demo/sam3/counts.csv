@@ -1,0 +1,33 @@
+frame_id,branch,prompt,candidate_count,display_count,seconds
+self_collected,original,car,163,0,7.88959762500599
+self_collected,original,building,188,5,3.887173291761428
+self_collected,original,traffic light,194,2,3.411826124880463
+self_collected,original,sign,200,8,3.4660227918066084
+self_collected,a_global,car,173,0,3.2256261250004172
+self_collected,a_global,building,186,5,3.359765207860619
+self_collected,a_global,traffic light,185,2,3.9998672921210527
+self_collected,a_global,sign,199,8,3.43381170835346
+self_collected,b_local,car,165,0,3.5107128331437707
+self_collected,b_local,building,189,5,3.2833747919648886
+self_collected,b_local,traffic light,186,2,3.3182210833765566
+self_collected,b_local,sign,199,8,3.2704823748208582
+self_collected,exposure_slot,car,180,1,3.304584249854088
+self_collected,exposure_slot,building,188,5,3.3359760004095733
+self_collected,exposure_slot,traffic light,182,3,3.935701791662723
+self_collected,exposure_slot,sign,199,8,4.535961665678769
+acdc,original,car,192,4,3.8131875419057906
+acdc,original,building,198,2,4.445848125033081
+acdc,original,traffic light,27,0,3.887759333010763
+acdc,original,sign,194,3,3.756173000205308
+acdc,a_global,car,192,5,4.104450499638915
+acdc,a_global,building,197,2,3.454768749885261
+acdc,a_global,traffic light,46,0,4.171481917146593
+acdc,a_global,sign,194,3,3.747589958831668
+acdc,b_local,car,191,5,4.467086791060865
+acdc,b_local,building,199,2,3.8631540830247104
+acdc,b_local,traffic light,46,0,4.1985903745517135
+acdc,b_local,sign,194,3,3.665412832982838
+acdc,exposure_slot,car,191,6,3.9575625001452863
+acdc,exposure_slot,building,200,2,3.8787350421771407
+acdc,exposure_slot,traffic light,40,0,3.706835334189236
+acdc,exposure_slot,sign,192,3,3.692674333229661

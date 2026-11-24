@@ -2,6 +2,16 @@
 
 共用的資料、`sam3_baseline/`、`evaluation/` 與 LaTeX 留在 repo 根目錄；模型權重不放進個人資料夾。
 
+## Shared AI-method handoff — 2026-11-23
+
+Start with the [AI integration and run guide](../mutual/DATA_SHARING_PIPELINE.md#6-garys-ai-method-and-shared-benchmark-handoff).
+The shared ACDC train400 run is paused awaiting the learned reflection branch.
+The guide covers environment/data setup, the proposed RGB adapter interface,
+exact seven-branch runner changes, smoke tests, semantic IoU rules and cache
+transfer limits. RDNet/XReflection is still a planned method here; confirm the
+actual model/checkpoint before implementing it. The global ACDC baseline remains
+four prompts; tree belongs to the separate self-collected five-class evaluation.
+
 ## 現在先做什麼
 
 開啟 [01_li_brown_reflection.ipynb](notebooks/01_li_brown_reflection.ipynb)。它對五張 development 影格跑 Li–Brown（Original／強度 0.5／強度 1.0），再用和 Notebook 06 相同的固定 SAM 3 推論。交付狀態是 `RUN_SAM3=False`：只有 CPU 部分執行過。要得到 SAM 3 結果，請在有權重的機器上改成 `True` 後 Run All（預設 `DEVICE=cuda`、`REUSE_ORIGINAL=False`；Mac 請設 `SAM3_DEVICE=mps`），再用 `python scripts/export_li_brown_pilot.py <本機 run 目錄>` 發布精選結果。

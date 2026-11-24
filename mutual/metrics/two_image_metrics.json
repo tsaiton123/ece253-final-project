@@ -1,0 +1,946 @@
+{
+  "run_directory": "outputs/mutual/midterm/20261119T005540_642745Z",
+  "summary_sha256_at_evaluation": "5c93d7b8c55582bc38b4b820095274ddd94255c83234512d62654722e028f2a2",
+  "source_ground_truth_and_prediction_hashes_verified": true,
+  "new_model_calls": 0,
+  "self_collected": {
+    "image": "img6078_27s__000000.png",
+    "metric": "single-image mask mAP@[0.50:0.05:0.95]",
+    "primary_partial_reference_mode": "ignore",
+    "candidate_score_floor": 0.01,
+    "max_detections_per_image_class": 100,
+    "recall_interpolation_points": 101,
+    "mean_classes": [
+      "building",
+      "traffic light",
+      "sign"
+    ],
+    "excluded_class": "car: no ground-truth instance in this image",
+    "annotation_review": "pending; provisional result",
+    "partial_reference_count": 2,
+    "partial_reference_policy": "Project-specific emitter containment ignore rule; not standard COCO crowd IoU",
+    "ground_truth_report": {
+      "annotations": 46,
+      "partial_references": [
+        11,
+        16
+      ],
+      "annotation_sha256": "fa922e791c9d8f30803045f2552a4db9a3bad0cc5f8ec331f142e52694c79fa5",
+      "notes_hash_ok": true
+    },
+    "results": {
+      "original": {
+        "ignore": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.07185215204238453,
+            "AP50": 0.29900990099009894,
+            "AP75": 0.012022630834512021,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 2
+          },
+          "sign": {
+            "AP": 0.20341005967604434,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.32508740390614294,
+            "classes_with_gt": 3
+          }
+        },
+        "strict": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.07185215204238453,
+            "AP50": 0.29900990099009894,
+            "AP75": 0.012022630834512021,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.2846534653465346,
+            "AP50": 0.41831683168316824,
+            "AP75": 0.41831683168316824,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.20341005967604434,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.1866385590216545,
+            "classes_with_gt": 3
+          }
+        },
+        "drop": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.07185215204238453,
+            "AP50": 0.29900990099009894,
+            "AP75": 0.012022630834512021,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.20341005967604434,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.32508740390614294,
+            "classes_with_gt": 3
+          }
+        }
+      },
+      "a_global": {
+        "ignore": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.07489011333321395,
+            "AP50": 0.36212871287128706,
+            "AP75": 0.011221122112211221,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 2
+          },
+          "sign": {
+            "AP": 0.30131578947368415,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.35873530093563266,
+            "classes_with_gt": 3
+          }
+        },
+        "strict": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.07489011333321395,
+            "AP50": 0.36212871287128706,
+            "AP75": 0.011221122112211221,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.2792079207920792,
+            "AP50": 0.4092409240924092,
+            "AP75": 0.4092409240924092,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.30131578947368415,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.21847127453299242,
+            "classes_with_gt": 3
+          }
+        },
+        "drop": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.07489011333321395,
+            "AP50": 0.36212871287128706,
+            "AP75": 0.011221122112211221,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.30131578947368415,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.35873530093563266,
+            "classes_with_gt": 3
+          }
+        }
+      },
+      "b_local": {
+        "ignore": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.0718072026982918,
+            "AP50": 0.29900990099009894,
+            "AP75": 0.012022630834512021,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 2
+          },
+          "sign": {
+            "AP": 0.3014492753623188,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.3577521593535368,
+            "classes_with_gt": 3
+          }
+        },
+        "strict": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.0718072026982918,
+            "AP50": 0.29900990099009894,
+            "AP75": 0.012022630834512021,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.2792079207920792,
+            "AP50": 0.4092409240924092,
+            "AP75": 0.4092409240924092,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.3014492753623188,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.2174881329508966,
+            "classes_with_gt": 3
+          }
+        },
+        "drop": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.0718072026982918,
+            "AP50": 0.29900990099009894,
+            "AP75": 0.012022630834512021,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.3014492753623188,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.3577521593535368,
+            "classes_with_gt": 3
+          }
+        }
+      },
+      "lb_half": {
+        "ignore": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.048620974213153687,
+            "AP50": 0.27445258088195795,
+            "AP75": 0.0,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 2
+          },
+          "sign": {
+            "AP": 0.2018181818181818,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.31681305201044513,
+            "classes_with_gt": 3
+          }
+        },
+        "strict": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.048620974213153687,
+            "AP50": 0.27445258088195795,
+            "AP75": 0.0,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.2864686468646864,
+            "AP50": 0.4092409240924092,
+            "AP75": 0.4092409240924092,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.2018181818181818,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.1789692676320073,
+            "classes_with_gt": 3
+          }
+        },
+        "drop": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.048620974213153687,
+            "AP50": 0.27445258088195795,
+            "AP75": 0.0,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.2018181818181818,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.31681305201044513,
+            "classes_with_gt": 3
+          }
+        }
+      },
+      "lb_full": {
+        "ignore": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.08650003699000039,
+            "AP50": 0.3948019801980198,
+            "AP75": 0.0,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 2
+          },
+          "sign": {
+            "AP": 0.39999999999999997,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.3955000123300001,
+            "classes_with_gt": 3
+          }
+        },
+        "strict": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.08650003699000039,
+            "AP50": 0.3948019801980198,
+            "AP75": 0.0,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.25866336633663356,
+            "AP50": 0.4361386138613862,
+            "AP75": 0.33663366336633654,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.39999999999999997,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.24838780110887795,
+            "classes_with_gt": 3
+          }
+        },
+        "drop": {
+          "car": {
+            "AP": null,
+            "AP50": null,
+            "AP75": null,
+            "n_gt": 0,
+            "n_ignored_refs": 0
+          },
+          "building": {
+            "AP": 0.08650003699000039,
+            "AP50": 0.3948019801980198,
+            "AP75": 0.0,
+            "n_gt": 3,
+            "n_ignored_refs": 0
+          },
+          "traffic light": {
+            "AP": 0.7,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.9999999999999999,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "sign": {
+            "AP": 0.39999999999999997,
+            "AP50": 0.9999999999999999,
+            "AP75": 0.0,
+            "n_gt": 1,
+            "n_ignored_refs": 0
+          },
+          "mean": {
+            "AP": 0.3955000123300001,
+            "classes_with_gt": 3
+          }
+        }
+      }
+    }
+  },
+  "acdc": {
+    "image": "GOPR0351_frame_000233_rgb_anon.png",
+    "metric": "single-image project-class semantic mIoU",
+    "score_threshold": 0.5,
+    "mask_threshold": 0.5,
+    "overlap_policy": "Highest instance score per pixel; later equal-score instance wins, as in the figures",
+    "train_id_mapping": {
+      "1": 13,
+      "2": 2,
+      "3": 6,
+      "4": 7
+    },
+    "mean_classes_for_this_image": [
+      "car",
+      "building",
+      "sign"
+    ],
+    "excluded_class": "traffic light: no GT or displayed prediction in any branch (zero union)",
+    "valid_pixel_policy": "Exclude only labelTrainIds 255; other semantic classes remain in the domain and can contribute false positives",
+    "unclaimed_pixel_policy": "Unclaimed pixels count as false negatives when GT is a target class",
+    "invalid_region_mask_policy": "Do not exclude invIds=1 automatically; annotated semantic pixels remain evaluated",
+    "sign_scope": "GT is traffic sign; frozen SAM prompt is broader sign",
+    "not_official_benchmark": "One training image and a project-class subset; not the official ACDC 19-class score",
+    "valid_pixels": 2002382,
+    "ignored_label_pixels": 71218,
+    "results": {
+      "original": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8724337411563917,
+            "TP": 87923,
+            "FP": 1825,
+            "FN": 11031,
+            "union": 100779
+          },
+          "building": {
+            "IoU": 0.6979182935808474,
+            "TP": 250240,
+            "FP": 3241,
+            "FN": 105071,
+            "union": 358552
+          },
+          "traffic light": {
+            "IoU": null,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "union": 0
+          },
+          "sign": {
+            "IoU": 0.3269054178145087,
+            "TP": 712,
+            "FP": 909,
+            "FN": 557,
+            "union": 2178
+          }
+        },
+        "mIoU": 0.6324191508505826,
+        "classes_with_union": 3,
+        "confusion_matrix": [
+          [
+            1542069,
+            1532,
+            3241,
+            0,
+            6
+          ],
+          [
+            11031,
+            87923,
+            0,
+            0,
+            0
+          ],
+          [
+            103875,
+            293,
+            250240,
+            0,
+            903
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            557,
+            0,
+            0,
+            0,
+            712
+          ]
+        ]
+      },
+      "a_global": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8760493437906436,
+            "TP": 88912,
+            "FP": 2538,
+            "FN": 10042,
+            "union": 101492
+          },
+          "building": {
+            "IoU": 0.6994139855410644,
+            "TP": 250279,
+            "FP": 2530,
+            "FN": 105032,
+            "union": 357841
+          },
+          "traffic light": {
+            "IoU": null,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "union": 0
+          },
+          "sign": {
+            "IoU": 0.314298362107127,
+            "TP": 710,
+            "FP": 990,
+            "FN": 559,
+            "union": 2259
+          }
+        },
+        "mIoU": 0.629920563812945,
+        "classes_with_union": 3,
+        "confusion_matrix": [
+          [
+            1542072,
+            2240,
+            2530,
+            0,
+            6
+          ],
+          [
+            10042,
+            88912,
+            0,
+            0,
+            0
+          ],
+          [
+            103750,
+            298,
+            250279,
+            0,
+            984
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            559,
+            0,
+            0,
+            0,
+            710
+          ]
+        ]
+      },
+      "b_local": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8762536539275415,
+            "TP": 89030,
+            "FP": 2649,
+            "FN": 9924,
+            "union": 101603
+          },
+          "building": {
+            "IoU": 0.6994154173193108,
+            "TP": 250055,
+            "FP": 2209,
+            "FN": 105256,
+            "union": 357520
+          },
+          "traffic light": {
+            "IoU": null,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "union": 0
+          },
+          "sign": {
+            "IoU": 0.3195505617977528,
+            "TP": 711,
+            "FP": 956,
+            "FN": 558,
+            "union": 2225
+          }
+        },
+        "mIoU": 0.6317398776815351,
+        "classes_with_union": 3,
+        "confusion_matrix": [
+          [
+            1542297,
+            2336,
+            2209,
+            0,
+            6
+          ],
+          [
+            9924,
+            89030,
+            0,
+            0,
+            0
+          ],
+          [
+            103993,
+            313,
+            250055,
+            0,
+            950
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            558,
+            0,
+            0,
+            0,
+            711
+          ]
+        ]
+      },
+      "lb_half": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8709792496581248,
+            "TP": 87894,
+            "FP": 1960,
+            "FN": 11060,
+            "union": 100914
+          },
+          "building": {
+            "IoU": 0.5797736922778767,
+            "TP": 263259,
+            "FP": 98761,
+            "FN": 92052,
+            "union": 454072
+          },
+          "traffic light": {
+            "IoU": null,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "union": 0
+          },
+          "sign": {
+            "IoU": 0.3929919137466307,
+            "TP": 729,
+            "FP": 586,
+            "FN": 540,
+            "union": 1855
+          }
+        },
+        "mIoU": 0.6145816185608773,
+        "classes_with_union": 3,
+        "confusion_matrix": [
+          [
+            1446445,
+            1636,
+            98761,
+            0,
+            6
+          ],
+          [
+            11060,
+            87894,
+            0,
+            0,
+            0
+          ],
+          [
+            91148,
+            324,
+            263259,
+            0,
+            580
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            540,
+            0,
+            0,
+            0,
+            729
+          ]
+        ]
+      },
+      "lb_full": {
+        "per_class": {
+          "car": {
+            "IoU": 0.8936902976237467,
+            "TP": 90563,
+            "FP": 2382,
+            "FN": 8391,
+            "union": 101336
+          },
+          "building": {
+            "IoU": 0.49032721841011995,
+            "TP": 262607,
+            "FP": 180264,
+            "FN": 92704,
+            "union": 535575
+          },
+          "traffic light": {
+            "IoU": null,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "union": 0
+          },
+          "sign": {
+            "IoU": 0.2949438202247191,
+            "TP": 735,
+            "FP": 1223,
+            "FN": 534,
+            "union": 2492
+          }
+        },
+        "mIoU": 0.559653778752862,
+        "classes_with_union": 3,
+        "confusion_matrix": [
+          [
+            1364656,
+            1922,
+            180264,
+            0,
+            6
+          ],
+          [
+            8391,
+            90563,
+            0,
+            0,
+            0
+          ],
+          [
+            91134,
+            353,
+            262607,
+            0,
+            1217
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            427,
+            107,
+            0,
+            0,
+            735
+          ]
+        ]
+      }
+    }
+  },
+  "verification": {
+    "exact_integer_iou_matrix_crosschecks": 45,
+    "semantic_confusion_boolean_counts_agree": true
+  },
+  "sources": [
+    "https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py",
+    "https://github.com/mcordts/cityscapesScripts/blob/master/cityscapesscripts/evaluation/evalPixelLevelSemanticLabeling.py",
+    "https://acdc.vision.ee.ethz.ch/overview"
+  ]
+}

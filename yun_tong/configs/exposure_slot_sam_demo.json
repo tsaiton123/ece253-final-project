@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment": "08_exposure_slot_sam3_two_image_demo",
+  "baseline_config": "configs/baseline.json",
+  "baseline_config_sha256": "dd13998b02adf3e7cf41a26f44ff1bf6f84b878c486bf827c61c608bf947a0ca",
+  "branches": [
+    "original",
+    "a_global",
+    "b_local",
+    "exposure_slot"
+  ],
+  "scope": "Qualitative four-class inference comparison; no accuracy metrics, training or tuning.",
+  "warmup_prompt_calls": 0,
+  "reuse_predictions": false,
+  "ground_truth": {
+    "self_collected": {
+      "kind": "human_instance_polygons",
+      "file": "data/road_v1/annotations/text/batch_001/annotations.coco.json",
+      "image_name": "video03_candidates__000025.png",
+      "image_id": 23,
+      "sha256": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+      "displayed_classes": [
+        "car",
+        "building",
+        "traffic light",
+        "sign"
+      ],
+      "excluded_class": "tree",
+      "exclusion_reason": "Use the unchanged four-class SAM baseline for comparability with notebooks 06 and mutual/01."
+    },
+    "acdc": {
+      "kind": "semantic_labels",
+      "file": "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelTrainIds.png",
+      "sha256": "5580f82704b516a18c12ccf1275091713c1fc3a1251fbbf5565ec95e4e63f4e7",
+      "label_ids_file": "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelIds.png",
+      "label_ids_sha256": "00d88cd15ccc4a36f55138a7a1b7c83948661010ad69ff2d638bc88d4c3f55d3",
+      "train_ids": {
+        "1": 13,
+        "2": 2,
+        "3": 6,
+        "4": 7
+      },
+      "label_ids": {
+        "1": 26,
+        "2": 11,
+        "3": 19,
+        "4": 20
+      },
+      "sign_scope": "ACDC GT traffic sign; SAM prompt sign is broader."
+    }
+  }
+}

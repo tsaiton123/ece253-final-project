@@ -33,5 +33,11 @@
     "mutual/results/acdc_train20/metrics.json": "79033c26eb2b2de33d1e2714a441871b9c6126e6fc7e14d44a994d977a063261"
   },
   "relocation_verified": true,
-  "relocation_record": "mutual/results/acdc_train20/relocation.json"
+  "relocation_record": "mutual/results/acdc_train20/relocation.json",
+  "shared_notebook_path_normalization": {
+    "notebook_sha256": "9868f55e649145056e99b6d14b29a37f5cb8d8d28af8c4ec487884cb4af0935f",
+    "change": "Normalized machine-specific path prefixes in saved stdout only; source cells, execution counts, figures and numerical results unchanged. deliverable_sha256 retains the prior verification snapshot.",
+    "original_copy": "outputs/handoffs/train20_before_display_path_normalization.ipynb",
+    "new_model_calls": 0
+  }
 }

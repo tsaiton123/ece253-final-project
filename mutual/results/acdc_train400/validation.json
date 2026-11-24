@@ -1,0 +1,73 @@
+{
+  "status": "implementation_validated; full_run_started_then_paused_pending_Gary_AI",
+  "validated_at_utc": "2026-11-23T19:05:37.688663+00:00",
+  "notebook": "mutual/03_acdc_train400_benchmark.ipynb",
+  "selection_sha256": "bc9de3d1e7339122286ca0411722efbf5434f2a77211575ca55fbbbd400913b1",
+  "all_training_image_GT_pairs_verified": 400,
+  "full_expected_inputs": 2400,
+  "full_expected_predictions": 9600,
+  "validation_scope": "Two fixed training frames only, separate from the full400 output namespace.",
+  "smoke_run": "outputs/mutual/acdc_train400_smoke/20261123T190146_236872Z",
+  "smoke_coverage": {
+    "predictions": 48,
+    "inputs": 12,
+    "fresh_predictions": 28,
+    "reused_predictions": 20
+  },
+  "all_10_smoke_notebook_cells_executed": true,
+  "model_backend": "mps",
+  "pilot_results_unchanged": true,
+  "five_cached_branch_scores_exactly_match_pilot": true,
+  "tests": {
+    "passed": 15,
+    "modules": [
+      "tests.test_acdc_train400",
+      "tests.test_acdc_benchmark"
+    ]
+  },
+  "resume_replay": {
+    "status": "passed",
+    "new_SAM_calls": 0,
+    "new_enhancement_images": 0,
+    "total_fresh_prompt_log_entries_unchanged": 28,
+    "all_10_cells_executed": true,
+    "figures_visually_checked": true
+  },
+  "checks": {
+    "exact_coverage": true,
+    "native_grid": true,
+    "all_input_and_prediction_hashes": true,
+    "sources_unchanged": true,
+    "independent_boolean_counts": true,
+    "validation_or_test_used": false
+  },
+  "validation_notebook": "outputs/mutual/acdc_train400_smoke/validation_notebook.ipynb",
+  "validation_notebook_sha256": "ba56307bcd22655a17dc1452c971848b76f18c3d0aee7d21d7dc16c356d23b76",
+  "original_validated_notebook_sha256": "2f970318ade3b86ddb350f9686d5a2cfb6e4c8fddc0e765da5c86e2cf8a90167",
+  "notebook_sha256": "b8ce5f6ca568d2455bbe5bc4b66eaa9bfc2dbc5d57dcf53abc52900ad15df4a7",
+  "post_validation_notebook_edit": "Set RUN_PIPELINE=False and update execution status at user request; runner and metric code unchanged.",
+  "paused_run": {
+    "run_directory": "outputs/mutual/acdc_train400/20261123T193513_953392Z",
+    "saved_inputs": 2400,
+    "saved_predictions": 1655,
+    "fully_matched_images": 53,
+    "reason": "User requested waiting for Gary AI-based method before continuing."
+  },
+  "smoke_validated_runner_sha256": "33b14ae4a69326a416fc4128224e5d361dccf015c509e1b643de8152d341d070",
+  "runner_sha256": "7b1c71423ea66f626ba230d3c6f0ffd479b3872c720b156134d240be4cfa44ae",
+  "handoff_portability": {
+    "status": "checked",
+    "changes": [
+      "Use committed frozen image/GT hashes without a machine-local downloader receipt",
+      "Treat absent optional raw-cache directories as cache misses",
+      "Keep local resume pointers out of Git"
+    ],
+    "tests": "All 117 unit tests passed, including 11 train400 tests and the fresh-checkout/cache-miss regressions.",
+    "actual_frozen_400_pairs_rechecked": true,
+    "frozen_selection_bytes_unchanged": true,
+    "new_inference_calls": 0,
+    "historical_smoke_note": "GPU smoke/replay evidence above belongs to the preserved previous runner hash. Inference and scoring logic are unchanged; no new model run since pause.",
+    "old_run_resume": "Protected runner code changed; start a new run or implement explicit compatible-cache migration. Do not rewrite old provenance hashes.",
+    "share_notebook": "Paused default preserved; machine-specific interrupted execution output archived locally and cleared from the Git copy."
+  }
+}

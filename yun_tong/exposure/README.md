@@ -1,6 +1,23 @@
-# Classical exposure A／B
+# Exposure methods
 
-[classical.py](classical.py) 實作 proposal 的 A 全域 gamma／高光曲線與 B self-guided base/detail 方法。實驗入口是 [06 notebook](../notebooks/06_classical_exposure.ipynb)；[pilot.py](pilot.py) 處理可重現輸出、固定 SAM 3 推論與 Original cache 驗證。Exposure-slot 尚未實作。
+[classical.py](classical.py) 實作 proposal 的 A 全域 gamma／高光曲線與 B self-guided base/detail 方法。實驗入口是 [06 notebook](../notebooks/06_classical_exposure.ipynb)；[pilot.py](pilot.py) 處理可重現輸出、固定 SAM 3 推論與 Original cache 驗證。[slot.py](slot.py) now wraps the frozen official Exposure-slot model; see [notebook 08](../notebooks/08_exposure_slot_demo.ipynb).
+
+## Frozen Exposure-slot
+
+The adapter verifies pinned source/checkpoint SHA-256 hashes, imports the unmodified official two-level architecture, and strictly loads `MSEC_level2.pth`. It uses evaluation mode, disables parameter gradients and executes under `torch.inference_mode()`. Missing or changed assets fail explicitly; no random-weight fallback is allowed.
+
+Inputs are RGB float32 in `[0,1]`, without ImageNet normalization. Reflect-padding to multiples of four and cropping the output preserve the original grid; no resizing or tiling is used. The second argument to the official inference call is an auxiliary placeholder, not a clean-image GT target. Output is clamped to `[0,1]`. Checkpoint/source revisions, clipping diagnostics, device, package versions and synchronized timings are saved by [slot_demo.py](../slot_demo.py).
+
+```python
+from yun_tong.exposure.slot import ExposureSlot
+
+model = ExposureSlot(repo_root, device="auto")
+enhanced, diagnostics = model.enhance(image_rgb_float32)
+```
+
+Run `python scripts/setup_exposure_slot.py` from the repository root to obtain the verified official assets. Add only `requirements-exposure-slot.txt` to the existing inference environment. Notebook 08 passed a real-checkpoint CPU/MPS numerical comparison on an odd-sized input and ran both fixed real images on MPS. This establishes local inference compatibility, not downstream accuracy.
+
+## Classical A/B API
 
 ```python
 from yun_tong.exposure import ExposureConfig, enhance

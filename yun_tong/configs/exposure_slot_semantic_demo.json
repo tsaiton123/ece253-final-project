@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment": "08_two_image_semantic_iou",
+  "scope": "One development image and one ACDC training image, scored separately; exploratory, not a held-out or full-dataset benchmark.",
+  "prompts": ["car", "building", "traffic light", "sign"],
+  "branches": ["original", "a_global", "b_local", "exposure_slot"],
+  "accepted_instance_score_threshold": 0.5,
+  "binary_mask_threshold": 0.5,
+  "prediction_overlap": "Highest accepted instance confidence per pixel; later equal-score instance wins in fixed class and saved instance order.",
+  "self_collected": {
+    "active_manifest": "data/road_v1/active_dataset.json",
+    "annotations": "data/road_v1/annotations/text/batch_001/annotations.coco.json",
+    "annotations_sha256": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+    "review": "data/road_v1/annotations/text/batch_001/review.json",
+    "all_category_names": ["car", "building", "traffic light", "sign", "tree"],
+    "foreground_classes": [1, 3, 4],
+    "background_classes": [2, 5],
+    "gt_overlap_policy": "Unique foreground car/traffic-light/sign overrides building/tree. Multiple foreground classes, or building/tree overlaps without foreground, become ignore=255. Same-class polygons are unioned.",
+    "unselected_tree": "Resolve GT conflicts using tree annotations, then map unambiguous tree pixels to valid other/background for the four-class score. No tree prediction or IoU is claimed.",
+    "reference_scope": "Literal supplied polygon coverage, including small visible-region traffic-light polygons; not a full-housing quality claim. Independent review remains pending.",
+    "status": "Provisional evaluation against the supplied annotations; no manual review approval is created."
+  },
+  "acdc": {
+    "train_id_mapping": {"13": 1, "2": 2, "6": 3, "7": 4},
+    "ignore_label": 255,
+    "other_classes": "Keep all other labeled pixels valid as other/background; false positive target-class predictions on them count.",
+    "reference_scope": "Four project classes, including traffic-sign GT versus broad sign prompt; not official ACDC 19-class performance."
+  },
+  "mean_policy": "Per branch, exclude only classes with zero union. An absent GT class with predicted pixels has IoU=0 and is included. Report the included class count explicitly.",
+  "dataset_policy": "Pool integer confusion matrices within each dataset/split before computing IoU. Never pool the two different demo datasets together.",
+  "new_inference_calls": 0
+}

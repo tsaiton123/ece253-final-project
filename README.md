@@ -4,6 +4,12 @@
 
 Yun-Tong Tsai · Gary Weng
 
+**2026-11-23 shared handoff:** [ACDC train400 notebook](mutual/03_acdc_train400_benchmark.ipynb)
+is paused pending Gary's AI reflection method. See the [integration/run guide](mutual/DATA_SHARING_PIPELINE.md#6-garys-ai-method-and-shared-benchmark-handoff)
+and [53-frame matched partial analysis](mutual/README.md#paused-run-analysis-53-matched-frames).
+Current primary metrics are semantic IoU and pooled mIoU; older pilot descriptions
+below retain their historical scope.
+
 本 repository 收錄 project proposal、SAM 3 基礎流程與四種功能示範，以及 Yun-Tong 的資料與曝光工作區。研究目標是比較曝光調整／去反光是否改善固定 SAM 3 的下游分割；**目前完成 baseline、功能示範、五張道路影格的 prompt 檢查、A／B 固定設定小樣本測試，並收到人工標註草稿；尚未完成正式調參、完整 GT 或 held-out mAP 評估**。
 
 01–04 使用直升機內隔玻璃拍攝的夜景；新增 05 使用汽車前擋風玻璃道路影片。兩者都由 HDR 轉成 SDR 工作影格，不是 proposal 預定的新拍 native-SDR 主測試集。

@@ -14,8 +14,55 @@ sys.path.insert(0, str(ROOT))
 from sam3_baseline.media import load_frames
 from sam3_baseline.categories import CATEGORIES, LABEL_SCHEMA, PROMPTS
 from evaluation.pilot import check_annotation_structure
-from yun_tong.exposure.pilot import load_saved
-from yun_tong.local_sensitivity import load_saved as load_local_sensitivity
+
+
+def load_historical_exposure(root, directory):
+    """Audit recorded classical sources/artifacts without treating a new adapter as old code.
+
+    This is a repository archive check, not permission to reuse inference caches.
+    Runtime cache validation remains in the original pilot loader.
+    """
+    record = json.loads((directory / 'summary.json').read_text())
+    assert record['status'] == 'complete' and record['measured_accuracy'] is None
+    assert record['experiment'] == json.loads((root / 'yun_tong/configs/classical_pilot.json').read_text())
+    assert record['baseline_config'] == json.loads((root / 'configs/baseline.json').read_text())
+    assert set(record['implementation_sha256']) == {'__init__.py', 'classical.py', 'pilot.py'}
+    for name, digest in record['implementation_sha256'].items():
+        assert hashlib.sha256((root / 'yun_tong/exposure' / name).read_bytes()).hexdigest() == digest
+    task = root / record['experiment']['batch'] / 'task.json'
+    assert record['task_sha256'] == hashlib.sha256(task.read_bytes()).hexdigest()
+    for name, digest in record['artifacts_sha256'].items():
+        artifact = (directory / name).resolve()
+        assert artifact.is_relative_to(directory.resolve())
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == digest
+    return record
+
+
+def load_historical_sensitivity(root, directory):
+    """Verify the exact sources recorded by the classical-only sensitivity run."""
+    record = json.loads((directory / 'summary.json').read_text())
+    assert record['status'] == 'complete' and record['model_inference_executed'] == 0
+    config_path = root / 'yun_tong/configs/local_sensitivity.json'
+    assert record['config'] == json.loads(config_path.read_text())
+    assert record['config_sha256'] == hashlib.sha256(config_path.read_bytes()).hexdigest()
+    assert set(record['implementation_sha256']) == {
+        'local_sensitivity.py', 'classical_grid.py',
+        'exposure/__init__.py', 'exposure/classical.py', 'exposure/pilot.py',
+    }
+    for name, digest in record['implementation_sha256'].items():
+        assert hashlib.sha256((root / 'yun_tong' / name).read_bytes()).hexdigest() == digest
+    task = root / record['config']['batch'] / 'task.json'
+    assert record['task_sha256'] == hashlib.sha256(task.read_bytes()).hexdigest()
+    for name, digest in record['protected_sha256'].items():
+        # The same frozen exposure plan is retained with the preceding grid run.
+        source = (root / 'results/classical_exposure_grid/provenance/exposure_plan_at_run.json'
+                  if name == 'yun_tong/configs/exposure_plan.json' else root / name)
+        assert hashlib.sha256(source.read_bytes()).hexdigest() == digest
+    for name, digest in record['artifacts_sha256'].items():
+        artifact = (directory / name).resolve()
+        assert artifact.is_relative_to(directory.resolve())
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == digest
+    return record
 
 
 def main():
@@ -101,7 +148,7 @@ def main():
         assert preview["annotations_sha256"] in {hashlib.sha256(p.read_bytes()).hexdigest() for p in snapshots}
         for row in preview["previews"]:
             assert hashlib.sha256((manifest_path.parent / row["preview_file"]).read_bytes()).hexdigest() == row["sha256"]
-    exposure = load_saved(ROOT, ROOT / "results/classical_exposure")
+    exposure = load_historical_exposure(ROOT, ROOT / "results/classical_exposure")
     branches = {b["id"] for b in exposure["experiment"]["branches"]}
     expected_pairs = {(name,branch,prompt) for name in names for branch in branches for prompt in PROMPTS}
     assert len(exposure["pairs"]) == len(expected_pairs) == 80
@@ -128,7 +175,10 @@ def main():
     assert grid_result["model_inference_executed"] == 0
     assert grid_result["measured_accuracy"] is None and grid_result["selected_parameters"] is None
     assert grid_result["grid_implementation_sha256"] == hashlib.sha256((ROOT / "yun_tong/classical_grid.py").read_bytes()).hexdigest()
-    assert grid_result["plan_sha256"] == hashlib.sha256((ROOT / "yun_tong/configs/exposure_plan.json").read_bytes()).hexdigest()
+    # Learned-method status advanced after this classical-only run. Preserve and
+    # verify the exact old plan; active classical parameters are checked above.
+    recorded_plan = grid_dir / "provenance/exposure_plan_at_run.json"
+    assert grid_result["plan_sha256"] == hashlib.sha256(recorded_plan.read_bytes()).hexdigest()
     assert grid_result["task_sha256"] == exposure["task_sha256"]
     assert grid_result["exposure_implementation_sha256"] == exposure["implementation_sha256"]
     expected_grid = {(name, method, gamma, strength) for name in names for method in ["global", "local"]
@@ -147,7 +197,7 @@ def main():
         artifact = (grid_dir/name).resolve()
         assert artifact.is_relative_to(grid_dir.resolve())
         assert hashlib.sha256(artifact.read_bytes()).hexdigest() == digest
-    sensitivity = load_local_sensitivity(ROOT, ROOT / "results/local_filter_sensitivity")
+    sensitivity = load_historical_sensitivity(ROOT, ROOT / "results/local_filter_sensitivity")
     settings07 = sensitivity["config"]
     assert settings07["gamma"] == .85 and settings07["highlight_strength"] == 2
     assert settings07["guided_radius"] == [16, 32, 64]

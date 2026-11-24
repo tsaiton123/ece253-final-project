@@ -45,3 +45,7 @@ dist/
 *.synctex.gz
 
 .DS_Store
+
+# Machine-local resume pointers; portable result tables retain provenance.
+mutual/results/acdc_train400/latest_run.json
+mutual/results/acdc_train400_partial/latest_analysis.json

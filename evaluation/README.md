@@ -1,5 +1,13 @@
 # M1 共用資料與標註準備
 
+## Current evaluation decision — 2026-11-23
+
+Future comparisons use **per-class semantic IoU and pooled mIoU** as the primary metrics, for both self-collected and ACDC data. The goal is class-region accuracy without requiring the same instance partition. Instance counts are diagnostic only; existing mask AP results remain historical or optional secondary analyses.
+
+The adopted rules and implementation status are recorded in [semantic_evaluation_plan.json](semantic_evaluation_plan.json). Accepted same-class masks are unioned; cross-class overlap uses the highest instance confidence at each pixel, matching the existing ACDC runner. Score and mask thresholds stay at 0.50 for all branches. Dataset-level scores pool pixel confusion counts before computing IoU, rather than averaging image-level mIoUs. Report target classes, class support and ignored pixels explicitly.
+
+All 57 self-collected polygon annotations now have derived five-class semantic targets. Same-class polygons are unioned; a unique foreground class (car, traffic light or sign) overrides building/tree. Conflicts between foreground classes, and building/tree overlaps without foreground, are ignored (255). The conversion is independent of prediction results and JSON annotation order; original COCO and pending review records remain unchanged. These are provisional targets pending independent annotation review. The [two-image notebook 08 results](../yun_tong/results/exposure_slot_demo/README.md#semantic-iou-from-saved-predictions) include per-class IoU, mIoU, overlap audits and scored maps, computed from saved SAM predictions with no new inference. Full-manifest inference/scoring remains pending. Five-class averages require matching five-class predictions across all compared branches; the current demo still has four prompts. ACDC vegetation is not treated as tree.
+
 六部影片共同人工選片請使用 [Drive 選片 → CVAT 打包](../data/road_v1/COLLABORATIVE_SELECTION.md)。Gary 只負責選圖；Yun-Tong 負責整理選片、CVAT 打包與標註、複查及實驗。新入口 `python -m evaluation.shared_selection` 提供 `candidates`／`inventory`／`freeze`，保留完整人工選取集合、合併兩人的同圖選擇，輸出可接本模組 `inspect`／`check` 的 batch。下方 `evaluation.pilot prepare` 仍是舊的均勻抽樣流程。
 
 已實作 session registry、候選標註包、人工審核狀態與 COCO polygon 初步檢查。2026-11-13 的 [更新版人工標註](../data/annotations/road_pilot_001/README.md) 有 46 個 polygons，已補建築並通過格式檢查；[mask AP evaluator](mask_ap.py) 已實作，但尚未核准完整 ground truth。新的 57 張、五類標註資料與下載方式見 [交接流程](../mutual/DATA_SHARING_PIPELINE.md)；目前評分輸入仍採 pilot run 格式。

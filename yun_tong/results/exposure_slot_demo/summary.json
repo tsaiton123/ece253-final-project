@@ -1,0 +1,419 @@
+{
+  "status": "complete",
+  "run_id": "20261123T042119_636109Z",
+  "config": {
+    "schema_version": 1,
+    "experiment": "08_exposure_slot_two_image_demo",
+    "seed": 253,
+    "precision": "float32",
+    "scope": "Frozen pretrained enhancement smoke demo; no SAM 3, training, fine-tuning or accuracy evaluation.",
+    "source": {
+      "repository": "https://github.com/kdhRick2222/Exposure-slot",
+      "revision": "a9e711e1592110a6adef8ef02bdfbacac8ce3e82",
+      "directory": "data/external/exposure_slot/source",
+      "files": {
+        "network_level2.py": {
+          "sha256": "0bb2dddaaac33826af4f0e808bdf11cba9dffe514e5f374137cdf7e918e525da",
+          "bytes": 24284,
+          "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/network_level2.py"
+        },
+        "config/basic.py": {
+          "sha256": "f54963a013f64605a463a60ecdcb849a13f812b97fcd4c2484e4e04582d1f164",
+          "bytes": 2216,
+          "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/config/basic.py"
+        },
+        "data/datasets.py": {
+          "sha256": "1f8e3e2b8c3543bf27bc1947b7c6cee866b689ed57026fc38d02f3c2932c56f8",
+          "bytes": 3705,
+          "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/data/datasets.py"
+        },
+        "data/dataloaders.py": {
+          "sha256": "510ec5a17ceb03ceca3510b1ae75ab8dace2bfdb08a3ee8d79d29e1841d54a73",
+          "bytes": 2493,
+          "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/data/dataloaders.py"
+        },
+        "test.py": {
+          "sha256": "6fc8ec0b9fbc975eccddff5303b8c29209e880cf44df06c0505c839e6abd5dca",
+          "bytes": 6982,
+          "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/test.py"
+        },
+        "README.md": {
+          "sha256": "f151cd0103475b1cbf5f58a540d82d0739ffb75b775a0c5e9788e33ede2d4bae",
+          "bytes": 5509,
+          "url": "https://raw.githubusercontent.com/kdhRick2222/Exposure-slot/a9e711e1592110a6adef8ef02bdfbacac8ce3e82/README.md"
+        }
+      }
+    },
+    "checkpoint": {
+      "name": "MSEC_level2.pth",
+      "relative_path": "models/exposure_slot/MSEC_level2.pth",
+      "sha256": "d4d675353301072b274247a53524c6c9df1612724ed475a1b96fab62940f6072",
+      "bytes": 8099138,
+      "source_url": "https://1drv.ms/u/c/1acaeb9b8ad3b4e8/ESoJibo6AeBNpjmZjVYWBqcBo1RC2pXZO3S13wEwiMqZQg?e=LQkgJo",
+      "archive_sha256": "773552ce55cd335361d6d7853bf68f37f25b2f88d817e9a9841f100c53727c13",
+      "archive_bytes": 43611654,
+      "archive_member": "Exposure-slot_ckpt/MSEC_level2.pth"
+    },
+    "frames": [
+      {
+        "id": "self_collected",
+        "title": "Self-collected: video03, 25 s",
+        "width": 720,
+        "height": 1280,
+        "rgb_paths": [
+          "data/external/self_collected57_v1/images/video03_candidates__000025.png",
+          "data/road_v1/text/batch_001_57/images/video03_candidates__000025.png"
+        ],
+        "sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+        "split": "development",
+        "selection": "Existing 57-image dataset member; chosen before Exposure-slot inference, near the earlier 27-second demo."
+      },
+      {
+        "id": "acdc",
+        "title": "ACDC night/train: GOPR0351 frame 000233",
+        "width": 1920,
+        "height": 1080,
+        "rgb_paths": [
+          "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000233_rgb_anon.png"
+        ],
+        "sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+        "split": "train",
+        "selection": "Same ACDC frame used in the earlier midterm demo; no result-based selection."
+      }
+    ],
+    "classical_branches": [
+      {
+        "id": "a_global",
+        "title": "A: gamma + highlights",
+        "config": {
+          "method": "global",
+          "gamma": 0.85,
+          "highlight_strength": 1.0,
+          "highlight_knee": 0.75,
+          "guided_radius": 16,
+          "guided_regularization": 0.001,
+          "epsilon": 1e-06
+        }
+      },
+      {
+        "id": "b_local",
+        "title": "B: local base/detail",
+        "config": {
+          "method": "local",
+          "gamma": 0.85,
+          "highlight_strength": 1.0,
+          "highlight_knee": 0.75,
+          "guided_radius": 16,
+          "guided_regularization": 0.001,
+          "epsilon": 1e-06
+        }
+      }
+    ],
+    "inference": {
+      "input": "RGB float32 [0,1]; ToTensor scaling only; no ImageNet mean/std normalization",
+      "padding": "Reflect-pad right/bottom to a multiple of 4, then crop output to the original grid",
+      "resize": false,
+      "tiling": false,
+      "checkpoint_key": "model",
+      "weights_frozen": true,
+      "output": "Clamp [0,1], encode lossless RGB PNG with the project round-to-nearest policy"
+    },
+    "backend_validation_tolerance": 0.0005
+  },
+  "config_sha256": "33f6bcf6531f35c40e1e082c6b1229a8209ef6ee3b6d2ff52968d70f03752521",
+  "input_images": [
+    {
+      "id": "self_collected",
+      "title": "Self-collected: video03, 25 s",
+      "width": 720,
+      "height": 1280,
+      "rgb_paths": [
+        "data/external/self_collected57_v1/images/video03_candidates__000025.png",
+        "data/road_v1/text/batch_001_57/images/video03_candidates__000025.png"
+      ],
+      "sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "split": "development",
+      "selection": "Existing 57-image dataset member; chosen before Exposure-slot inference, near the earlier 27-second demo.",
+      "input_file": "data/road_v1/text/batch_001_57/images/video03_candidates__000025.png",
+      "classical_luma_reference_max_abs_error": 0.0,
+      "classical_luma_reference_warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ]
+    },
+    {
+      "id": "acdc",
+      "title": "ACDC night/train: GOPR0351 frame 000233",
+      "width": 1920,
+      "height": 1080,
+      "rgb_paths": [
+        "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000233_rgb_anon.png"
+      ],
+      "sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "split": "train",
+      "selection": "Same ACDC frame used in the earlier midterm demo; no result-based selection.",
+      "input_file": "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000233_rgb_anon.png",
+      "classical_luma_reference_max_abs_error": 0.0,
+      "classical_luma_reference_warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ]
+    }
+  ],
+  "source_run": "outputs/yun_tong/exposure_slot/20261123T042119_636109Z",
+  "environment": {
+    "python": "3.12.12",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "torch_cpu_threads": 4,
+    "packages": {
+      "torch": "2.10.0",
+      "torchvision": "0.25.0",
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "einops": "0.8.1",
+      "scipy": "1.15.3",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "implementation_sha256": {
+    "yun_tong/slot_demo.py": "8171d869b42f0c686c409cae4df80575374de5ee12a1c054cc19c78f0dbde227",
+    "yun_tong/exposure/slot.py": "b7d8c9b8453c1bfb3a9373a63a85487d0b14627fc97d478a3902844d879f60e4",
+    "yun_tong/exposure/classical.py": "9259bf379ec743b0a839e426e8b498c4d510901a2e0786c0a43c73e92d7a78ad"
+  },
+  "exposure_slot_image_calls": 2,
+  "sam3_calls": 0,
+  "accuracy_metrics": null,
+  "timing_policy": "One synchronized observation per image; enhancement only, excludes model load, image I/O and plotting. A/B CPU versus Exposure-slot device timings are not a controlled speed benchmark.",
+  "diagnostic_policy": "Mean encoded luma is measured on the saved PNG; it describes brightness, not quality or task accuracy.",
+  "rows": [
+    {
+      "frame_id": "self_collected",
+      "branch": "original",
+      "device": "none",
+      "width": 720,
+      "height": 1280,
+      "enhancement_seconds": null,
+      "mean_encoded_luma_0_1": 0.2052036103851784,
+      "diagnostics": {},
+      "warnings": [],
+      "output_file": "images/self_collected__original.png",
+      "output_sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "a_global",
+      "device": "cpu",
+      "width": 720,
+      "height": 1280,
+      "enhancement_seconds": 0.04286620859056711,
+      "mean_encoded_luma_0_1": 0.24413980584235428,
+      "diagnostics": {
+        "preclip_above_one_pixel_fraction": 0.0003407118055555556,
+        "preclip_below_zero_pixel_fraction": 0.0,
+        "near_black_guard_pixel_fraction": 0.0
+      },
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "output_file": "images/self_collected__a_global.png",
+      "output_sha256": "3cda48900ed582c2cf3587bb4930e63a11afd4d78bcf808595294823b272b2ac",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "b_local",
+      "device": "cpu",
+      "width": 720,
+      "height": 1280,
+      "enhancement_seconds": 0.15068899979814887,
+      "mean_encoded_luma_0_1": 0.24418265085784308,
+      "diagnostics": {
+        "preclip_above_one_pixel_fraction": 0.00041558159722222224,
+        "preclip_below_zero_pixel_fraction": 0.0,
+        "near_black_guard_pixel_fraction": 0.0
+      },
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "output_file": "images/self_collected__b_local.png",
+      "output_sha256": "121823f562782c44ce96bce16d4bcaac8830f08e6b1800919aad062a683cf373",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "exposure_slot",
+      "device": "mps",
+      "width": 720,
+      "height": 1280,
+      "enhancement_seconds": 0.20870945882052183,
+      "mean_encoded_luma_0_1": 0.24059850124591503,
+      "diagnostics": {
+        "model_seconds": 0.18560233293101192,
+        "padding_lrtb": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw_min": -0.049086056649684906,
+        "raw_max": 1.2665045261383057,
+        "preclip_below_zero_channel_fraction": 0.012864945023148147,
+        "preclip_above_one_channel_fraction": 0.0005638744212962963,
+        "auxiliary_loss": 0.0,
+        "device": "mps",
+        "resized": false,
+        "tiled": false,
+        "end_to_end_seconds": 0.20870945882052183,
+        "mps_driver_allocated_after_MiB": 2114.90625
+      },
+      "warnings": [],
+      "output_file": "images/self_collected__exposure_slot.png",
+      "output_sha256": "707d3b82d294407f49ed7df33e188d67553d59b2c915ace4d881a0c186f4210c",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "original",
+      "device": "none",
+      "width": 1920,
+      "height": 1080,
+      "enhancement_seconds": null,
+      "mean_encoded_luma_0_1": 0.2103010464347313,
+      "diagnostics": {},
+      "warnings": [],
+      "output_file": "images/acdc__original.png",
+      "output_sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "a_global",
+      "device": "cpu",
+      "width": 1920,
+      "height": 1080,
+      "enhancement_seconds": 0.10084870783612132,
+      "mean_encoded_luma_0_1": 0.2575403875983418,
+      "diagnostics": {
+        "preclip_above_one_pixel_fraction": 0.006904417438271605,
+        "preclip_below_zero_pixel_fraction": 0.0,
+        "near_black_guard_pixel_fraction": 0.0
+      },
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "output_file": "images/acdc__a_global.png",
+      "output_sha256": "43256f18db5577c5018c34fd669bac1a3b2ef3e913039da18f7aa52f6b531494",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "b_local",
+      "device": "cpu",
+      "width": 1920,
+      "height": 1080,
+      "enhancement_seconds": 0.33341866731643677,
+      "mean_encoded_luma_0_1": 0.2575548980933036,
+      "diagnostics": {
+        "preclip_above_one_pixel_fraction": 0.006961805555555555,
+        "preclip_below_zero_pixel_fraction": 0.0,
+        "near_black_guard_pixel_fraction": 0.0
+      },
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "output_file": "images/acdc__b_local.png",
+      "output_sha256": "479855de3854b1aaa5ff1cae17089196480ae27c9cc6738aedc8a85639bbbb9b",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "exposure_slot",
+      "device": "mps",
+      "width": 1920,
+      "height": 1080,
+      "enhancement_seconds": 0.5998195419088006,
+      "mean_encoded_luma_0_1": 0.2546292191838387,
+      "diagnostics": {
+        "model_seconds": 0.526875332929194,
+        "padding_lrtb": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw_min": -0.023629453033208847,
+        "raw_max": 1.0330499410629272,
+        "preclip_below_zero_channel_fraction": 0.00444605195473251,
+        "preclip_above_one_channel_fraction": 0.0006447723765432099,
+        "auxiliary_loss": 0.0,
+        "device": "mps",
+        "resized": false,
+        "tiled": false,
+        "end_to_end_seconds": 0.5998195419088006,
+        "mps_driver_allocated_after_MiB": 4162.984375
+      },
+      "warnings": [],
+      "output_file": "images/acdc__exposure_slot.png",
+      "output_sha256": "d50e86843d68e31c4de9e33143ba2963b041a385ebed51d377cf184519d65c14",
+      "finite_bounded_same_grid": true
+    }
+  ],
+  "figures": [
+    {
+      "frame_id": "self_collected",
+      "png": "figures/self_collected_comparison.png",
+      "jpg": "figures/self_collected_comparison.jpg",
+      "png_sha256": "c510c627fb0c442667efbfb4265ebf871fffd754b5ea0f72d638e5f41c7a25da",
+      "jpg_sha256": "1eabeae6e9bbfeb42755ac9c69fc3d3b0280194642b50f4d542e362c3b224a9c"
+    },
+    {
+      "frame_id": "acdc",
+      "png": "figures/acdc_comparison.png",
+      "jpg": "figures/acdc_comparison.jpg",
+      "png_sha256": "2c5074e4b34f6dcf9ac8715623ef2155796da79c5118824f2dd817c23f747f67",
+      "jpg_sha256": "53fe9752c766009a864152e273513ec39c41017404a8d1a659014a7a250cc7ff"
+    }
+  ],
+  "model_load_seconds": 1.2423367090523243,
+  "model": {
+    "device": "mps",
+    "precision": "float32",
+    "training": false,
+    "trainable_parameters": 0,
+    "parameters": 2014119,
+    "source_revision": "a9e711e1592110a6adef8ef02bdfbacac8ce3e82",
+    "checkpoint_sha256": "d4d675353301072b274247a53524c6c9df1612724ed475a1b96fab62940f6072",
+    "strict_checkpoint_load": true
+  },
+  "backend_check": {
+    "status": "passed",
+    "synthetic_shape_hwc": [
+      33,
+      49,
+      3
+    ],
+    "padding_lrtb": [
+      0,
+      3,
+      0,
+      3
+    ],
+    "cpu_device_max_abs_difference": 3.5762786865234375e-07,
+    "repeat_max_abs_difference": 0.0,
+    "tolerance": 0.0005,
+    "model_calls": 3,
+    "purpose": "Backend/geometry validation and small warmup; not a research metric"
+  },
+  "input_hashes_unchanged": true
+}

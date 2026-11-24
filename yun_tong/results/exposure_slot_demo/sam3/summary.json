@@ -1,0 +1,915 @@
+{
+  "status": "complete",
+  "run_id": "20261123T043253_788059Z",
+  "source_run": "outputs/yun_tong/exposure_slot_sam3/20261123T043253_788059Z",
+  "settings": {
+    "schema_version": 1,
+    "experiment": "08_exposure_slot_sam3_two_image_demo",
+    "baseline_config": "configs/baseline.json",
+    "baseline_config_sha256": "dd13998b02adf3e7cf41a26f44ff1bf6f84b878c486bf827c61c608bf947a0ca",
+    "branches": [
+      "original",
+      "a_global",
+      "b_local",
+      "exposure_slot"
+    ],
+    "scope": "Qualitative four-class inference comparison; no accuracy metrics, training or tuning.",
+    "warmup_prompt_calls": 0,
+    "reuse_predictions": false,
+    "ground_truth": {
+      "self_collected": {
+        "kind": "human_instance_polygons",
+        "file": "data/road_v1/annotations/text/batch_001/annotations.coco.json",
+        "image_name": "video03_candidates__000025.png",
+        "image_id": 23,
+        "sha256": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+        "displayed_classes": [
+          "car",
+          "building",
+          "traffic light",
+          "sign"
+        ],
+        "excluded_class": "tree",
+        "exclusion_reason": "Use the unchanged four-class SAM baseline for comparability with notebooks 06 and mutual/01."
+      },
+      "acdc": {
+        "kind": "semantic_labels",
+        "file": "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelTrainIds.png",
+        "sha256": "5580f82704b516a18c12ccf1275091713c1fc3a1251fbbf5565ec95e4e63f4e7",
+        "label_ids_file": "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelIds.png",
+        "label_ids_sha256": "00d88cd15ccc4a36f55138a7a1b7c83948661010ad69ff2d638bc88d4c3f55d3",
+        "train_ids": {
+          "1": 13,
+          "2": 2,
+          "3": 6,
+          "4": 7
+        },
+        "label_ids": {
+          "1": 26,
+          "2": 11,
+          "3": 19,
+          "4": 20
+        },
+        "sign_scope": "ACDC GT traffic sign; SAM prompt sign is broader."
+      }
+    }
+  },
+  "baseline": {
+    "model_id": "facebook/sam3",
+    "model_revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+    "prompts": [
+      "car",
+      "building",
+      "traffic light",
+      "sign"
+    ],
+    "candidate_threshold": 0.01,
+    "mask_threshold": 0.5,
+    "display_threshold": 0.5,
+    "extra_nms": "none",
+    "precision": "float32",
+    "attention": "eager",
+    "mask_postprocess_chunk_size": 16,
+    "seed": 253,
+    "warmup_frames": 1,
+    "label_schema": "road_car_building_traffic_light_sign_v3"
+  },
+  "device": "mps",
+  "environment": {
+    "created_at_utc": "2026-11-23T04:32:53.892867+00:00",
+    "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.0.13.3)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "torch": "2.10.0",
+      "torchvision": "0.25.0",
+      "transformers": "5.22.2",
+      "huggingface_hub": "2.4.0",
+      "safetensors": "0.8.0"
+    },
+    "implementation_sha256": {
+      "__init__.py": "c7ec42dabd8da0e51a926b4a2ada2697f54bb35e3bf21c82224212487a41bcac",
+      "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "categories.py": "430625ce6fbf474f30f7e2f02c30063088a6ffec63dce622227ea97ba99e29e9",
+      "cli.py": "da45b7137450ae0473b551539b1f4eb847b879fb8a28d9906a4f243bb6fda814",
+      "common.py": "1c9eeb3df1c8e895592989e19eab14aa67a8c80ced50d193b7e24151628fdbdf",
+      "media.py": "1d7cea185c01b1a7d21df4114ab5a3d1f917896ffd50134c827b3422048abaed",
+      "model.py": "ee93442767a91e921f04992acbd24b54697736b1b1f39f9b02f09f517d419efa",
+      "pipeline.py": "f178c9f28a81d770fba16f79fbb654b81e517317761a8336baf6e447cb14191c",
+      "results.py": "ffb0cd1422cf2a09ba3b6c8d559c41b674b05d9851e8be6e7f582064e8e6fe3f"
+    }
+  },
+  "enhancement_run_id": "20261123T042119_636109Z",
+  "enhancement_source_run": "outputs/yun_tong/exposure_slot/20261123T042119_636109Z",
+  "enhancement_summary_sha256": "0a30aa7ba002280d5a9c5d1f9399e30fc7daa5a972f6428000e51d5c5e447080",
+  "frames": [
+    {
+      "id": "self_collected",
+      "title": "Self-collected: video03, 25 s",
+      "width": 720,
+      "height": 1280,
+      "rgb_paths": [
+        "data/external/self_collected57_v1/images/video03_candidates__000025.png",
+        "data/road_v1/text/batch_001_57/images/video03_candidates__000025.png"
+      ],
+      "sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "split": "development",
+      "selection": "Existing 57-image dataset member; chosen before Exposure-slot inference, near the earlier 27-second demo.",
+      "input_file": "data/road_v1/text/batch_001_57/images/video03_candidates__000025.png",
+      "classical_luma_reference_max_abs_error": 0.0,
+      "classical_luma_reference_warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ]
+    },
+    {
+      "id": "acdc",
+      "title": "ACDC night/train: GOPR0351 frame 000233",
+      "width": 1920,
+      "height": 1080,
+      "rgb_paths": [
+        "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000233_rgb_anon.png"
+      ],
+      "sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "split": "train",
+      "selection": "Same ACDC frame used in the earlier midterm demo; no result-based selection.",
+      "input_file": "data/external/acdc/rgb_anon/night/train/GOPR0351/GOPR0351_frame_000233_rgb_anon.png",
+      "classical_luma_reference_max_abs_error": 0.0,
+      "classical_luma_reference_warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "frame_id": "self_collected",
+      "branch": "original",
+      "device": "none",
+      "width": 720,
+      "height": 1280,
+      "enhancement_seconds": null,
+      "mean_encoded_luma_0_1": 0.2052036103851784,
+      "diagnostics": {},
+      "warnings": [],
+      "output_file": "images/self_collected__original.png",
+      "output_sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "a_global",
+      "device": "cpu",
+      "width": 720,
+      "height": 1280,
+      "enhancement_seconds": 0.04286620859056711,
+      "mean_encoded_luma_0_1": 0.24413980584235428,
+      "diagnostics": {
+        "preclip_above_one_pixel_fraction": 0.0003407118055555556,
+        "preclip_below_zero_pixel_fraction": 0.0,
+        "near_black_guard_pixel_fraction": 0.0
+      },
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "output_file": "images/self_collected__a_global.png",
+      "output_sha256": "3cda48900ed582c2cf3587bb4930e63a11afd4d78bcf808595294823b272b2ac",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "b_local",
+      "device": "cpu",
+      "width": 720,
+      "height": 1280,
+      "enhancement_seconds": 0.15068899979814887,
+      "mean_encoded_luma_0_1": 0.24418265085784308,
+      "diagnostics": {
+        "preclip_above_one_pixel_fraction": 0.00041558159722222224,
+        "preclip_below_zero_pixel_fraction": 0.0,
+        "near_black_guard_pixel_fraction": 0.0
+      },
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "output_file": "images/self_collected__b_local.png",
+      "output_sha256": "121823f562782c44ce96bce16d4bcaac8830f08e6b1800919aad062a683cf373",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "exposure_slot",
+      "device": "mps",
+      "width": 720,
+      "height": 1280,
+      "enhancement_seconds": 0.20870945882052183,
+      "mean_encoded_luma_0_1": 0.24059850124591503,
+      "diagnostics": {
+        "model_seconds": 0.18560233293101192,
+        "padding_lrtb": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw_min": -0.049086056649684906,
+        "raw_max": 1.2665045261383057,
+        "preclip_below_zero_channel_fraction": 0.012864945023148147,
+        "preclip_above_one_channel_fraction": 0.0005638744212962963,
+        "auxiliary_loss": 0.0,
+        "device": "mps",
+        "resized": false,
+        "tiled": false,
+        "end_to_end_seconds": 0.20870945882052183,
+        "mps_driver_allocated_after_MiB": 2114.90625
+      },
+      "warnings": [],
+      "output_file": "images/self_collected__exposure_slot.png",
+      "output_sha256": "707d3b82d294407f49ed7df33e188d67553d59b2c915ace4d881a0c186f4210c",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "original",
+      "device": "none",
+      "width": 1920,
+      "height": 1080,
+      "enhancement_seconds": null,
+      "mean_encoded_luma_0_1": 0.2103010464347313,
+      "diagnostics": {},
+      "warnings": [],
+      "output_file": "images/acdc__original.png",
+      "output_sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "a_global",
+      "device": "cpu",
+      "width": 1920,
+      "height": 1080,
+      "enhancement_seconds": 0.10084870783612132,
+      "mean_encoded_luma_0_1": 0.2575403875983418,
+      "diagnostics": {
+        "preclip_above_one_pixel_fraction": 0.006904417438271605,
+        "preclip_below_zero_pixel_fraction": 0.0,
+        "near_black_guard_pixel_fraction": 0.0
+      },
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "output_file": "images/acdc__a_global.png",
+      "output_sha256": "43256f18db5577c5018c34fd669bac1a3b2ef3e913039da18f7aa52f6b531494",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "b_local",
+      "device": "cpu",
+      "width": 1920,
+      "height": 1080,
+      "enhancement_seconds": 0.33341866731643677,
+      "mean_encoded_luma_0_1": 0.2575548980933036,
+      "diagnostics": {
+        "preclip_above_one_pixel_fraction": 0.006961805555555555,
+        "preclip_below_zero_pixel_fraction": 0.0,
+        "near_black_guard_pixel_fraction": 0.0
+      },
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "output_file": "images/acdc__b_local.png",
+      "output_sha256": "479855de3854b1aaa5ff1cae17089196480ae27c9cc6738aedc8a85639bbbb9b",
+      "finite_bounded_same_grid": true
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "exposure_slot",
+      "device": "mps",
+      "width": 1920,
+      "height": 1080,
+      "enhancement_seconds": 0.5998195419088006,
+      "mean_encoded_luma_0_1": 0.2546292191838387,
+      "diagnostics": {
+        "model_seconds": 0.526875332929194,
+        "padding_lrtb": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw_min": -0.023629453033208847,
+        "raw_max": 1.0330499410629272,
+        "preclip_below_zero_channel_fraction": 0.00444605195473251,
+        "preclip_above_one_channel_fraction": 0.0006447723765432099,
+        "auxiliary_loss": 0.0,
+        "device": "mps",
+        "resized": false,
+        "tiled": false,
+        "end_to_end_seconds": 0.5998195419088006,
+        "mps_driver_allocated_after_MiB": 4162.984375
+      },
+      "warnings": [],
+      "output_file": "images/acdc__exposure_slot.png",
+      "output_sha256": "d50e86843d68e31c4de9e33143ba2963b041a385ebed51d377cf184519d65c14",
+      "finite_bounded_same_grid": true
+    }
+  ],
+  "pairs": [
+    {
+      "frame_id": "self_collected",
+      "branch": "original",
+      "prompt": "car",
+      "category_id": 1,
+      "input_sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "candidate_count": 163,
+      "display_count": 0,
+      "seconds": 7.88959762500599,
+      "mask_file": "masks/self_collected__original__car.npz",
+      "mask_sha256": "81b2defd845274804be94b2dcafce7447870405c7f49d878063491d1703467c1",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "original",
+      "prompt": "building",
+      "category_id": 2,
+      "input_sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "candidate_count": 188,
+      "display_count": 5,
+      "seconds": 3.887173291761428,
+      "mask_file": "masks/self_collected__original__building.npz",
+      "mask_sha256": "7bfb85993b5969d038bc6f54540a01bdc5ef59d353adf71eb214eec881391990",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "original",
+      "prompt": "traffic light",
+      "category_id": 3,
+      "input_sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "candidate_count": 194,
+      "display_count": 2,
+      "seconds": 3.411826124880463,
+      "mask_file": "masks/self_collected__original__traffic_light.npz",
+      "mask_sha256": "585fa76bba32b59aa796335989f1a1a3ee9c34602024e04119ff2d92cf226657",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "original",
+      "prompt": "sign",
+      "category_id": 4,
+      "input_sha256": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+      "candidate_count": 200,
+      "display_count": 8,
+      "seconds": 3.4660227918066084,
+      "mask_file": "masks/self_collected__original__sign.npz",
+      "mask_sha256": "07aa4de0712ac073d81e2c9d62312cfe37bc07c6056fc85307967182c7331993",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "a_global",
+      "prompt": "car",
+      "category_id": 1,
+      "input_sha256": "3cda48900ed582c2cf3587bb4930e63a11afd4d78bcf808595294823b272b2ac",
+      "candidate_count": 173,
+      "display_count": 0,
+      "seconds": 3.2256261250004172,
+      "mask_file": "masks/self_collected__a_global__car.npz",
+      "mask_sha256": "7f1d4cc0ed124ba231bf8ece8a3095d41708abff8dd2ed562d933a5038a0a3dc",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "a_global",
+      "prompt": "building",
+      "category_id": 2,
+      "input_sha256": "3cda48900ed582c2cf3587bb4930e63a11afd4d78bcf808595294823b272b2ac",
+      "candidate_count": 186,
+      "display_count": 5,
+      "seconds": 3.359765207860619,
+      "mask_file": "masks/self_collected__a_global__building.npz",
+      "mask_sha256": "f63e743808da9cbd8e66407dec55059018d72604f1716b965544370d1d378e1e",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "a_global",
+      "prompt": "traffic light",
+      "category_id": 3,
+      "input_sha256": "3cda48900ed582c2cf3587bb4930e63a11afd4d78bcf808595294823b272b2ac",
+      "candidate_count": 185,
+      "display_count": 2,
+      "seconds": 3.9998672921210527,
+      "mask_file": "masks/self_collected__a_global__traffic_light.npz",
+      "mask_sha256": "cc61abfc8b4222616b405ce4d23ccd57509ec088cd428e330093840bac6598db",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "a_global",
+      "prompt": "sign",
+      "category_id": 4,
+      "input_sha256": "3cda48900ed582c2cf3587bb4930e63a11afd4d78bcf808595294823b272b2ac",
+      "candidate_count": 199,
+      "display_count": 8,
+      "seconds": 3.43381170835346,
+      "mask_file": "masks/self_collected__a_global__sign.npz",
+      "mask_sha256": "33aed72b5ccdac1a4e28ca8b429e748325de11b172780d076d0b99a2ffd14c21",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "b_local",
+      "prompt": "car",
+      "category_id": 1,
+      "input_sha256": "121823f562782c44ce96bce16d4bcaac8830f08e6b1800919aad062a683cf373",
+      "candidate_count": 165,
+      "display_count": 0,
+      "seconds": 3.5107128331437707,
+      "mask_file": "masks/self_collected__b_local__car.npz",
+      "mask_sha256": "a936efc00963b7f7de8b56dda0f0e572965730f99724e4ce866d222b54e454d1",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "b_local",
+      "prompt": "building",
+      "category_id": 2,
+      "input_sha256": "121823f562782c44ce96bce16d4bcaac8830f08e6b1800919aad062a683cf373",
+      "candidate_count": 189,
+      "display_count": 5,
+      "seconds": 3.2833747919648886,
+      "mask_file": "masks/self_collected__b_local__building.npz",
+      "mask_sha256": "6146d23c53fa6083fd9f529fd1cec777a8dc989da7584e3b5a8427d4f636cec8",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "b_local",
+      "prompt": "traffic light",
+      "category_id": 3,
+      "input_sha256": "121823f562782c44ce96bce16d4bcaac8830f08e6b1800919aad062a683cf373",
+      "candidate_count": 186,
+      "display_count": 2,
+      "seconds": 3.3182210833765566,
+      "mask_file": "masks/self_collected__b_local__traffic_light.npz",
+      "mask_sha256": "c7b0a66f733742ae8832f958f7632284e8f1e2a4de330a74b5e6adb0d115bfb9",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "b_local",
+      "prompt": "sign",
+      "category_id": 4,
+      "input_sha256": "121823f562782c44ce96bce16d4bcaac8830f08e6b1800919aad062a683cf373",
+      "candidate_count": 199,
+      "display_count": 8,
+      "seconds": 3.2704823748208582,
+      "mask_file": "masks/self_collected__b_local__sign.npz",
+      "mask_sha256": "2bb783d52c0ae22485e449e4a10ab87ad15755e3eddf5d71b7aefc4f8fa14362",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "exposure_slot",
+      "prompt": "car",
+      "category_id": 1,
+      "input_sha256": "707d3b82d294407f49ed7df33e188d67553d59b2c915ace4d881a0c186f4210c",
+      "candidate_count": 180,
+      "display_count": 1,
+      "seconds": 3.304584249854088,
+      "mask_file": "masks/self_collected__exposure_slot__car.npz",
+      "mask_sha256": "2fd7f629028dd1a532163bb20009b87c9db96c50a0b7c3f4937c639cc6dbec52",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "exposure_slot",
+      "prompt": "building",
+      "category_id": 2,
+      "input_sha256": "707d3b82d294407f49ed7df33e188d67553d59b2c915ace4d881a0c186f4210c",
+      "candidate_count": 188,
+      "display_count": 5,
+      "seconds": 3.3359760004095733,
+      "mask_file": "masks/self_collected__exposure_slot__building.npz",
+      "mask_sha256": "0e084b0ca575ece0a271bc77c03222063378e6f42a1a6c1fc08059c8c9258a61",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "exposure_slot",
+      "prompt": "traffic light",
+      "category_id": 3,
+      "input_sha256": "707d3b82d294407f49ed7df33e188d67553d59b2c915ace4d881a0c186f4210c",
+      "candidate_count": 182,
+      "display_count": 3,
+      "seconds": 3.935701791662723,
+      "mask_file": "masks/self_collected__exposure_slot__traffic_light.npz",
+      "mask_sha256": "013788e110bdfa357ce65969311457bf434b264bcf0ae4d843db7487b6e66dc2",
+      "cached": false
+    },
+    {
+      "frame_id": "self_collected",
+      "branch": "exposure_slot",
+      "prompt": "sign",
+      "category_id": 4,
+      "input_sha256": "707d3b82d294407f49ed7df33e188d67553d59b2c915ace4d881a0c186f4210c",
+      "candidate_count": 199,
+      "display_count": 8,
+      "seconds": 4.535961665678769,
+      "mask_file": "masks/self_collected__exposure_slot__sign.npz",
+      "mask_sha256": "c53ae8d33b665e4810354d985a67e1d5661f5bda17b6d667812856fe24043296",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "original",
+      "prompt": "car",
+      "category_id": 1,
+      "input_sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "candidate_count": 192,
+      "display_count": 4,
+      "seconds": 3.8131875419057906,
+      "mask_file": "masks/acdc__original__car.npz",
+      "mask_sha256": "bb8b2964a32f670e59609215f3375b68998b02667f6fdde01d479df73c0db011",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "original",
+      "prompt": "building",
+      "category_id": 2,
+      "input_sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "candidate_count": 198,
+      "display_count": 2,
+      "seconds": 4.445848125033081,
+      "mask_file": "masks/acdc__original__building.npz",
+      "mask_sha256": "41a7a8c3ad018067220b3137b0a776f46957d558da5e1ea1f39f033fdd8c673b",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "original",
+      "prompt": "traffic light",
+      "category_id": 3,
+      "input_sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "candidate_count": 27,
+      "display_count": 0,
+      "seconds": 3.887759333010763,
+      "mask_file": "masks/acdc__original__traffic_light.npz",
+      "mask_sha256": "2136e65652b0845bfde111f34b0a7a1d7b43ac2e0931c4c5b3456c0e8c4c69b6",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "original",
+      "prompt": "sign",
+      "category_id": 4,
+      "input_sha256": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+      "candidate_count": 194,
+      "display_count": 3,
+      "seconds": 3.756173000205308,
+      "mask_file": "masks/acdc__original__sign.npz",
+      "mask_sha256": "353e8221ebbb821456af46bac46bdd9d57f29023f6555fcf6e2e0575303037d1",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "a_global",
+      "prompt": "car",
+      "category_id": 1,
+      "input_sha256": "43256f18db5577c5018c34fd669bac1a3b2ef3e913039da18f7aa52f6b531494",
+      "candidate_count": 192,
+      "display_count": 5,
+      "seconds": 4.104450499638915,
+      "mask_file": "masks/acdc__a_global__car.npz",
+      "mask_sha256": "415b025de98d0f69d8c5e1e3b6fb98676979196d8ee1a5d087b6b9b649468799",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "a_global",
+      "prompt": "building",
+      "category_id": 2,
+      "input_sha256": "43256f18db5577c5018c34fd669bac1a3b2ef3e913039da18f7aa52f6b531494",
+      "candidate_count": 197,
+      "display_count": 2,
+      "seconds": 3.454768749885261,
+      "mask_file": "masks/acdc__a_global__building.npz",
+      "mask_sha256": "8e8e1ba4412fdf13bdb9b613dcbe092da88553f3c2f6d6d521a2c6c2a0f8e80d",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "a_global",
+      "prompt": "traffic light",
+      "category_id": 3,
+      "input_sha256": "43256f18db5577c5018c34fd669bac1a3b2ef3e913039da18f7aa52f6b531494",
+      "candidate_count": 46,
+      "display_count": 0,
+      "seconds": 4.171481917146593,
+      "mask_file": "masks/acdc__a_global__traffic_light.npz",
+      "mask_sha256": "d02892a597a43da8556df9fbbb2e6a81b805c7a20f35a4c521a36b349efde5d1",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "a_global",
+      "prompt": "sign",
+      "category_id": 4,
+      "input_sha256": "43256f18db5577c5018c34fd669bac1a3b2ef3e913039da18f7aa52f6b531494",
+      "candidate_count": 194,
+      "display_count": 3,
+      "seconds": 3.747589958831668,
+      "mask_file": "masks/acdc__a_global__sign.npz",
+      "mask_sha256": "067f341fdda793335e9963ed9b8550fa416b98d1aaca8474b0c0de139f0282f7",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "b_local",
+      "prompt": "car",
+      "category_id": 1,
+      "input_sha256": "479855de3854b1aaa5ff1cae17089196480ae27c9cc6738aedc8a85639bbbb9b",
+      "candidate_count": 191,
+      "display_count": 5,
+      "seconds": 4.467086791060865,
+      "mask_file": "masks/acdc__b_local__car.npz",
+      "mask_sha256": "20f1eee9798786533eeecfd2a905b7511c99080346ccf1aca10634cda5f894bd",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "b_local",
+      "prompt": "building",
+      "category_id": 2,
+      "input_sha256": "479855de3854b1aaa5ff1cae17089196480ae27c9cc6738aedc8a85639bbbb9b",
+      "candidate_count": 199,
+      "display_count": 2,
+      "seconds": 3.8631540830247104,
+      "mask_file": "masks/acdc__b_local__building.npz",
+      "mask_sha256": "55e5996daefafa6b6de84c5c2f6054616cc79df23f198c5319ee40086638fc1d",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "b_local",
+      "prompt": "traffic light",
+      "category_id": 3,
+      "input_sha256": "479855de3854b1aaa5ff1cae17089196480ae27c9cc6738aedc8a85639bbbb9b",
+      "candidate_count": 46,
+      "display_count": 0,
+      "seconds": 4.1985903745517135,
+      "mask_file": "masks/acdc__b_local__traffic_light.npz",
+      "mask_sha256": "508229050f737b8d84ddc7dddecf3df14200fa030920c1bba101f4f5b348d7ff",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "b_local",
+      "prompt": "sign",
+      "category_id": 4,
+      "input_sha256": "479855de3854b1aaa5ff1cae17089196480ae27c9cc6738aedc8a85639bbbb9b",
+      "candidate_count": 194,
+      "display_count": 3,
+      "seconds": 3.665412832982838,
+      "mask_file": "masks/acdc__b_local__sign.npz",
+      "mask_sha256": "c68f992bf560dcf126de860801ca9821699e37432531f898ffc22f5382b7f5d0",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "exposure_slot",
+      "prompt": "car",
+      "category_id": 1,
+      "input_sha256": "d50e86843d68e31c4de9e33143ba2963b041a385ebed51d377cf184519d65c14",
+      "candidate_count": 191,
+      "display_count": 6,
+      "seconds": 3.9575625001452863,
+      "mask_file": "masks/acdc__exposure_slot__car.npz",
+      "mask_sha256": "b14d37ac9766e1afc91a0417ad406b99c7c86b53caf5392513a144492178e5fc",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "exposure_slot",
+      "prompt": "building",
+      "category_id": 2,
+      "input_sha256": "d50e86843d68e31c4de9e33143ba2963b041a385ebed51d377cf184519d65c14",
+      "candidate_count": 200,
+      "display_count": 2,
+      "seconds": 3.8787350421771407,
+      "mask_file": "masks/acdc__exposure_slot__building.npz",
+      "mask_sha256": "10e22fc7010d55ccc203b77133364692e654c08987d935ce44dfa1939b620e65",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "exposure_slot",
+      "prompt": "traffic light",
+      "category_id": 3,
+      "input_sha256": "d50e86843d68e31c4de9e33143ba2963b041a385ebed51d377cf184519d65c14",
+      "candidate_count": 40,
+      "display_count": 0,
+      "seconds": 3.706835334189236,
+      "mask_file": "masks/acdc__exposure_slot__traffic_light.npz",
+      "mask_sha256": "4894a64d22b5b991a91e3c3c541a38146c9998f428412da5e4d259c2b65b90a1",
+      "cached": false
+    },
+    {
+      "frame_id": "acdc",
+      "branch": "exposure_slot",
+      "prompt": "sign",
+      "category_id": 4,
+      "input_sha256": "d50e86843d68e31c4de9e33143ba2963b041a385ebed51d377cf184519d65c14",
+      "candidate_count": 192,
+      "display_count": 3,
+      "seconds": 3.692674333229661,
+      "mask_file": "masks/acdc__exposure_slot__sign.npz",
+      "mask_sha256": "b98f03ff33c5be551162e5ba654a6d106e68d927e2ed43b91e5e1007e65f6937",
+      "cached": false
+    }
+  ],
+  "figures": [
+    {
+      "frame_id": "self_collected",
+      "prompt": null,
+      "png": "figures/self_collected__all_classes.png",
+      "jpg": "figures/self_collected__all_classes.jpg",
+      "png_sha256": "b29dc6de004af7865ba78bc5ba3ac90edad34cff231b4d844f7332514fba8756",
+      "jpg_sha256": "345127e8afacb7a98902e047216d8592864bd22342c576032ac5954e4732fe64"
+    },
+    {
+      "frame_id": "self_collected",
+      "prompt": "car",
+      "png": "figures/self_collected__car.png",
+      "jpg": "figures/self_collected__car.jpg",
+      "png_sha256": "0b8588942ca6702c50983d7a0e2352744126c5ad5b5ecbe6cb4e98464a8813b6",
+      "jpg_sha256": "d78b649ba3e680f6e1cfb13a1d1553a9c2a91f96fb6d7720a3054bf5a20934fb"
+    },
+    {
+      "frame_id": "self_collected",
+      "prompt": "building",
+      "png": "figures/self_collected__building.png",
+      "jpg": "figures/self_collected__building.jpg",
+      "png_sha256": "5c3a322a4d67278dc4cc8fe40776ac12a780a46a46437b38c8e166848b334655",
+      "jpg_sha256": "6b7728cbe227641c9a388e671dc912bf67abf120b88c54b58729f12bd9fbc53b"
+    },
+    {
+      "frame_id": "self_collected",
+      "prompt": "traffic light",
+      "png": "figures/self_collected__traffic_light.png",
+      "jpg": "figures/self_collected__traffic_light.jpg",
+      "png_sha256": "92fe2194d191b08d9922ff538f09248549c162f5b2953cd65e06865f38ea20ca",
+      "jpg_sha256": "a2c32c13a5ee9b0849156155fc5579a8d5f57a92989dd8bcb881728ed84abad7"
+    },
+    {
+      "frame_id": "self_collected",
+      "prompt": "sign",
+      "png": "figures/self_collected__sign.png",
+      "jpg": "figures/self_collected__sign.jpg",
+      "png_sha256": "b81596ef06636e15a820c25f964b2a76518b16a044cd320b79792c8f55446058",
+      "jpg_sha256": "a6ed4020f78700d5ac741686175120f4be09ba96be7f3d2a044747342ce38241"
+    },
+    {
+      "frame_id": "acdc",
+      "prompt": null,
+      "png": "figures/acdc__all_classes.png",
+      "jpg": "figures/acdc__all_classes.jpg",
+      "png_sha256": "6ceff8a69dfe78069b7cdada78793b31d79cb09fc54005e0a7998c7212e0a820",
+      "jpg_sha256": "f00b8226b3c19ca7179c292f01c5ad644ef9a3cf81421f7b753420df6223c5f3"
+    },
+    {
+      "frame_id": "acdc",
+      "prompt": "car",
+      "png": "figures/acdc__car.png",
+      "jpg": "figures/acdc__car.jpg",
+      "png_sha256": "afedd919fe0ab4306495e803941b2bbe5d3d4cb51ee1080c0fc9b05d162ad1ec",
+      "jpg_sha256": "3bab6f7554555686e9a73a111502e9500ecf6d23431f3dc88749f33efadd00bc"
+    },
+    {
+      "frame_id": "acdc",
+      "prompt": "building",
+      "png": "figures/acdc__building.png",
+      "jpg": "figures/acdc__building.jpg",
+      "png_sha256": "eb45565de52def7b2c6723f1b9a3e06286484694423a0c317bee86d5a7aa2f9f",
+      "jpg_sha256": "98c2d4c42ae413de6665f3afc405cc22b83b599d907e793cfb2f74722dddc0ed"
+    },
+    {
+      "frame_id": "acdc",
+      "prompt": "traffic light",
+      "png": "figures/acdc__traffic_light.png",
+      "jpg": "figures/acdc__traffic_light.jpg",
+      "png_sha256": "35019964b52dc6d48f5466a7d5048d2b4875f103bd8977edebbbfe638548db84",
+      "jpg_sha256": "c7ad2abc2e366ff04ca54949f68c4ae94a28cccb528251ec472e0a7690a6cf29"
+    },
+    {
+      "frame_id": "acdc",
+      "prompt": "sign",
+      "png": "figures/acdc__sign.png",
+      "jpg": "figures/acdc__sign.jpg",
+      "png_sha256": "a697c8d5433f2c328df225a359ec6d73c238f2b6bce49c84d1c0b0faae412885",
+      "jpg_sha256": "161544c69fc9ff8255275af43d9ea7ea974bbf8ec7170f9dce3fa773b3705346"
+    }
+  ],
+  "sam3_prompt_calls": 32,
+  "cached_predictions_reused": 0,
+  "accuracy_metrics": null,
+  "protected_sha256": {
+    "yun_tong/configs/exposure_slot_sam_demo.json": "a43b321fe8197e802338aabfad523e4fb7ca9494f2ddb796468d5e1e8abeb09d",
+    "configs/baseline.json": "dd13998b02adf3e7cf41a26f44ff1bf6f84b878c486bf827c61c608bf947a0ca",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/self_collected__original.png": "d64a973130c8cbba3929173d83c9543474ce943676120992566ac35f116faa08",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/self_collected__a_global.png": "3cda48900ed582c2cf3587bb4930e63a11afd4d78bcf808595294823b272b2ac",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/self_collected__b_local.png": "121823f562782c44ce96bce16d4bcaac8830f08e6b1800919aad062a683cf373",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/self_collected__exposure_slot.png": "707d3b82d294407f49ed7df33e188d67553d59b2c915ace4d881a0c186f4210c",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/acdc__original.png": "b7b6fb3ec31bfb42d0ad56672caa1e21acd5eafac094ec72f56004727d0276b8",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/acdc__a_global.png": "43256f18db5577c5018c34fd669bac1a3b2ef3e913039da18f7aa52f6b531494",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/acdc__b_local.png": "479855de3854b1aaa5ff1cae17089196480ae27c9cc6738aedc8a85639bbbb9b",
+    "outputs/yun_tong/exposure_slot/20261123T042119_636109Z/images/acdc__exposure_slot.png": "d50e86843d68e31c4de9e33143ba2963b041a385ebed51d377cf184519d65c14",
+    "data/road_v1/annotations/text/batch_001/annotations.coco.json": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+    "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelTrainIds.png": "5580f82704b516a18c12ccf1275091713c1fc3a1251fbbf5565ec95e4e63f4e7",
+    "data/external/acdc/gt/night/train/GOPR0351/GOPR0351_frame_000233_gt_labelIds.png": "00d88cd15ccc4a36f55138a7a1b7c83948661010ad69ff2d638bc88d4c3f55d3"
+  },
+  "implementation_sha256": {
+    "yun_tong/slot_sam_demo.py": "bab5e09c1a3cccdfda61d5b30cd0ddb2d030f6b230e3aa7c2d6cb34e2b980225",
+    "sam3_baseline/model.py": "ee93442767a91e921f04992acbd24b54697736b1b1f39f9b02f09f517d419efa",
+    "sam3_baseline/results.py": "ffb0cd1422cf2a09ba3b6c8d559c41b674b05d9851e8be6e7f582064e8e6fe3f",
+    "evaluation/mask_ap.py": "baa191223b4e45c1612f4bc21c5a01e3b0f9a63d47dca66d81223ff0d4e75951"
+  },
+  "timing_policy": "Synchronized single prompt calls, including standard SAM processor and native-grid postprocessing; no warmup; excludes NPZ writing. No image-feature cache.",
+  "geometry_policy": "Use exact native enhancement PNGs; standard SAM processor resizing remains unchanged; masks restored to the native grid.",
+  "model": {
+    "backend": "transformers.Sam3Model",
+    "device": "mps",
+    "device_name": "mps",
+    "precision": "float32",
+    "model_provenance": {
+      "model_id": "facebook/sam3",
+      "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+      "files_sha256": {
+        "config.json": "4616385e4b21f2e5e22c875b65679185cbccfa95de42542b9166f7dc3d57160f",
+        "merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+        "model.safetensors": "6d06f0a5f84e435071fe6603e61d0b4cc7b40e0d39d487cfd4d67d8cc11cc14a",
+        "processor_config.json": "6420cf2671fa9309ea95bc0144a8b9861666d1c5f43c8db09e410dacda974fce",
+        "special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+        "tokenizer.json": "6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35",
+        "tokenizer_config.json": "39670ad98457fe8f14ca59f6bb74591e9fc850974380a63993e5b8ffc865baa2",
+        "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+      }
+    },
+    "processor": {
+      "data_format": "channels_first",
+      "do_convert_rgb": true,
+      "do_normalize": true,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "image_processor_type": "Sam3ImageProcessor",
+      "image_std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "mask_size": {
+        "height": 288,
+        "width": 288
+      },
+      "resample": 2,
+      "rescale_factor": 0.00392156862745098,
+      "size": {
+        "height": 1008,
+        "width": 1008
+      }
+    },
+    "temporal_tracking": false,
+    "extra_nms": "none",
+    "mask_postprocess_chunk_size": 16,
+    "mps_cache_policy": "release unused cache after each prompt"
+  },
+  "model_load_seconds": 24.19654812477529,
+  "verification": {
+    "status": "passed",
+    "native_grids_verified": true,
+    "protected_files_unchanged": true,
+    "raw_predictions_verified": 32,
+    "accuracy_metrics_computed": false
+  }
+}

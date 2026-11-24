@@ -2,13 +2,23 @@
 
 個人曝光程式與實驗 notebook 放在這裡。共用的 `sam3_baseline/`、`evaluation/`、資料與 LaTeX 保持在 repo 根目錄；現有 SAM 3 notebook 01–04 保留在根目錄的 `notebooks/`。
 
+## Current: Exposure-slot demo
+
+[08_exposure_slot_demo.ipynb](notebooks/08_exposure_slot_demo.ipynb) runs the official frozen **MSEC 2-level** checkpoint on one member of the released 57-image self-collected dataset (`video03_candidates__000025.png`) and the existing ACDC example (`GOPR0351_frame_000233_rgb_anon.png`). It compares **Original / A / B / Exposure-slot** at native resolution, without resizing or tiling. The notebook includes executed RGB comparisons, frozen SAM 3 inference on all four branches, GT overlays, per-prompt masks, runtime observations and provenance.
+
+Use the existing **Python (SAM 3 demos)** kernel. `RUN_INFERENCE=True` reruns enhancement; `RUN_SAM3=True` performs all 32 SAM prompt calls. Both default to `False`. `RUN_METRICS=True` (default) converts GT and scores the saved native masks on CPU; set all three switches to `False` to display saved results without model weights, raw masks or GT files. Setup and artifact details are in the [demo results README](results/exposure_slot_demo/README.md). The official checkpoint passed strict loading and CPU/MPS agreement checks on this Mac; no training or fine-tuning was performed.
+
+This two-image demonstration now includes **per-class semantic IoU and mIoU**, along with GT / Original + SAM / A + SAM / B + SAM / Exposure-slot + SAM figures and eight per-prompt inspection grids. All 57 self-collected semantic GT maps were derived using explicit foreground/ignore rules, while scores cover only the two demo inputs and four prompts. Self-collected results are provisional against the supplied polygons; independent annotation review remains pending. No instance AP or clean-target quality score is computed. Following [the evaluation plan](../evaluation/semantic_evaluation_plan.json), the next step is shared-manifest inference and pooled dataset scoring. Five-class self-collected evaluation still requires shared prompt/evaluator support for `tree`.
+
 ## Shared ACDC training pilot
 
 The five-branch ACDC experiment compares both team members' methods and now lives in [mutual/02_acdc_train_benchmark.ipynb](../mutual/02_acdc_train_benchmark.ipynb). Its shared runner, fixed selection, results and resume instructions are documented in [mutual/README.md](../mutual/README.md). The completed 20-image train pilot and its 400 predictions were preserved during relocation.
 
+The full **400-image night/train** notebook is [mutual/03_acdc_train400_benchmark.ipynb](../mutual/03_acdc_train400_benchmark.ipynb). It adds Exposure-slot as a sixth branch, reuses verified pilot predictions when compatible, and supports interruption/resume through preprocessing, SAM inference and pooled semantic scoring. The run is paused at the user's request pending Gary's AI-based branch: 2,400 prepared inputs and 1,655 prompt predictions are saved. `RUN_PIPELINE=False` now prevents further model execution. Full-dataset scoring remains incomplete.
+
 Exposure-specific implementations and individual experiments remain in this workspace; combined exposure/reflection comparisons belong in `mutual/`.
 
-## 現在先做什麼
+## Earlier five-image pilot
 
 開啟 [05_dataset_review.ipynb](notebooks/05_dataset_review.ipynb)，查看第一批五張道路候選影格及人工審核狀態。這份 notebook **只需 CPU，不載入 SAM 3 或 Exposure-slot**。
 
@@ -51,8 +61,12 @@ python -m evaluation.pilot check \
 | `notebooks/05b_prompt_sanity_check.ipynb` | 四個詞 × 五張圖片的真實 SAM 3 概念檢查；分數與疊圖不是 GT |
 | `notebooks/06_classical_exposure.ipynb` | Original／gamma-only／A／B 固定設定比較、CPU 正確性診斷與 SAM 3 推論；未計算 AP |
 | `notebooks/07_local_filter_sensitivity.ipynb` | 固定 gamma=0.85、a=2，九組濾波參數的基底與曝光診斷；CPU，無 AP |
+| `notebooks/08_exposure_slot_demo.ipynb` | Executed frozen MSEC 2-level + SAM 3 on two images; RGB, GT and predicted-mask comparisons |
+| `slot_demo.py`／`configs/exposure_slot_demo.json` | Fixed inputs, asset hashes, enhancement provenance and RGB comparisons for notebook 08 |
+| `slot_sam_demo.py`／`configs/exposure_slot_sam_demo.json` | Frozen four-class SAM 3, verified GT, raw native masks and combined/per-prompt comparisons |
+| `slot_semantic_demo.py`／`configs/exposure_slot_semantic_demo.json` | CPU scoring of saved predictions, 57-image semantic GT conversion, overlap audits and per-class IoU/mIoU |
 | `local_sensitivity.py`／`configs/local_sensitivity.json` | 07 的可重現執行器與固定探索網格 |
-| `exposure/` | 已實作 A 全域曲線與 B self-guided base/detail；Exposure-slot 尚未實作 |
+| `exposure/` | A 全域曲線、B self-guided base/detail，以及 frozen Exposure-slot adapter (`slot.py`) |
 | `configs/classical_pilot.json` | 06 的單組四分支設定；未依準確率調參 |
 | `configs/pilot.json` | 五張試標 → 20–30 張 development pilot 的規則 |
 | `configs/initial_batch.json` | 本批影格選擇與排除原因 |
@@ -60,7 +74,7 @@ python -m evaluation.pilot check \
 | `../evaluation/` | 兩人共用的資料／標註檢查與新增的 mask AP 評分器；正式評估仍待完成 |
 | `../outputs/yun_tong/` | 本機檢查圖、HTML、實驗輸出，Git 忽略 |
 
-06 與 07 已建立；07 用於 local 濾波敏感度分析。ACDC train 的五分支 semantic mIoU 實驗已移至共用的 mutual/02。Exposure-slot 的實作 notebook、自製資料完整 instance AP 與正式參數搜尋仍待完成。
+06 與 07 已建立；07 用於 local 濾波敏感度分析。ACDC train 的五分支 semantic mIoU 實驗已移至共用的 mutual/02。08 已完成 Exposure-slot 小型示範、57 張 semantic GT 衍生轉換，以及兩張示範圖的 IoU／mIoU。人工標註獨立複核、Exposure-slot 完整資料集評估與正式參數搜尋仍待完成。
 
 ## 共用環境與模型
 

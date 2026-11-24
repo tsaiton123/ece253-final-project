@@ -1,13 +1,36 @@
 {
-  "status": "classical_implemented_not_tuned; learned_method_not_implemented",
+  "status": "classical_implemented_not_tuned; learned_method_two_image_semantic_demo_executed; dataset_level_evaluation_pending",
   "initial_experiment_config": "yun_tong/configs/classical_pilot.json",
+  "evaluation_plan": "evaluation/semantic_evaluation_plan.json",
+  "primary_evaluation_metric": "pooled_per_class_semantic_IoU_and_mIoU",
   "input": "display-encoded BT.709 RGB float32, same working-frame grid",
   "output": "same height/width, RGB float32 in [0,1]",
   "classical_grid": {
-    "gamma": [0.85, 1.0, 1.15],
-    "highlight_strength": [0.0, 1.0, 2.0],
+    "gamma": [
+      0.85,
+      1.0,
+      1.15
+    ],
+    "highlight_strength": [
+      0.0,
+      1.0,
+      2.0
+    ],
     "highlight_knee": 0.75
   },
-  "local_initial": {"guided_radius": 16, "guided_regularization": 0.001, "epsilon": 0.000001},
-  "learned_method": {"name": "Exposure-slot", "weights_frozen": true, "local_compatibility": "not_yet_verified"}
+  "local_initial": {
+    "guided_radius": 16,
+    "guided_regularization": 0.001,
+    "epsilon": 1e-06
+  },
+  "learned_method": {
+    "name": "Exposure-slot",
+    "checkpoint": "MSEC_level2.pth",
+    "weights_frozen": true,
+    "local_compatibility": "verified_mps_float32_with_cpu_agreement_check",
+    "demo_config": "yun_tong/configs/exposure_slot_demo.json",
+    "demo_notebook": "yun_tong/notebooks/08_exposure_slot_demo.ipynb",
+    "sam3_evaluation": "two_image_four_class_semantic_IoU_and_mIoU_executed; dataset_level_metrics_pending",
+    "semantic_config": "yun_tong/configs/exposure_slot_semantic_demo.json"
+  }
 }

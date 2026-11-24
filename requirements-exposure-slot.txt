@@ -1,0 +1,3 @@
+# Add to the existing project inference environment; do not replace torch/numpy.
+einops==0.8.1
+scipy==1.15.3
