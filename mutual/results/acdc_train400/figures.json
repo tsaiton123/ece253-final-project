@@ -1,0 +1,10 @@
+{
+  "aggregate": "mutual/results/acdc_train400/figures/aggregate_metrics.png",
+  "examples": [
+    "mutual/results/acdc_train400/figures/GOPR0351_comparison.png",
+    "mutual/results/acdc_train400/figures/GOPR0376_comparison.png",
+    "mutual/results/acdc_train400/figures/GP010376_comparison.png",
+    "mutual/results/acdc_train400/figures/GP010397_comparison.png",
+    "mutual/results/acdc_train400/figures/GP020397_comparison.png"
+  ]
+}

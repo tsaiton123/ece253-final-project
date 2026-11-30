@@ -1,4 +1,4 @@
-"""Resumable six-branch ACDC night/train benchmark; train20 remains unchanged."""
+"""Resumable seven-branch ACDC night/train benchmark; train20 remains unchanged."""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -18,6 +18,7 @@ from mutual.acdc_benchmark import (
     project_target, merge_instances, confusion_counts, scores_from_confusion,
     verify_sources, verify_outputs, _overlay,
 )
+from gary.reflection.ai import ReflectionAI, check_assets as check_ai_assets, backend_check as ai_backend_check
 from gary.reflection.li_brown import blend, separate
 from sam3_baseline.common import environment, read_json, sha256, write_json
 from sam3_baseline.model import Sam3Segmenter, check_model_files, postprocess_chunks, validate_config
@@ -26,10 +27,15 @@ from yun_tong.exposure.slot import ExposureSlot, check_assets, select_device, ba
 
 CONFIG = 'mutual/configs/acdc_train400.json'
 PUBLIC = 'mutual/results/acdc_train400'
-BRANCHES = ('original', 'a_global', 'b_local', 'lb_half', 'lb_full', 'exposure_slot')
-TITLES = {**PILOT_TITLES, 'exposure_slot': 'Exposure-slot'}
+BRANCHES = ('original', 'a_global', 'b_local', 'lb_half', 'lb_full', 'exposure_slot', 'reflection_ai')
+TITLES = {**PILOT_TITLES, 'exposure_slot': 'Exposure-slot', 'reflection_ai': 'AI reflection: RDNet'}
+LABELS = {'original': 'Original', 'a_global': 'Exposure A', 'b_local': 'Exposure B', 'lb_half': 'Li–Brown 0.5',
+          'lb_full': 'Li–Brown 1.0', 'exposure_slot': 'Exposure-slot', 'reflection_ai': 'RDNet (AI)'}
+COLORS = {'original': '#627788', 'a_global': '#007f83', 'b_local': '#10a5a8', 'lb_half': '#b67531',
+          'lb_full': '#d09a58', 'exposure_slot': '#7853b8', 'reflection_ai': '#c0396b'}
 IMPLEMENTATIONS = ('mutual/acdc_train400.py', 'mutual/acdc_benchmark.py',
     'yun_tong/exposure/classical.py', 'yun_tong/exposure/slot.py', 'gary/reflection/li_brown.py',
+    'gary/reflection/ai.py',
     'sam3_baseline/model.py', 'sam3_baseline/common.py', 'sam3_baseline/results.py')
 
 
@@ -101,7 +107,7 @@ def freeze_selection(root):
 
 def _environment():
     info = environment()
-    for name in ('scipy', 'einops'):
+    for name in ('scipy', 'einops', 'timm'):
         info['packages'][name] = importlib.metadata.version(name)
     return info
 
@@ -163,17 +169,20 @@ def preflight(root, model_dir, device='auto'):
     settings = read_json(root / CONFIG)
     selection = freeze_selection(root)
     if settings['branches'] != list(BRANCHES):
-        raise ValueError('This experiment fixes six branches')
+        raise ValueError(f'This experiment fixes {len(BRANCHES)} branches: {list(BRANCHES)}')
     baseline = read_json(root / settings['baseline_config']); validate_config(baseline)
     check_assets(root, read_json(root / settings['slot_config']))
+    check_ai_assets(root, read_json(root / settings['ai_config']))
     model = check_model_files(Path(model_dir))
     resolved = select_device(device)
     result = {'images': 400, 'sequences': dict(Counter(f['sequence'] for f in selection['frames'])),
-        'branches': list(BRANCHES), 'prompts': baseline['prompts'], 'expected_predictions': 9600,
+        'branches': list(BRANCHES), 'prompts': baseline['prompts'],
+        'expected_predictions': 400 * len(BRANCHES) * len(NAMES),
         'device': resolved, 'free_disk_GB': shutil.disk_usage(root).free / 1e9,
         'model_provenance': model, 'environment': _environment(),
         'scope': 'Training split only. No validation or test image/GT opened.'}
-    print(f"Verified 400 RGB/GT pairs; 6 branches × 4 prompts = 9,600 predictions. Device: {resolved}")
+    print(f"Verified 400 RGB/GT pairs; {len(BRANCHES)} branches × {len(NAMES)} prompts = "
+          f"{result['expected_predictions']:,} predictions. Device: {resolved}")
     print('Sequences:', result['sequences'])
     print(f"Available disk: {result['free_disk_GB']:.1f} GB. Raw PNG/NPZ files stay in ignored outputs/.")
     return result
@@ -192,10 +201,13 @@ def prepare_run(root, model_dir, device='auto', force_new=False, smoke=False, re
             ('GOPR0351_frame_000159', 'GOPR0351_frame_000204')],
             'sampling': 'Two fixed train-only implementation checks; not train400 scores.'}
     paths = [CONFIG, settings['selection'], *IMPLEMENTATIONS,
-             *(settings[k] for k in ('baseline_config', 'exposure_config', 'reflection_config', 'slot_config'))]
+             *(settings[k] for k in ('baseline_config', 'exposure_config', 'reflection_config', 'slot_config', 'ai_config'))]
     slot = read_json(root / settings['slot_config'])
     paths += [slot['checkpoint']['relative_path']]
     paths += [slot['source']['directory'] + '/' + name for name in slot['source']['files']]
+    ai = read_json(root / settings['ai_config'])
+    paths += [ai['checkpoints']['directory'] + '/' + name for name in ai['checkpoints']['files']]
+    paths += [ai['source']['directory'] + '/' + name for name in ai['source']['files']]
     paths += [f[k] for f in selection['frames'] for k in ('rgb', 'labelTrainIds')]
     protected = {p: sha256(root / p) for p in paths}
     signature = _fingerprint({'protected': protected, 'runtime': _runtime_key(pre['environment']),
@@ -223,6 +235,7 @@ def prepare_run(root, model_dir, device='auto', force_new=False, smoke=False, re
         'settings': settings, 'config': read_json(root / settings['baseline_config']),
         'exposure_settings': read_json(root / settings['exposure_config']),
         'reflection_settings': read_json(root / settings['reflection_config']), 'slot_settings': slot,
+        'ai_settings': ai, 'ai_model': None,
         'environment': pre['environment'], 'device': pre['device'], 'sam_provenance': pre['model_provenance'],
         'protected_sha256': protected, 'branches': list(BRANCHES), 'images': [], 'pairs': [],
         'separation': [], 'model': None, 'slot_model': None, 'reuse_pilot': reuse_pilot,
@@ -324,7 +337,7 @@ def prepare_images(root, run):
     record = read_json(run / 'summary.json')
     verify_sources(root, record); verify_outputs(run, record)
     done = {(r['frame'], r['branch']) for r in record['images']}
-    model = None
+    models = {}
     try:
         record['status'] = 'preparing'; _save(run, record)
         for index, frame in enumerate(record['selection']['frames'], 1):
@@ -361,15 +374,28 @@ def prepare_images(root, run):
                     diagnostics['luma_reference_max_abs_error'] = error
                 elif branch.startswith('lb_'):
                     result = blend(rgb, background, .5 if branch == 'lb_half' else 1.)
-                else:
-                    if model is None:
+                elif branch == 'exposure_slot':
+                    if branch not in models:
                         model = ExposureSlot(root, record['device'], record['slot_settings'])
                         if record['slot_model'] is not None and record['slot_model'] != model.details:
                             raise ValueError('Exposure-slot model/backend changed')
                         record['slot_model'] = model.details
                         record['slot_backend_check'] = backend_check(root, model)
+                        models[branch] = model
                     tick = time.perf_counter()
-                    result, diagnostics = model.enhance(rgb)
+                    result, diagnostics = models[branch].enhance(rgb)
+                elif branch == 'reflection_ai':
+                    if branch not in models:
+                        model = ReflectionAI(root, record['device'], record['ai_settings'])
+                        if record['ai_model'] is not None and record['ai_model'] != model.details:
+                            raise ValueError('AI reflection model/backend changed')
+                        record['ai_model'] = model.details
+                        record['ai_backend_check'] = ai_backend_check(root, model)
+                        models[branch] = model
+                    tick = time.perf_counter()
+                    result, diagnostics = models[branch].enhance(rgb)
+                else:
+                    raise ValueError(f'Unknown branch: {branch}')
                 seconds = 0. if branch == 'original' else time.perf_counter()-tick
                 if result.shape != rgb.shape or result.dtype != np.float32 or not np.isfinite(result).all() or result.min() < 0 or result.max() > 1:
                     raise ValueError('Invalid preprocessing pixels/grid')
@@ -390,7 +416,11 @@ def prepare_images(root, run):
         record.update(status='preparation_interrupted', error_type=type(exc).__name__); _save(run, record)
         raise
     finally:
-        del model
+        # Release every enhancement model's device memory before SAM 3 is loaded.
+        for model in models.values():
+            if hasattr(model, 'release'):
+                model.release()
+        models.clear()
         _cleanup(record['device'])
 
 
@@ -580,18 +610,20 @@ def render_figures(root, run, metrics):
     record = read_json(run / 'summary.json')
     public = root / record['public_directory'] / 'figures'; public.mkdir(exist_ok=True)
     title = 'Two-image implementation check' if record['smoke'] else 'ACDC night/train: all 400 images'
-    labels = ['Original', 'Exposure A', 'Exposure B', 'Li–Brown 0.5', 'Li–Brown 1.0', 'Exposure-slot']
-    fig, axes = plt.subplots(1,2,figsize=(14,5),constrained_layout=True)
+    labels = [LABELS[b] for b in BRANCHES]
+    if [r['branch'] for r in metrics['summary']] != list(BRANCHES):
+        raise ValueError('Metric rows do not match the branch order')
+    fig, axes = plt.subplots(1,2,figsize=(15,5.5),constrained_layout=True)
     values = [r['mIoU_percent'] for r in metrics['summary']]
-    bars = axes[0].bar(labels, values, color=['#627788','#007f83','#10a5a8','#b67531','#d09a58','#7853b8'])
+    bars = axes[0].bar(labels, values, color=[COLORS[b] for b in BRANCHES])
     axes[0].bar_label(bars, fmt='%.2f', padding=3)
     axes[0].set(ylabel='Pooled mIoU (%)', ylim=(0,100),title=title)
     axes[0].tick_params(axis='x',rotation=25)
     matrix = np.array([[metrics['results'][b]['per_class'][n]['IoU'] for n in NAMES.values()] for b in BRANCHES], dtype=float)*100
     heat = axes[1].imshow(matrix,vmin=0,vmax=100,cmap='YlGnBu',aspect='auto')
     axes[1].set_xticks(range(4),['Car','Building','Traffic light','Traffic sign*']); axes[1].tick_params(axis='x',rotation=20)
-    axes[1].set_yticks(range(6),labels); axes[1].set_title('Pooled per-class IoU (%)')
-    for i in range(6):
+    axes[1].set_yticks(range(len(BRANCHES)),labels); axes[1].set_title('Pooled per-class IoU (%)')
+    for i in range(len(BRANCHES)):
         for j in range(4):
             axes[1].text(j,i,f'{matrix[i,j]:.1f}' if np.isfinite(matrix[i,j]) else 'N/A',ha='center',va='center',
                          color='white' if matrix[i,j]>60 else '#172b3a')
@@ -602,7 +634,8 @@ def render_figures(root, run, metrics):
         chosen.setdefault(frame['sequence'], frame)
     examples=[]
     for sequence,frame in chosen.items():
-        fig,axes=plt.subplots(2,4,figsize=(18,6.5))
+        panels=1+len(BRANCHES); columns=4
+        fig,axes=plt.subplots(-(-panels//columns),columns,figsize=(18,3.25*-(-panels//columns)+.6))
         axes=axes.ravel()
         with Image.open(root/frame['labelTrainIds']) as im:
             target,valid=project_target(np.asarray(im))
@@ -620,11 +653,12 @@ def render_figures(root, run, metrics):
                 score='N/A' if row['mIoU'] is None else f"{row['mIoU']*100:.2f}%"
                 label=f"{labels[i-1]} | image mIoU {score}\n({row['classes_with_union']} classes in mean)"
             axes[i].set_title(label,fontsize=10)
-        axes[7].text(.05,.65,'First train frame in sequence\nNo result-based selection\nCar: cyan | Building: gold\nTraffic light: pink | Sign: green\nSingle-image scores are diagnostic',
-                     transform=axes[7].transAxes,fontsize=11,linespacing=1.7)
+        # GT + every method fills the grid, so the legend sits below it as a caption.
+        fig.text(.5,.012,'First train frame in sequence · No result-based selection · Car: cyan | Building: gold | '
+                 'Traffic light: pink | Sign: green · Single-image scores are diagnostic',ha='center',fontsize=11)
         for ax in axes: ax.set_axis_off()
         fig.suptitle(f'{frame["id"]} | {title}',fontsize=15)
-        fig.tight_layout(rect=(0,0,1,.94))
+        fig.tight_layout(rect=(0,.04,1,.94))
         path=public/f'{sequence}_comparison.png';fig.savefig(path,dpi=120);plt.close(fig)
         examples.append(path.relative_to(root).as_posix())
     output={'aggregate':aggregate.relative_to(root).as_posix(),'examples':examples}

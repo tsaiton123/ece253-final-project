@@ -139,4 +139,32 @@ class Train400Tests(unittest.TestCase):
         self.assertIn('input_or_GT:f',cache_mismatches(r,changed))
 
 
+
+class SevenBranchTests(unittest.TestCase):
+    def test_branches_match_config_and_have_labels(self):
+        import mutual.acdc_train400 as runner
+        root=Path(__file__).resolve().parents[1]
+        self.assertEqual(read_json(root/CONFIG)['branches'], list(BRANCHES))
+        self.assertEqual(len(BRANCHES), 7)
+        self.assertEqual(BRANCHES[-1], 'reflection_ai')
+        for table in (runner.TITLES, runner.LABELS, runner.COLORS):
+            self.assertTrue(set(BRANCHES) <= set(table))
+        self.assertIn('gary/reflection/ai.py', runner.IMPLEMENTATIONS)
+
+    def test_unknown_branch_is_rejected_not_routed_to_a_model(self):
+        import mutual.acdc_train400 as runner
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); run=root/'run'; (run/'inputs').mkdir(parents=True)
+            Image.new('RGB',(4,4)).save(root/'img.png')
+            write_json(run/'summary.json', {'protected_sha256':{}, 'images':[], 'pairs':[], 'separation':[],
+                'device':'cpu', 'selection':{'count':1,'frames':[{'id':'f','rgb':'img.png'}]}})
+            original=runner.BRANCHES
+            runner.BRANCHES=('not_a_branch',)
+            try:
+                with self.assertRaisesRegex(ValueError,'Unknown branch'):
+                    runner.prepare_images(root, run)
+            finally:
+                runner.BRANCHES=original
+            self.assertEqual(read_json(run/'summary.json')['status'], 'preparation_interrupted')
+
 if __name__=='__main__': unittest.main()

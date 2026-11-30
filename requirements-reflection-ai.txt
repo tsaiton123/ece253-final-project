@@ -1,0 +1,3 @@
+# Add to the existing project inference environment; do not replace torch/numpy.
+# XReflection RDNet (gary/reflection/ai.py) imports timm.models.layers.
+timm==1.0.15

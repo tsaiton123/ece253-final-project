@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "method": "xreflection_rdnet",
+  "title": "AI reflection removal (XReflection RDNet)",
+  "seed": 253,
+  "precision": "float32",
+  "scope": "Frozen pretrained single-image reflection removal; no training or fine-tuning. GT never enters preprocessing or inference.",
+  "architecture": {
+    "name": "RDNet",
+    "paper": "Reversible Decoupling Network for Single Image Reflection Removal (arXiv:2410.08063)",
+    "original_repository": "https://github.com/lime-j/RDNet (archived; superseded by XReflection)",
+    "network_g": {
+      "channels": [
+        64,
+        128,
+        256,
+        512
+      ],
+      "layers": [
+        2,
+        2,
+        4,
+        2
+      ],
+      "num_subnet": 4,
+      "loss_col": 4,
+      "num_classes": 1000,
+      "drop_path": 0,
+      "save_memory": true,
+      "inter_supv": true,
+      "head_init_scale": null,
+      "kernel_size": 3
+    },
+    "network_g_source": "options/train_rdnet.yml"
+  },
+  "source": {
+    "repository": "https://github.com/hainuo-wang/XReflection",
+    "revision": "38512e1e9854a497122142d012fce01bfaa93b4d",
+    "license": "Not declared by the repository (GitHub license field empty); rdnet_arch.py header cites Apache-2.0 RevCol code.",
+    "directory": "data/external/xreflection/source",
+    "files": {
+      "xreflection/archs/rdnet_arch.py": {
+        "sha256": "ccba824a9a51bb2011af67de598c603d889ba8f36ab4bdb5aa7a087270a0ed38",
+        "bytes": 12422
+      },
+      "xreflection/archs/rdnet/classifier.py": {
+        "sha256": "f7b522ccfad7466635d642f074d6e6392c6c64159e01c629febfb73cbc3c453e",
+        "bytes": 5201
+      },
+      "xreflection/archs/rdnet/focalnet.py": {
+        "sha256": "8dd47a458dfa98e8c8895632d94d9ff2e248f8808bc5abb5af8f2c3c6b2d6e85",
+        "bytes": 22093
+      },
+      "xreflection/archs/rdnet/modules_sig.py": {
+        "sha256": "546252f54281fbadfe2fec4d01a5e32b22036c1d75041c6a713c3252c0c9cecd",
+        "bytes": 12769
+      },
+      "xreflection/archs/rdnet/revcol_function.py": {
+        "sha256": "c18112bbb9e528883c50c993e217eed529b8fec630128f6fddfd93fff1ca17b4",
+        "bytes": 12501
+      },
+      "xreflection/utils/registry.py": {
+        "sha256": "6b4705b017fe4589d29603592defa6bf58c70c8936666d9c82de8485b2e4d0b5",
+        "bytes": 2477
+      },
+      "options/train_rdnet.yml": {
+        "sha256": "0ddca3bf0b30d2518ef7c2a61783a936acda5f9599779bb0e25fa57f92d9c9bc",
+        "bytes": 5260
+      },
+      "README.md": {
+        "sha256": "3bd0396011c08f9fda290601b7fabbb4328448c99b76425a24dbcf85fbc7b99d",
+        "bytes": 4576
+      }
+    }
+  },
+  "checkpoints": {
+    "directory": "models/xreflection",
+    "base_url": "https://checkpoints.mingjia.li/",
+    "listed_in": "XReflection README model zoo (RDNet, PSNR 26.4849)",
+    "files": {
+      "rdnet-26.4849.ckpt": {
+        "role": "RDNet Lightning checkpoint; state_dict['net_g.*'] includes the FocalNet-L backbone ('baseball') and ConvNeXt reflection-type classifier, so the separate cls_model.pth/focal.pth initialisers are not needed",
+        "sha256": "f4f918031ebe4fe773de276442ae1e19ef5634c218d330d967dbd0fe3a19f063",
+        "bytes": 3454832243
+      }
+    },
+    "loading": "torch.load(weights_only=True, mmap=True); keep only 'net_g.' keys (drops the training-only cri_perceptual VGG); strict load_state_dict"
+  },
+  "inference": {
+    "input": "RGB float32 [0,1]; ToTensor scaling only; no mean/std normalization (matches XReflection DSRTestDataset)",
+    "padding": "Reflect-pad right/bottom to a multiple of 32, then crop output to the original grid. Official evaluation instead resizes down to a multiple of 32; padding keeps the native coordinate grid.",
+    "output": "x_img_out[-1][:, :3] (transmission/background); channels 3:6 are the reflection layer and are reported only in diagnostics",
+    "clip": "Clamp [0,1]",
+    "resize": false,
+    "weights_frozen": true
+  },
+  "backend_validation_tolerance": 0.001
+}
