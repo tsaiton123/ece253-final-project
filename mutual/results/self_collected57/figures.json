@@ -1,0 +1,11 @@
+{
+  "aggregate": "mutual/results/self_collected57/figures/aggregate_metrics.png",
+  "examples": [
+    "mutual/results/self_collected57/figures/video01_candidates_comparison.png",
+    "mutual/results/self_collected57/figures/video02_candidates_comparison.png",
+    "mutual/results/self_collected57/figures/video03_candidates_comparison.png",
+    "mutual/results/self_collected57/figures/video04_candidates_comparison.png",
+    "mutual/results/self_collected57/figures/video05_candidates_comparison.png",
+    "mutual/results/self_collected57/figures/video06_candidates_comparison.png"
+  ]
+}

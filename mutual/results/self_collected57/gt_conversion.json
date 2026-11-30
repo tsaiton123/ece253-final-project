@@ -1,0 +1,3773 @@
+{
+  "status": "converted_provisional",
+  "images": 57,
+  "rows": [
+    {
+      "frame": "video01_candidates__000017",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000017.png",
+      "sha256": "b46e0d74219b514fff132cd9306da4f2fb04d57c3d4da4f4815637ad6d127361",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 3,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 54480,
+          "valid_target_pixels": 54480,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000021",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000021.png",
+      "sha256": "3628e619cf263861b44d4bf1a2b716daa7d193fe14290ba53f2ca84d6eb9e5ee",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 5,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 129553,
+          "valid_target_pixels": 129553,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000028",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000028.png",
+      "sha256": "31ab0dbfd45bd487f81f54bfdea8fbdd91ea1d29adcaf90304be542f7434c92e",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 6,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 57218,
+          "valid_target_pixels": 57218,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000029",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000029.png",
+      "sha256": "ea0828fbf48e2d8913e350333680b788e4723fd5acbf27e7461111f3050ac1e0",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 6,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 53482,
+          "valid_target_pixels": 53482,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000045",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000045.png",
+      "sha256": "3afbf39af79b3aecba37009798aa14689b632a6fcc6a3060e77f81b7b9de41d4",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 18,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 101726,
+          "valid_target_pixels": 101726,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000046",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000046.png",
+      "sha256": "612fcff879694d163d864d3a1f2d83026273771b2d8036147c454d060cbe6259",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 20,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 113499,
+          "valid_target_pixels": 113499,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000065",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000065.png",
+      "sha256": "d3972505f6a51746c3ef043c77f86b32d6f08e440e31ff3c5931926cd2f55c39",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 4,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 80995,
+          "valid_target_pixels": 80995,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000075",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000075.png",
+      "sha256": "89f4b71b99498f74992ae49261909111e9612a1f101b1bd8442163bef2a92fd2",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 6,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 53112,
+          "valid_target_pixels": 53112,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000079",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000079.png",
+      "sha256": "d7ceeddf63554578310ce21bfad87ad59819815b845989026102ba876aa56c31",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 7,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 36696,
+          "valid_target_pixels": 36696,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000088",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000088.png",
+      "sha256": "e67cadf59d004f6814de36ea464c12ee13a731dc85ef87a39d5da51e6daea3c6",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 8,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 125631,
+          "valid_target_pixels": 125631,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000090",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000090.png",
+      "sha256": "db67ba199ae2768b43e4b34eabf7e3e90f068ab2560e0851f1b4c7f1165c6854",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 9,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 134231,
+          "valid_target_pixels": 134231,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000109",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000109.png",
+      "sha256": "c7ecd7f14566782b9bc1f2153ae80a09accb748de5d587d9b1c4ea8475a449d0",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 11,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 101682,
+          "valid_target_pixels": 101682,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000114",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000114.png",
+      "sha256": "d10847115b4279202a9896fac6d45f58ee6884f81af39790bedde75dcefe6e0e",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 5,
+        "3": 0,
+        "4": 2,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 1408,
+      "resolved_foreground_over_background_pixels": 1408,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 1408,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 133124,
+          "valid_target_pixels": 131716,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 1408
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 1408,
+          "valid_target_pixels": 1408,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000169",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000169.png",
+      "sha256": "fc51d9d38681ea5053236c081bd54f4046919d42bdf4affd3ebe630035981139",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 9131,
+          "valid_target_pixels": 9131,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000175",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000175.png",
+      "sha256": "665a64f959998645130ce981a7aa60583fac6e33554b18af2ecdcbec2e56f8d5",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 18181,
+          "valid_target_pixels": 18181,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video01_candidates__000177",
+      "scene_type": "helicopter_demo",
+      "sequence": "video01_candidates",
+      "file": "targets/video01_candidates__000177.png",
+      "sha256": "30b9388547c878fec9fb1f7ea22dcd8fa45923c37f1712d90850e7af86967a08",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 11992,
+          "valid_target_pixels": 11992,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video02_candidates__000001",
+      "scene_type": "road_windshield",
+      "sequence": "video02_candidates",
+      "file": "targets/video02_candidates__000001.png",
+      "sha256": "6d93ff23939fd757e05f113737fdfafd478c199432f7dda0066d38ffcabee317",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 4
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 97984,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 97984,
+      "ignored_pixels": 97984,
+      "valid_pixels": 823616,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 97984,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 501421,
+          "valid_target_pixels": 403437,
+          "ignored_union_pixels": 97984,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 127896,
+          "valid_target_pixels": 29912,
+          "ignored_union_pixels": 97984,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video02_candidates__000002",
+      "scene_type": "road_windshield",
+      "sequence": "video02_candidates",
+      "file": "targets/video02_candidates__000002.png",
+      "sha256": "990c6091ca9123c761020addba1ceb096ef7612ae7977776e206abe4cec53dc7",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 2,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 4
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 19090,
+      "resolved_foreground_over_background_pixels": 295,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 18795,
+      "ignored_pixels": 18795,
+      "valid_pixels": 902805,
+      "pairwise_overlap_pixels": {
+        "1:2": 149,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 146,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 18795,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 6114,
+          "valid_target_pixels": 6114,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 317628,
+          "valid_target_pixels": 298684,
+          "ignored_union_pixels": 18795,
+          "overridden_by_foreground_pixels": 149
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 56515,
+          "valid_target_pixels": 37574,
+          "ignored_union_pixels": 18795,
+          "overridden_by_foreground_pixels": 146
+        }
+      }
+    },
+    {
+      "frame": "video02_candidates__000003",
+      "scene_type": "road_windshield",
+      "sequence": "video02_candidates",
+      "file": "targets/video02_candidates__000003.png",
+      "sha256": "08548072623e1112d92f6b54d3efc5af40b55fdbb0ef02435592284e78dbd6e9",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 4,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 3
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 285,
+      "resolved_foreground_over_background_pixels": 27,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 258,
+      "ignored_pixels": 258,
+      "valid_pixels": 921342,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 27,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 258,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 7044,
+          "valid_target_pixels": 7044,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 168539,
+          "valid_target_pixels": 168281,
+          "ignored_union_pixels": 258,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 66085,
+          "valid_target_pixels": 65800,
+          "ignored_union_pixels": 258,
+          "overridden_by_foreground_pixels": 27
+        }
+      }
+    },
+    {
+      "frame": "video02_candidates__000004",
+      "scene_type": "road_windshield",
+      "sequence": "video02_candidates",
+      "file": "targets/video02_candidates__000004.png",
+      "sha256": "5d75c359883858b18bf67a44a0247708f46446bb6009677fcab6b68324d68888",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 4,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 5
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 1270,
+      "resolved_foreground_over_background_pixels": 368,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 902,
+      "ignored_pixels": 902,
+      "valid_pixels": 920698,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 368,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 902,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 8532,
+          "valid_target_pixels": 8532,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 67710,
+          "valid_target_pixels": 66808,
+          "ignored_union_pixels": 902,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 114575,
+          "valid_target_pixels": 113305,
+          "ignored_union_pixels": 902,
+          "overridden_by_foreground_pixels": 368
+        }
+      }
+    },
+    {
+      "frame": "video03_candidates__000011",
+      "scene_type": "road_windshield",
+      "sequence": "video03_candidates",
+      "file": "targets/video03_candidates__000011.png",
+      "sha256": "c5d6efdfdc92ab78181dfeed48c5ef7817b32b810bd2d7c9241bc27b4b76614e",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 5,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 7
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 1851,
+      "resolved_foreground_over_background_pixels": 378,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 1473,
+      "ignored_pixels": 1473,
+      "valid_pixels": 920127,
+      "pairwise_overlap_pixels": {
+        "1:2": 361,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 17,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 1473,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 15162,
+          "valid_target_pixels": 15162,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 11976,
+          "valid_target_pixels": 10142,
+          "ignored_union_pixels": 1473,
+          "overridden_by_foreground_pixels": 361
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 146391,
+          "valid_target_pixels": 144901,
+          "ignored_union_pixels": 1473,
+          "overridden_by_foreground_pixels": 17
+        }
+      }
+    },
+    {
+      "frame": "video03_candidates__000016",
+      "scene_type": "road_windshield",
+      "sequence": "video03_candidates",
+      "file": "targets/video03_candidates__000016.png",
+      "sha256": "00a69f3d8eea7616158c199872a01580a3c552800449964b0f6814729dc5ba92",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 4,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 2995,
+      "resolved_foreground_over_background_pixels": 956,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 2039,
+      "ignored_pixels": 2039,
+      "valid_pixels": 919561,
+      "pairwise_overlap_pixels": {
+        "1:2": 956,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 2039,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 3868,
+          "valid_target_pixels": 3868,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 28706,
+          "valid_target_pixels": 25711,
+          "ignored_union_pixels": 2039,
+          "overridden_by_foreground_pixels": 956
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 121607,
+          "valid_target_pixels": 119568,
+          "ignored_union_pixels": 2039,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video03_candidates__000025",
+      "scene_type": "road_windshield",
+      "sequence": "video03_candidates",
+      "file": "targets/video03_candidates__000025.png",
+      "sha256": "05a018e0b6bf05a5ef232bba2f19c35200bdefd4b39e45abe70e6cd45b6d31d5",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 0,
+        "2": 3,
+        "3": 6,
+        "4": 4,
+        "5": 3
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 8188,
+      "resolved_foreground_over_background_pixels": 2256,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 5932,
+      "ignored_pixels": 5932,
+      "valid_pixels": 915668,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 886,
+        "2:5": 5932,
+        "3:4": 0,
+        "3:5": 848,
+        "4:5": 522
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 113585,
+          "valid_target_pixels": 106767,
+          "ignored_union_pixels": 5932,
+          "overridden_by_foreground_pixels": 886
+        },
+        "3": {
+          "union_pixels": 1184,
+          "valid_target_pixels": 1184,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 2171,
+          "valid_target_pixels": 2171,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 104426,
+          "valid_target_pixels": 97124,
+          "ignored_union_pixels": 5932,
+          "overridden_by_foreground_pixels": 1370
+        }
+      }
+    },
+    {
+      "frame": "video03_candidates__000037",
+      "scene_type": "road_windshield",
+      "sequence": "video03_candidates",
+      "file": "targets/video03_candidates__000037.png",
+      "sha256": "3c73c638e31dae8d8eba5daeed39fe08f914766b2be21d9b587de73f6d9d646e",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 10,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 42381,
+          "valid_target_pixels": 42381,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 28386,
+          "valid_target_pixels": 28386,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video03_candidates__000047",
+      "scene_type": "road_windshield",
+      "sequence": "video03_candidates",
+      "file": "targets/video03_candidates__000047.png",
+      "sha256": "d54230a658851eec4f509b93c4640f6bfc554780da9abb3f470b12696b8a047f",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 11,
+        "2": 1,
+        "3": 5,
+        "4": 1,
+        "5": 3
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 19823,
+          "valid_target_pixels": 19823,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 27076,
+          "valid_target_pixels": 27076,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 1151,
+          "valid_target_pixels": 1151,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 452,
+          "valid_target_pixels": 452,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 32914,
+          "valid_target_pixels": 32914,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video03_candidates__000048",
+      "scene_type": "road_windshield",
+      "sequence": "video03_candidates",
+      "file": "targets/video03_candidates__000048.png",
+      "sha256": "0d1b54f6aa3ccbb7d695debde1076db6620716dbbe32eeae965738b7c4dd62d8",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 7,
+        "2": 1,
+        "3": 6,
+        "4": 5,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 40,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 40,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 40,
+      "valid_pixels": 921560,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 40,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 22545,
+          "valid_target_pixels": 22505,
+          "ignored_union_pixels": 40,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 26187,
+          "valid_target_pixels": 26187,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 1390,
+          "valid_target_pixels": 1350,
+          "ignored_union_pixels": 40,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 1576,
+          "valid_target_pixels": 1576,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video03_candidates__000053",
+      "scene_type": "road_windshield",
+      "sequence": "video03_candidates",
+      "file": "targets/video03_candidates__000053.png",
+      "sha256": "1eee3955f0b63ac8d174adddd35e36846dd00406f87abf0e919f42ad6d92d083",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 2,
+        "2": 1,
+        "3": 10,
+        "4": 7,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 2458,
+      "resolved_foreground_over_background_pixels": 2407,
+      "ignored_foreground_conflict_pixels": 51,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 51,
+      "valid_pixels": 921549,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 51,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 1437,
+        "2:4": 970,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 6673,
+          "valid_target_pixels": 6622,
+          "ignored_union_pixels": 51,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 139742,
+          "valid_target_pixels": 137335,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 2407
+        },
+        "3": {
+          "union_pixels": 3683,
+          "valid_target_pixels": 3632,
+          "ignored_union_pixels": 51,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 5132,
+          "valid_target_pixels": 5132,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 28980,
+          "valid_target_pixels": 28980,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video04_candidates__000030",
+      "scene_type": "road_windshield",
+      "sequence": "video04_candidates",
+      "file": "targets/video04_candidates__000030.png",
+      "sha256": "14c7cfbf4016e6302c0c64842b22bf3d8846057b29b45d8caf5927b4e16ca260",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 6,
+        "2": 0,
+        "3": 0,
+        "4": 3,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 3838,
+          "valid_target_pixels": 3838,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 8797,
+          "valid_target_pixels": 8797,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video04_candidates__000043",
+      "scene_type": "road_windshield",
+      "sequence": "video04_candidates",
+      "file": "targets/video04_candidates__000043.png",
+      "sha256": "206f2d25fc7ed07bb8986dab49052c41c1a93fc9f43f33e6723952800cf4edea",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 5,
+        "2": 0,
+        "3": 0,
+        "4": 6,
+        "5": 3
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 316,
+      "resolved_foreground_over_background_pixels": 282,
+      "ignored_foreground_conflict_pixels": 34,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 34,
+      "valid_pixels": 921566,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 34,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 282
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 11049,
+          "valid_target_pixels": 11015,
+          "ignored_union_pixels": 34,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 2852,
+          "valid_target_pixels": 2818,
+          "ignored_union_pixels": 34,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 23689,
+          "valid_target_pixels": 23407,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 282
+        }
+      }
+    },
+    {
+      "frame": "video04_candidates__000046",
+      "scene_type": "road_windshield",
+      "sequence": "video04_candidates",
+      "file": "targets/video04_candidates__000046.png",
+      "sha256": "b102565a7396fa0b70a036829e0d8a705d77126c43b408289c5b8e642f45b077",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 5,
+        "2": 0,
+        "3": 0,
+        "4": 4,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 12,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 12,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 12,
+      "valid_pixels": 921588,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 12,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 15589,
+          "valid_target_pixels": 15577,
+          "ignored_union_pixels": 12,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 1161,
+          "valid_target_pixels": 1149,
+          "ignored_union_pixels": 12,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 20457,
+          "valid_target_pixels": 20457,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video04_candidates__000053",
+      "scene_type": "road_windshield",
+      "sequence": "video04_candidates",
+      "file": "targets/video04_candidates__000053.png",
+      "sha256": "d9b2f0745254f88b09e287e3fb4debf9b93e1317be59c6277267d18eaad7d23e",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 5,
+        "2": 0,
+        "3": 0,
+        "4": 4,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 3,
+      "resolved_foreground_over_background_pixels": 3,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 3
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 12207,
+          "valid_target_pixels": 12207,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 1395,
+          "valid_target_pixels": 1395,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 4104,
+          "valid_target_pixels": 4101,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 3
+        }
+      }
+    },
+    {
+      "frame": "video04_candidates__000058",
+      "scene_type": "road_windshield",
+      "sequence": "video04_candidates",
+      "file": "targets/video04_candidates__000058.png",
+      "sha256": "9541b462a72a7a0e4bca5408268d6398a622695bd0216225c39f1d80d85a6bc2",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 3,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 9100,
+          "valid_target_pixels": 9100,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 69083,
+          "valid_target_pixels": 69083,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 10620,
+          "valid_target_pixels": 10620,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video04_candidates__000078",
+      "scene_type": "road_windshield",
+      "sequence": "video04_candidates",
+      "file": "targets/video04_candidates__000078.png",
+      "sha256": "18869c09878ad7b972cfba8ed52fb4fc8e7aa88477b5ff140d8404e8f1d4e6c1",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 4,
+        "2": 0,
+        "3": 0,
+        "4": 4,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 11174,
+          "valid_target_pixels": 11174,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 37580,
+          "valid_target_pixels": 37580,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 5031,
+          "valid_target_pixels": 5031,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video04_candidates__000079",
+      "scene_type": "road_windshield",
+      "sequence": "video04_candidates",
+      "file": "targets/video04_candidates__000079.png",
+      "sha256": "74c1d421dfaee1052d41be89078efcaae0911570367b7073f46bd39b197a08b2",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 3,
+        "2": 0,
+        "3": 0,
+        "4": 2,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 10629,
+          "valid_target_pixels": 10629,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 1605,
+          "valid_target_pixels": 1605,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 8941,
+          "valid_target_pixels": 8941,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video05_candidates__000003",
+      "scene_type": "road_windshield",
+      "sequence": "video05_candidates",
+      "file": "targets/video05_candidates__000003.png",
+      "sha256": "a6c02fe12f58eb0298542a9657a01f8cf3686195d6dc8730c283bff621d5536b",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 5,
+        "2": 1,
+        "3": 0,
+        "4": 6,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 1535,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 59,
+      "ignored_background_conflict_pixels": 1476,
+      "ignored_pixels": 1535,
+      "valid_pixels": 920065,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 59,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 1476,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 7250,
+          "valid_target_pixels": 7191,
+          "ignored_union_pixels": 59,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 6695,
+          "valid_target_pixels": 5219,
+          "ignored_union_pixels": 1476,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 14790,
+          "valid_target_pixels": 14731,
+          "ignored_union_pixels": 59,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 6730,
+          "valid_target_pixels": 5254,
+          "ignored_union_pixels": 1476,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video05_candidates__000004",
+      "scene_type": "road_windshield",
+      "sequence": "video05_candidates",
+      "file": "targets/video05_candidates__000004.png",
+      "sha256": "59e693ad20b7037151218474ef2edf8e9c4fa0b0cb8f0e15144aac8589554ac4",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 4,
+        "2": 0,
+        "3": 0,
+        "4": 7,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 7278,
+          "valid_target_pixels": 7278,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 39775,
+          "valid_target_pixels": 39775,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video05_candidates__000006",
+      "scene_type": "road_windshield",
+      "sequence": "video05_candidates",
+      "file": "targets/video05_candidates__000006.png",
+      "sha256": "c799e91b1b2926e2f13bc3a59b7c07b010b3d118fbe455f6fe5f06f0d300c0e8",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 8,
+        "2": 1,
+        "3": 0,
+        "4": 5,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 205,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 205,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 205,
+      "valid_pixels": 921395,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 205,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 11290,
+          "valid_target_pixels": 11085,
+          "ignored_union_pixels": 205,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 5823,
+          "valid_target_pixels": 5823,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 3407,
+          "valid_target_pixels": 3202,
+          "ignored_union_pixels": 205,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video05_candidates__000012",
+      "scene_type": "road_windshield",
+      "sequence": "video05_candidates",
+      "file": "targets/video05_candidates__000012.png",
+      "sha256": "183441d68cd0de4db87f5d68a95da56b05716822ce1a9f58b5e196bfc1b649f1",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 6,
+        "2": 0,
+        "3": 0,
+        "4": 8,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 11,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 11,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 11,
+      "valid_pixels": 921589,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 11,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 27501,
+          "valid_target_pixels": 27490,
+          "ignored_union_pixels": 11,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 35788,
+          "valid_target_pixels": 35777,
+          "ignored_union_pixels": 11,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video05_candidates__000013",
+      "scene_type": "road_windshield",
+      "sequence": "video05_candidates",
+      "file": "targets/video05_candidates__000013.png",
+      "sha256": "b95256b9091186a363a78f7bb9a0d618b653ef0e610de2a694c96582e9448cd3",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 6,
+        "2": 0,
+        "3": 0,
+        "4": 7,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 5,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 5,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 5,
+      "valid_pixels": 921595,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 5,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 26988,
+          "valid_target_pixels": 26983,
+          "ignored_union_pixels": 5,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 1414,
+          "valid_target_pixels": 1409,
+          "ignored_union_pixels": 5,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video05_candidates__000018",
+      "scene_type": "road_windshield",
+      "sequence": "video05_candidates",
+      "file": "targets/video05_candidates__000018.png",
+      "sha256": "80e2283e3eea3e1e9cb67f7108aedaa74d6a59d6fb94347bcd731dbb4e1ffc47",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 4,
+        "2": 1,
+        "3": 0,
+        "4": 7,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 157,
+      "resolved_foreground_over_background_pixels": 35,
+      "ignored_foreground_conflict_pixels": 122,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 122,
+      "valid_pixels": 921478,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 122,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 35
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 27256,
+          "valid_target_pixels": 27134,
+          "ignored_union_pixels": 122,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 5093,
+          "valid_target_pixels": 5093,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 7950,
+          "valid_target_pixels": 7828,
+          "ignored_union_pixels": 122,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 21677,
+          "valid_target_pixels": 21642,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 35
+        }
+      }
+    },
+    {
+      "frame": "video05_candidates__000029",
+      "scene_type": "road_windshield",
+      "sequence": "video05_candidates",
+      "file": "targets/video05_candidates__000029.png",
+      "sha256": "b1036e967fe18b5efc2757b9b819176be7b8d9961581180a581eac841d3908dd",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 2,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 0
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 0,
+      "resolved_foreground_over_background_pixels": 0,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 0,
+      "ignored_pixels": 0,
+      "valid_pixels": 921600,
+      "pairwise_overlap_pixels": {
+        "1:2": 0,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 0,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 0,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 13140,
+          "valid_target_pixels": 13140,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 6219,
+          "valid_target_pixels": 6219,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 14283,
+          "valid_target_pixels": 14283,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000000",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000000.png",
+      "sha256": "5524b39514f91ddde111917257bda01c056ddf94a68aa1343202519771b67239",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 19466,
+      "resolved_foreground_over_background_pixels": 10965,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 8501,
+      "ignored_pixels": 8501,
+      "valid_pixels": 913099,
+      "pairwise_overlap_pixels": {
+        "1:2": 770,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 27,
+        "2:3": 0,
+        "2:4": 10168,
+        "2:5": 8501,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 112704,
+          "valid_target_pixels": 112704,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 83631,
+          "valid_target_pixels": 64192,
+          "ignored_union_pixels": 8501,
+          "overridden_by_foreground_pixels": 10938
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 11319,
+          "valid_target_pixels": 11319,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 73770,
+          "valid_target_pixels": 65242,
+          "ignored_union_pixels": 8501,
+          "overridden_by_foreground_pixels": 27
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000001",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000001.png",
+      "sha256": "108534ecb1ed552c7550fb290c7b9e3255be7b9c4dedc366d7c4d99846f6d628",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 17380,
+      "resolved_foreground_over_background_pixels": 9899,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 7481,
+      "ignored_pixels": 7481,
+      "valid_pixels": 914119,
+      "pairwise_overlap_pixels": {
+        "1:2": 1698,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 18,
+        "2:3": 0,
+        "2:4": 8194,
+        "2:5": 7492,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 115732,
+          "valid_target_pixels": 115732,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 76073,
+          "valid_target_pixels": 58700,
+          "ignored_union_pixels": 7481,
+          "overridden_by_foreground_pixels": 9892
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 10169,
+          "valid_target_pixels": 10169,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 55365,
+          "valid_target_pixels": 47866,
+          "ignored_union_pixels": 7481,
+          "overridden_by_foreground_pixels": 18
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000002",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000002.png",
+      "sha256": "7f4adf51229f4c9abc6fc4e9a2dbd376c6c666bf1ef88f4648d2cce56b3921fe",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 18168,
+      "resolved_foreground_over_background_pixels": 10487,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 7681,
+      "ignored_pixels": 7681,
+      "valid_pixels": 913919,
+      "pairwise_overlap_pixels": {
+        "1:2": 1579,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 87,
+        "2:3": 0,
+        "2:4": 8821,
+        "2:5": 7681,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 119500,
+          "valid_target_pixels": 119500,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 77938,
+          "valid_target_pixels": 59857,
+          "ignored_union_pixels": 7681,
+          "overridden_by_foreground_pixels": 10400
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 8924,
+          "valid_target_pixels": 8924,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 42951,
+          "valid_target_pixels": 35183,
+          "ignored_union_pixels": 7681,
+          "overridden_by_foreground_pixels": 87
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000003",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000003.png",
+      "sha256": "7d1993494000d75ea29be388663a04efa9d0bad87ddae155c90e30c8a3aedcd4",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 15961,
+      "resolved_foreground_over_background_pixels": 9271,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 6690,
+      "ignored_pixels": 6690,
+      "valid_pixels": 914910,
+      "pairwise_overlap_pixels": {
+        "1:2": 672,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 116,
+        "2:3": 0,
+        "2:4": 8483,
+        "2:5": 6690,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 124406,
+          "valid_target_pixels": 124406,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 74135,
+          "valid_target_pixels": 58290,
+          "ignored_union_pixels": 6690,
+          "overridden_by_foreground_pixels": 9155
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 9048,
+          "valid_target_pixels": 9048,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 50091,
+          "valid_target_pixels": 43285,
+          "ignored_union_pixels": 6690,
+          "overridden_by_foreground_pixels": 116
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000004",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000004.png",
+      "sha256": "01a2bb5ea98fe687a1746a5280397f9f59c80574479b1b2941d5ea4fc6200bd3",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 20419,
+      "resolved_foreground_over_background_pixels": 13705,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 6714,
+      "ignored_pixels": 6714,
+      "valid_pixels": 914886,
+      "pairwise_overlap_pixels": {
+        "1:2": 4066,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 288,
+        "2:3": 0,
+        "2:4": 9556,
+        "2:5": 6919,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 118757,
+          "valid_target_pixels": 118757,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 78937,
+          "valid_target_pixels": 58601,
+          "ignored_union_pixels": 6714,
+          "overridden_by_foreground_pixels": 13622
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 10754,
+          "valid_target_pixels": 10754,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 42358,
+          "valid_target_pixels": 35356,
+          "ignored_union_pixels": 6714,
+          "overridden_by_foreground_pixels": 288
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000005",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000005.png",
+      "sha256": "f6225cf03a9b78401874dee81558f627f7613f3d3f92bb57fa33b6552487f7c6",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 13582,
+      "resolved_foreground_over_background_pixels": 13566,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 16,
+      "ignored_pixels": 16,
+      "valid_pixels": 921584,
+      "pairwise_overlap_pixels": {
+        "1:2": 2245,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 398,
+        "2:3": 0,
+        "2:4": 10923,
+        "2:5": 16,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 117781,
+          "valid_target_pixels": 117781,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 65678,
+          "valid_target_pixels": 52494,
+          "ignored_union_pixels": 16,
+          "overridden_by_foreground_pixels": 13168
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 12582,
+          "valid_target_pixels": 12582,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 5842,
+          "valid_target_pixels": 5428,
+          "ignored_union_pixels": 16,
+          "overridden_by_foreground_pixels": 398
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000007",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000007.png",
+      "sha256": "a50c410333bcc7f7362affb31d8949ca1337e7ddaf77443380fb7311ee3a62cb",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 15028,
+      "resolved_foreground_over_background_pixels": 12564,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 2464,
+      "ignored_pixels": 2464,
+      "valid_pixels": 919136,
+      "pairwise_overlap_pixels": {
+        "1:2": 2943,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 2187,
+        "2:3": 0,
+        "2:4": 7864,
+        "2:5": 2894,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 125997,
+          "valid_target_pixels": 125997,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 70411,
+          "valid_target_pixels": 57140,
+          "ignored_union_pixels": 2464,
+          "overridden_by_foreground_pixels": 10807
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 20016,
+          "valid_target_pixels": 20016,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 15524,
+          "valid_target_pixels": 10873,
+          "ignored_union_pixels": 2464,
+          "overridden_by_foreground_pixels": 2187
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000008",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000008.png",
+      "sha256": "d5fa3860f49fa64b5bff8ff6f085ad04a8f17434feab0b0ed54157625a8843a6",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 11547,
+      "resolved_foreground_over_background_pixels": 7885,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 3662,
+      "ignored_pixels": 3662,
+      "valid_pixels": 917938,
+      "pairwise_overlap_pixels": {
+        "1:2": 2860,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 228,
+        "2:3": 0,
+        "2:4": 4934,
+        "2:5": 3799,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 135401,
+          "valid_target_pixels": 135401,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 66269,
+          "valid_target_pixels": 54813,
+          "ignored_union_pixels": 3662,
+          "overridden_by_foreground_pixels": 7794
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 19019,
+          "valid_target_pixels": 19019,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 18528,
+          "valid_target_pixels": 14638,
+          "ignored_union_pixels": 3662,
+          "overridden_by_foreground_pixels": 228
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000009",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000009.png",
+      "sha256": "3549ca8ad0a7a595eb983809138263490da0122d2276de270b0da3aedb9cbb33",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 2
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 19621,
+      "resolved_foreground_over_background_pixels": 16636,
+      "ignored_foreground_conflict_pixels": 100,
+      "ignored_background_conflict_pixels": 2885,
+      "ignored_pixels": 2985,
+      "valid_pixels": 918615,
+      "pairwise_overlap_pixels": {
+        "1:2": 3268,
+        "1:3": 0,
+        "1:4": 100,
+        "1:5": 5,
+        "2:3": 0,
+        "2:4": 13380,
+        "2:5": 2890,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 113963,
+          "valid_target_pixels": 113863,
+          "ignored_union_pixels": 100,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 87119,
+          "valid_target_pixels": 67592,
+          "ignored_union_pixels": 2891,
+          "overridden_by_foreground_pixels": 16636
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 15366,
+          "valid_target_pixels": 15266,
+          "ignored_union_pixels": 100,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 10351,
+          "valid_target_pixels": 7461,
+          "ignored_union_pixels": 2885,
+          "overridden_by_foreground_pixels": 5
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000010",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000010.png",
+      "sha256": "6159b92baa0b2566b0732e026d22e32fcbfa061f4b9a4f4cf775933de4a29e88",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 3,
+        "2": 1,
+        "3": 0,
+        "4": 2,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 12478,
+      "resolved_foreground_over_background_pixels": 8721,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 3757,
+      "ignored_pixels": 3757,
+      "valid_pixels": 917843,
+      "pairwise_overlap_pixels": {
+        "1:2": 1608,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 38,
+        "2:3": 0,
+        "2:4": 7113,
+        "2:5": 3795,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 78913,
+          "valid_target_pixels": 78913,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 95198,
+          "valid_target_pixels": 82720,
+          "ignored_union_pixels": 3757,
+          "overridden_by_foreground_pixels": 8721
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 7114,
+          "valid_target_pixels": 7114,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 3795,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 3757,
+          "overridden_by_foreground_pixels": 38
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000011",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000011.png",
+      "sha256": "714cf8e6ab3f7d06d40fe0a0f1513e91ce67cfa1e6581173167f85d23a86006f",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 4,
+        "2": 1,
+        "3": 0,
+        "4": 3,
+        "5": 1
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 18252,
+      "resolved_foreground_over_background_pixels": 11849,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 6403,
+      "ignored_pixels": 6403,
+      "valid_pixels": 915197,
+      "pairwise_overlap_pixels": {
+        "1:2": 3633,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 2,
+        "2:3": 0,
+        "2:4": 8214,
+        "2:5": 6403,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 77903,
+          "valid_target_pixels": 77903,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 95440,
+          "valid_target_pixels": 77190,
+          "ignored_union_pixels": 6403,
+          "overridden_by_foreground_pixels": 11847
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 8214,
+          "valid_target_pixels": 8214,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 7978,
+          "valid_target_pixels": 1573,
+          "ignored_union_pixels": 6403,
+          "overridden_by_foreground_pixels": 2
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000012",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000012.png",
+      "sha256": "ffc116a336b55b41a52206d5344da308c0bbce1757de3dc9018327629e669966",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 4,
+        "2": 1,
+        "3": 0,
+        "4": 4,
+        "5": 3
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 21548,
+      "resolved_foreground_over_background_pixels": 10892,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 10656,
+      "ignored_pixels": 10656,
+      "valid_pixels": 910944,
+      "pairwise_overlap_pixels": {
+        "1:2": 1038,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 36,
+        "2:3": 0,
+        "2:4": 9818,
+        "2:5": 10743,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 87
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 79464,
+          "valid_target_pixels": 79464,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 89911,
+          "valid_target_pixels": 68399,
+          "ignored_union_pixels": 10656,
+          "overridden_by_foreground_pixels": 10856
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 9818,
+          "valid_target_pixels": 9818,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 13382,
+          "valid_target_pixels": 2603,
+          "ignored_union_pixels": 10656,
+          "overridden_by_foreground_pixels": 123
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000013",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000013.png",
+      "sha256": "1237ad4dd37dd8f313aa7d4dd1f14c2c9e37f85aae20fc12fff508aeecc10c45",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 3,
+        "2": 1,
+        "3": 0,
+        "4": 4,
+        "5": 4
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 25504,
+      "resolved_foreground_over_background_pixels": 12688,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 12816,
+      "ignored_pixels": 12816,
+      "valid_pixels": 908784,
+      "pairwise_overlap_pixels": {
+        "1:2": 2761,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 113,
+        "2:3": 0,
+        "2:4": 9888,
+        "2:5": 13177,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 287
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 74861,
+          "valid_target_pixels": 74861,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 89797,
+          "valid_target_pixels": 64332,
+          "ignored_union_pixels": 12816,
+          "overridden_by_foreground_pixels": 12649
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 9888,
+          "valid_target_pixels": 9888,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 16058,
+          "valid_target_pixels": 2842,
+          "ignored_union_pixels": 12816,
+          "overridden_by_foreground_pixels": 400
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000015",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000015.png",
+      "sha256": "5bfd961e2f8c52a1487b4f890ec289c021c0f73a218e662bc1d4b88298c6f4bb",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 2,
+        "2": 1,
+        "3": 0,
+        "4": 4,
+        "5": 4
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 25826,
+      "resolved_foreground_over_background_pixels": 13716,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 12110,
+      "ignored_pixels": 12110,
+      "valid_pixels": 909490,
+      "pairwise_overlap_pixels": {
+        "1:2": 5535,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 334,
+        "2:3": 0,
+        "2:4": 8056,
+        "2:5": 12580,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 261
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 103809,
+          "valid_target_pixels": 103809,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 73752,
+          "valid_target_pixels": 48051,
+          "ignored_union_pixels": 12110,
+          "overridden_by_foreground_pixels": 13591
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 8056,
+          "valid_target_pixels": 8056,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 26315,
+          "valid_target_pixels": 13610,
+          "ignored_union_pixels": 12110,
+          "overridden_by_foreground_pixels": 595
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000021",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000021.png",
+      "sha256": "ba80825ff0c81565dd53967fd3535dbe1ff4dda046cccc47eb28f77e0c6d864b",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 2,
+        "2": 1,
+        "3": 0,
+        "4": 1,
+        "5": 4
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 18862,
+      "resolved_foreground_over_background_pixels": 1994,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 16868,
+      "ignored_pixels": 16868,
+      "valid_pixels": 904732,
+      "pairwise_overlap_pixels": {
+        "1:2": 989,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 125,
+        "2:3": 0,
+        "2:4": 973,
+        "2:5": 16961,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 42179,
+          "valid_target_pixels": 42179,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 35373,
+          "valid_target_pixels": 16543,
+          "ignored_union_pixels": 16868,
+          "overridden_by_foreground_pixels": 1962
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 1021,
+          "valid_target_pixels": 1021,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 53189,
+          "valid_target_pixels": 36196,
+          "ignored_union_pixels": 16868,
+          "overridden_by_foreground_pixels": 125
+        }
+      }
+    },
+    {
+      "frame": "video06_candidates__000023",
+      "scene_type": "road_windshield",
+      "sequence": "video06_candidates",
+      "file": "targets/video06_candidates__000023.png",
+      "sha256": "932e628b97902e255ede6b54957436e557939e261b46f8b130659e9a7a8db8b6",
+      "review_status": "pending",
+      "instances_per_class": {
+        "1": 3,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 5
+      },
+      "total_pixels": 921600,
+      "raw_cross_class_overlap_pixels": 26069,
+      "resolved_foreground_over_background_pixels": 2059,
+      "ignored_foreground_conflict_pixels": 0,
+      "ignored_background_conflict_pixels": 24010,
+      "ignored_pixels": 24010,
+      "valid_pixels": 897590,
+      "pairwise_overlap_pixels": {
+        "1:2": 2059,
+        "1:3": 0,
+        "1:4": 0,
+        "1:5": 47,
+        "2:3": 0,
+        "2:4": 0,
+        "2:5": 24057,
+        "3:4": 0,
+        "3:5": 0,
+        "4:5": 0
+      },
+      "per_class": {
+        "1": {
+          "union_pixels": 27563,
+          "valid_target_pixels": 27563,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "2": {
+          "union_pixels": 48087,
+          "valid_target_pixels": 22018,
+          "ignored_union_pixels": 24010,
+          "overridden_by_foreground_pixels": 2059
+        },
+        "3": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "4": {
+          "union_pixels": 0,
+          "valid_target_pixels": 0,
+          "ignored_union_pixels": 0,
+          "overridden_by_foreground_pixels": 0
+        },
+        "5": {
+          "union_pixels": 25761,
+          "valid_target_pixels": 1704,
+          "ignored_union_pixels": 24010,
+          "overridden_by_foreground_pixels": 47
+        }
+      }
+    }
+  ],
+  "annotation_sha256": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+  "policy": "Same-class polygons unioned. Unique car/traffic-light/sign foreground overrides building/tree. Multiple foreground categories or unresolved building/tree overlap are ignore=255; annotation order never resolves conflict.",
+  "model_predictions_used": false,
+  "annotations_or_review_modified": false,
+  "human_review_status": "Tree completeness confirmed by user; independent full semantic review is not recorded."
+}
