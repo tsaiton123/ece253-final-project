@@ -1,0 +1,21 @@
+{
+  "model_id": "facebook/sam3",
+  "model_revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+  "prompts": [
+    "car",
+    "building",
+    "traffic light",
+    "sign",
+    "tree"
+  ],
+  "candidate_threshold": 0.01,
+  "mask_threshold": 0.5,
+  "display_threshold": 0.5,
+  "extra_nms": "none",
+  "precision": "float32",
+  "attention": "eager",
+  "mask_postprocess_chunk_size": 16,
+  "seed": 253,
+  "warmup_frames": 1,
+  "label_schema": "road_car_building_traffic_light_sign_tree_v4"
+}

@@ -177,8 +177,12 @@ different annotation versions must not be combined in one comparison table.
 ## 6. Gary's AI method and shared benchmark handoff
 
 The shared entry point is [03_acdc_train400_benchmark.ipynb](03_acdc_train400_benchmark.ipynb).
-The six-branch run is **paused**, awaiting Gary's learned reflection method.
-`RUN_PIPELINE=False` is intentional. This handoff does not restart Yun-Tong's job.
+**Update (2026-11-30):** Gary integrated XReflection RDNet and completed the fresh
+seven-branch ACDC train400 run (11,200 predictions). Results are in
+`mutual/results/acdc_train400/`; see Issue #2. The section below records the
+original integration handoff and partial-run evidence. The next runnable task is
+[self-collected57, section 7](#7-run-the-self-collected57-five-class-benchmark).
+`RUN_PIPELINE=False` remains the shared default.
 
 ### What is available now
 
@@ -322,3 +326,112 @@ full jobs on both machines. Return compact CSV/JSON/figures and code via Git,
 and raw prediction artifacts via Drive. Report the full400 training result only
 after exact seven-branch coverage; evaluate the held-aside night/val set only
 after methods/settings are fixed.
+
+
+## 7. Run the self-collected57 five-class benchmark
+
+**Owner: Gary. Implementation ready; real model execution pending.** Use
+[04_self_collected57_benchmark.ipynb](04_self_collected57_benchmark.ipynb).
+The runner is [self_collected57.py](self_collected57.py); its experiment and SAM
+task configs are in `mutual/configs/self_collected57*.json`. The existing ACDC
+runner, four-class baseline and completed train400 result files are unchanged.
+
+### Inputs and environment
+
+Use the same CUDA environment/checkpoints that completed Gary's train400 run.
+From the repository root:
+
+```bash
+git pull --ff-only
+source .venv/bin/activate
+uv pip install --python .venv/bin/python --no-deps -r requirements-exposure-slot.txt -r requirements-reflection-ai.txt
+python scripts/setup_exposure_slot.py
+python scripts/setup_reflection_ai.py
+export SAM3_DEVICE=cuda
+export SAM3_MODEL_DIR="$PWD/models/sam3"
+jupyter lab mutual/04_self_collected57_benchmark.ipynb
+```
+
+Use the actual environment activation and model directory if they differ. Setup
+scripts verify/reuse existing assets; a missing RDNet checkpoint is a large
+separate download. No model or dataset download occurs inside this notebook.
+
+Download the unchanged [self_collected57_v1.zip](https://drive.google.com/file/d/1kWxLyeO0ofshBCZj-BhNFgM9hCiT9Etl/view)
+from Issue #1 and extract so these paths exist:
+
+```text
+data/external/self_collected57_v1/dataset.json
+data/external/self_collected57_v1/annotations.coco.json
+data/external/self_collected57_v1/images/*.png
+```
+
+The ZIP SHA-256 is in
+[`self_collected57_v1.release.json`](../data/road_v1/releases/self_collected57_v1.release.json).
+The notebook pins the package's checksums file, verifies all contents, annotation
+and membership hashes, then checks native dimensions and scene assignments.
+Keep the package immutable; generated GT and predictions go outside it. The
+excluded `video02_candidates__000000.png` is still excluded.
+
+### Smoke, replay, then full57
+
+1. Run the notebook with its default `RUN_PIPELINE=False`. It verifies the real
+   57 images / 524 polygons and derives five-class GT on CPU, with no model calls.
+2. Set `RUN_PIPELINE=True`, `SMOKE_TEST=True`, `FORCE_NEW_RUN=False`, then Run All.
+   This uses the first filename-sorted road image and helicopter image:
+   **14 prepared inputs / 70 predictions**, including 14 tree queries.
+3. Run All again unchanged. Completed inputs and prompt predictions must be
+   reused within that same run, with **zero new SAM calls**. Inspect both example
+   figures, the tree masks, overlap-ignore audit and separate group tables.
+4. Set only `SMOKE_TEST=False`, keeping `RUN_PIPELINE=True`, and Run All for
+   **57 × 7 = 399 inputs; 57 × 7 × 5 = 1,995 predictions**, including 399 tree
+   queries. Smoke and full outputs are separate; the full run starts fresh.
+5. If interrupted, rerun unchanged with `FORCE_NEW_RUN=False`. Resume verifies
+   input/GT/mask hashes, code, settings, model/processor, packages and device.
+   Preserve an old run if anything changes and use a new versioned run; never
+   rewrite signatures. No ACDC or old four-prompt prediction cache is imported.
+
+The real GPU smoke, backend checks and full inference remain Gary's execution
+tasks. Local automated checks use explicitly synthetic model outputs; they are
+not experimental accuracy measurements. The shared notebook remains disabled
+until the run owner enables it.
+
+### Scores and interpretation
+
+Every method uses **car, building, traffic light, sign, tree**, with the same
+frozen SAM checkpoint, FP32/eager, candidate floor 0.01, accepted score 0.50,
+mask threshold 0.50 and no added NMS. The separate task configuration adds tree;
+it does not change the historical four-class baseline.
+
+- Primary tables: **road_windshield / development (41)** and
+  **helicopter_demo / demo (16)**, each pooled independently. The all57 combined
+  table is supplementary; also report per-clip results for the six videos.
+- Union same-class GT polygons. Unique foreground car/traffic-light/sign wins
+  over building/tree. Other cross-class GT conflicts become ignore=255.
+  Unannotated valid pixels stay other/background. No prediction enters GT conversion.
+- Merge accepted instance masks by highest confidence at cross-class overlaps;
+  later equal scores win in fixed five-prompt/saved-instance order. Compute
+  per-class TP/(TP+FP+FN) after summing confusion counts, then target-class mIoU.
+  Zero union is N/A; false positives on absent classes give IoU 0. Do not average
+  image-level mIoUs or use instance counts as accuracy.
+- Scores use the literal supplied polygon coverage, including visible-region
+  traffic-light polygons. Independent annotation review remains pending. These
+  previously inspected development/demo images are not a newly held-out test.
+- ACDC val stays a separate four-class evaluation; vegetation is not tree. Fix
+  the method settings before that final run.
+
+### Return artifacts and completion
+
+Full exports go to `mutual/results/self_collected57/`:
+`summary.csv`, `per_class.csv`, `per_image.csv`, `ground_truth_support.csv`,
+`metrics.json`, `selection.json`, `gt_conversion.json`, `provenance.json`,
+`figures.json`, and aggregate / first-frame-per-clip comparison figures.
+The full export requires exact coverage, including tree for every frame/method.
+Smoke exports remain under ignored `outputs/mutual/self_collected57_smoke/`.
+
+Commit compact results and figures, and reply to the assigned issue with smoke
+and replay outcomes, full coverage, road/demo mIoU and per-class changes versus
+Original. Share the complete versioned raw run (`summary.json`, inputs, masks,
+GT maps, semantic maps/receipts, progress log and metrics) through Drive with a
+checksum manifest. Do not commit raw NPZs, checkpoints, datasets or
+`latest_run.json`. Preserve Gary's completed ACDC run and Yun-Tong's interrupted
+run. The new entry point does not launch either of those jobs.

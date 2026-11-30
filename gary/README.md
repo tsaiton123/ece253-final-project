@@ -30,5 +30,13 @@ four prompts; tree belongs to the separate self-collected five-class evaluation.
 | `notebooks/01_li_brown_reflection.ipynb` | CPU 部分已執行；SAM 3 區段待在有權重的機器上執行 |
 | `reflection/ai.py` | `ReflectionAI`：XReflection RDNet（commit `38512e1e`，`rdnet-26.4849.ckpt`），凍結推論；reflect-pad 到 32 的倍數後裁回原尺寸，不縮放 |
 | `configs/reflection_ai.json` | 原始碼檔案與 checkpoint 的 SHA-256；先跑 `python scripts/setup_reflection_ai.py`（另需 `requirements-reflection-ai.txt`） |
-| 七分支整合 | 尚未接入 `mutual/acdc_train400.py` |
+| 七分支整合 | 已接入 `mutual/acdc_train400.py`，train400 已完成 |
 | `../tests/test_li_brown*.py`、`../tests/authors_reference.py` | 軟體測試；合成 fixtures 不是研究資料或成績 |
+
+## Next execution: self-collected57
+
+Run [`mutual/04_self_collected57_benchmark.ipynb`](../mutual/04_self_collected57_benchmark.ipynb)
+following [section 7 of the shared guide](../mutual/DATA_SHARING_PIPELINE.md#7-run-the-self-collected57-five-class-benchmark).
+The five prompts include tree. First verify the 70-prediction smoke run and
+zero-new-call replay, then run all 1,995 predictions. Keep road41 and helicopter16
+scores separate and upload raw run artifacts through Drive. Real execution is pending.

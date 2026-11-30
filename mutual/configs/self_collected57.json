@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "experiment": "self_collected57_seven_methods_five_classes",
+  "dataset_directory": "data/external/self_collected57_v1",
+  "release_checksums_sha256": "83c0aa50ef0ebada52543d38c8769ee1eca3adb9eee3bee242f82f246b2a37e6",
+  "release_receipt": "data/road_v1/releases/self_collected57_v1.release.json",
+  "active_manifest": "data/road_v1/active_dataset.json",
+  "expected_images": 57,
+  "branches": [
+    "original",
+    "a_global",
+    "b_local",
+    "lb_half",
+    "lb_full",
+    "exposure_slot",
+    "reflection_ai"
+  ],
+  "baseline_config": "configs/baseline.json",
+  "task_config": "mutual/configs/self_collected57_sam.json",
+  "exposure_config": "yun_tong/configs/classical_pilot.json",
+  "reflection_config": "gary/configs/li_brown_pilot.json",
+  "slot_config": "yun_tong/configs/exposure_slot_demo.json",
+  "ai_config": "gary/configs/reflection_ai.json",
+  "foreground_classes": [
+    1,
+    3,
+    4
+  ],
+  "background_classes": [
+    2,
+    5
+  ],
+  "gt_overlap_policy": "Same-class polygons unioned. Unique car/traffic-light/sign foreground overrides building/tree. Multiple foreground categories or unresolved building/tree overlap are ignore=255; annotation order never resolves conflict.",
+  "prediction_overlap_policy": "Highest accepted instance confidence per pixel; later equal-score instance wins in fixed car/building/traffic light/sign/tree order.",
+  "aggregation": "Pool confusion counts within road_windshield (41), helicopter_demo (16), and supplementary all57 separately; exclude other/background from the target-class mean. Also report per-clip scores.",
+  "zero_union": "N/A excluded from mean; absent GT with false-positive predictions has IoU=0.",
+  "reference_scope": "Literal supplied polygon coverage, including small visible-region traffic-light polygons. Independent semantic review remains pending; provisional scores.",
+  "scope": "Road development and helicopter demonstration benchmark; not a newly held-out test. No training/tuning, no ACDC data or four-prompt cache import.",
+  "qualitative_selection": "First filename-sorted frame per clip; no score-based selection.",
+  "cache_policy": "Resume only within an identical run signature, model, device, environment, code, data and task. Smoke and full results use separate namespaces; no cross-run imports."
+}

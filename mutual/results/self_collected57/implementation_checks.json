@@ -1,0 +1,70 @@
+{
+  "status": "implementation_checked; real_GPU_smoke_and_full57_inference_pending_Gary",
+  "date_local": "2026-11-30",
+  "timezone": "America/Los_Angeles",
+  "notebook": "mutual/04_self_collected57_benchmark.ipynb",
+  "runner": "mutual/self_collected57.py",
+  "default_run_pipeline": false,
+  "default_smoke_test": true,
+  "full_protocol": {
+    "images": 57,
+    "methods": 7,
+    "prompts": 5,
+    "inputs": 399,
+    "predictions": 1995,
+    "tree_predictions": 399
+  },
+  "smoke_protocol": {
+    "images": 2,
+    "inputs": 14,
+    "predictions": 70,
+    "tree_predictions": 14
+  },
+  "real_release_validation": {
+    "images_verified": 57,
+    "annotations": 524,
+    "groups": {
+      "road_windshield": 41,
+      "helicopter_demo": 16
+    },
+    "release_checksums_sha256": "83c0aa50ef0ebada52543d38c8769ee1eca3adb9eee3bee242f82f246b2a37e6",
+    "all_57_derived_GT_hashes_match_previous_conversion": true,
+    "ignored_overlap_pixels": 262212,
+    "annotations_or_review_modified": false
+  },
+  "unit_tests": {
+    "total": 135,
+    "passed": 134,
+    "skipped": 1,
+    "self_collected_tests_passed": 10,
+    "skip_reason": "Pinned XReflection source import test skipped because the external source is not installed on this machine."
+  },
+  "default_notebook_execution": {
+    "code_cells_executed": 9,
+    "errors": 0,
+    "real_model_calls": 0,
+    "archive": "outputs/mutual/self_collected57_data_check/default_notebook.ipynb"
+  },
+  "synthetic_pipeline_checks": [
+    "All seven methods and five SAM prompts, including tree",
+    "Native-grid preprocessing and model release",
+    "Missing tree, duplicate predictions and mismatched prompts rejected",
+    "Partial scoring cannot export complete results",
+    "Interrupted inference resumes without repeating completed prompts",
+    "Zero-new-call completed-run replay",
+    "Input/GT/prediction corruption rejected",
+    "Confusion counts recomputed from saved semantic pixels",
+    "Road/demo pooled counts separated and sum to supplementary all57"
+  ],
+  "figure_check": "Synthetic aggregate and GT + seven-method comparison layouts rendered and visually reviewed; synthetic scores are not published as experimental results.",
+  "repository_artifact_checks": "passed",
+  "unchanged_reference": "Gary commit 09ddb7a: ACDC runner/scorer, global baseline, SAM loader and train400/partial result files remain byte-identical.",
+  "real_model_execution": "Not performed. Gary must run actual GPU smoke, replay and full57; no full57 accuracy is claimed.",
+  "source_sha256": {
+    "mutual/self_collected57.py": "5526cbdc4b6e9029ec24bfadbb1dcd6878d58b5ec925478e2ab1d43122bd30c6",
+    "mutual/04_self_collected57_benchmark.ipynb": "f3b78f5c1da6867ba6d193e7ad7af85a6a694864ac296d32ae6bfe97200dddd6",
+    "mutual/configs/self_collected57.json": "73b0f814757c43ee7b7f09c59d4f3b545e0bf449bcc910873fe32c5f2229893a",
+    "mutual/configs/self_collected57_sam.json": "0b141759203b76d79865dc4e28c2794adf2e2ee3fa88b3ba634afbff638b5bc4",
+    "tests/test_self_collected57.py": "7e65deadd053a622dad8b17c4f5f426fdf355f46df6c62734f7c1047a89b4b9f"
+  }
+}

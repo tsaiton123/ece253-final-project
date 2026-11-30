@@ -237,3 +237,13 @@ Sources: [ACDC](https://acdc.vision.ee.ethz.ch/overview),
 [Cityscapes labels](https://github.com/mcordts/cityscapesScripts/blob/master/cityscapesscripts/helpers/labels.py),
 [Yun-Tong's exposure method](../yun_tong/exposure/README.md), and
 [Gary's Li–Brown implementation](../gary/reflection/README.md).
+## Self-collected five-class benchmark — ready for Gary
+
+Run [04_self_collected57_benchmark.ipynb](04_self_collected57_benchmark.ipynb) after
+the [setup and smoke checks](DATA_SHARING_PIPELINE.md#7-run-the-self-collected57-five-class-benchmark).
+This adds all seven frozen methods to the exact 57-image Drive release with
+`car / building / traffic light / sign / tree`: 399 prepared inputs and 1,995
+prompt predictions. Report 41 road/development and 16 helicopter/demo images
+separately. The all57 pooled table is supplementary; GT remains provisional.
+The notebook defaults to `RUN_PIPELINE=False`, `SMOKE_TEST=True` (70 predictions).
+Real five-class model execution is pending Gary; no full57 accuracy is claimed.

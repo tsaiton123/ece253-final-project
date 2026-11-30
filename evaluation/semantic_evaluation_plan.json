@@ -2,7 +2,7 @@
   "schema_version": 1,
   "decision_date_local": "2026-11-23",
   "timezone": "America/Los_Angeles",
-  "status": "metric_adopted; 57_self_collected_semantic_targets_derived_provisional; two_image_runner_integrated_and_executed; full_manifest_scoring_pending",
+  "status": "metric_adopted; ACDC_train400_seven_methods_complete; self_collected57_five_prompt_runner_ready_execution_pending",
   "primary_metric": "pooled_per_class_semantic_IoU_and_mIoU",
   "objective": "Evaluate class-region coverage without requiring identical instance counts or instance partitions.",
   "prediction_policy": {
@@ -81,7 +81,7 @@
     "interpretation": "Duplicate same-class predictions with unchanged final class regions do not reduce semantic IoU; extra regions and missed regions still affect IoU."
   },
   "existing_reference_implementation": "mutual/acdc_benchmark.py: merge_instances, confusion_counts, scores_from_confusion",
-  "execution_scope": "This file records policy and implementation status. The separate two-image runner has been executed; it does not constitute a full-dataset benchmark.",
+  "execution_scope": "The ACDC four-class train400 run is complete. The self-collected full57 five-class runner is implemented; real smoke/full inference remain pending. Earlier two-image demo results retain their original scope.",
   "current_implementation": {
     "semantic_utilities": "evaluation/semantic.py",
     "two_image_runner": "yun_tong/slot_semantic_demo.py",
@@ -92,6 +92,20 @@
     "scored_images": 2,
     "branches_per_image": 4,
     "new_model_calls": 0,
-    "remaining": "Independent annotation review, full-manifest inference/scoring, and shared five-prompt inference support for self-collected tree evaluation."
+    "remaining": "Independent annotation review and Gary execution of the self-collected57 five-class smoke/replay/full run; final ACDC val follows fixed settings."
+  },
+  "self_collected57_benchmark": {
+    "notebook": "mutual/04_self_collected57_benchmark.ipynb",
+    "runner": "mutual/self_collected57.py",
+    "config": "mutual/configs/self_collected57.json",
+    "five_prompt_task": "mutual/configs/self_collected57_sam.json",
+    "expected_full_predictions": 1995,
+    "expected_smoke_predictions": 70,
+    "groups": {
+      "road_windshield": 41,
+      "helicopter_demo": 16
+    },
+    "real_model_execution": "pending_Gary",
+    "default_model_execution": false
   }
 }
