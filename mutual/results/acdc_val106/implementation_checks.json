@@ -1,0 +1,36 @@
+{
+  "status": "implementation_and_CPU_data_checks_passed; real_val_GPU_execution_pending",
+  "checked_local_date": "2026-12-03",
+  "notebook": "mutual/05_acdc_val106_benchmark.ipynb",
+  "runner_sha256": "267030c60e030e3af3fb823b53fe01c2b528bd40deee12a0d10d6d360cccdc8c",
+  "config_sha256": "6369f485cf189e479dac5f61b769ca84bf619dc9f2ebf2a40d65a51f84decb24",
+  "selection_sha256": "9a5765eb5c6589679bb0bc71f039378b9d3d8a5e7b2a5d7c3c58df904dfa9e01",
+  "verified_val_RGB_GT_pairs": 106,
+  "sequences": {
+    "GOPR0351": 56,
+    "GOPR0356": 50
+  },
+  "development_method_configs_and_sources_unchanged": true,
+  "training_frame_ID_and_RGB_hash_overlap": 0,
+  "tests": {
+    "command": "python -m unittest discover -s tests",
+    "total": 143,
+    "passed": 142,
+    "skipped": 1,
+    "skip_reason": "External RDNet source is not installed on this Mac.",
+    "val_specific_tests": 8
+  },
+  "notebook_default_CPU_cells_executed": 8,
+  "real_model_calls": 0,
+  "synthetic_execution_checks": {
+    "smoke_prompt_calls": 56,
+    "tree_calls": 0,
+    "replay_new_calls": 0,
+    "interruption_resume": true,
+    "corrupt_mask_or_scoring_receipt_rejected": true,
+    "partial_score_export_rejected": true
+  },
+  "expected_real_smoke_predictions": 56,
+  "expected_real_full_predictions": 2968,
+  "full_validation_results_exist": false
+}

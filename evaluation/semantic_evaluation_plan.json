@@ -2,7 +2,7 @@
   "schema_version": 1,
   "decision_date_local": "2026-11-23",
   "timezone": "America/Los_Angeles",
-  "status": "metric_adopted; ACDC_train400_seven_methods_complete; self_collected57_five_prompt_runner_ready_execution_pending",
+  "status": "ACDC_train400_and_self57_complete; self57_raw_outputs_audited; val106_protocol_ready_GPU_pending",
   "primary_metric": "pooled_per_class_semantic_IoU_and_mIoU",
   "objective": "Evaluate class-region coverage without requiring identical instance counts or instance partitions.",
   "prediction_policy": {
@@ -81,7 +81,7 @@
     "interpretation": "Duplicate same-class predictions with unchanged final class regions do not reduce semantic IoU; extra regions and missed regions still affect IoU."
   },
   "existing_reference_implementation": "mutual/acdc_benchmark.py: merge_instances, confusion_counts, scores_from_confusion",
-  "execution_scope": "The ACDC four-class train400 run is complete. The self-collected full57 five-class runner is implemented; real smoke/full inference remain pending. Earlier two-image demo results retain their original scope.",
+  "execution_scope": "Train400 and self57 seven-method runs are complete. Self57 raw masks/maps/scores were audited without model calls. Official val106 is frozen and CPU-verified; real GPU smoke/full execution is pending. Self57 GT remains provisional.",
   "current_implementation": {
     "semantic_utilities": "evaluation/semantic.py",
     "two_image_runner": "yun_tong/slot_semantic_demo.py",
@@ -92,7 +92,7 @@
     "scored_images": 2,
     "branches_per_image": 4,
     "new_model_calls": 0,
-    "remaining": "Independent annotation review and Gary execution of the self-collected57 five-class smoke/replay/full run; final ACDC val follows fixed settings."
+    "remaining": "Independent human annotation review; Gary CUDA execution of the frozen ACDC val106 smoke/replay/full run."
   },
   "self_collected57_benchmark": {
     "notebook": "mutual/04_self_collected57_benchmark.ipynb",
@@ -105,7 +105,25 @@
       "road_windshield": 41,
       "helicopter_demo": 16
     },
+    "real_model_execution": "complete_Gary_1995_predictions",
+    "default_model_execution": false,
+    "raw_mask_audit": "mutual/results/self_collected57/raw_mask_audit.json"
+  },
+  "acdc_val106_benchmark": {
+    "notebook": "mutual/05_acdc_val106_benchmark.ipynb",
+    "runner": "mutual/acdc_val.py",
+    "config": "mutual/configs/acdc_val106.json",
+    "images": 106,
+    "expected_full_predictions": 2968,
+    "expected_smoke_predictions": 56,
+    "prompts": [
+      "car",
+      "building",
+      "traffic light",
+      "sign"
+    ],
     "real_model_execution": "pending_Gary",
+    "val_tuning_permitted": false,
     "default_model_execution": false
   }
 }

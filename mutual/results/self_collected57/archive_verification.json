@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "verified_local_date": "2026-12-03",
+  "drive_archive_id": "15M10ppgS5uu57Hn34skah7MqfUsi0o0X",
+  "archive_bytes": 840335360,
+  "archive_sha256": "85fad82f1f5e49d695475ed8820c4dbade9967a6e4aa0f8cd2cfd64539a86c3d",
+  "file_manifest_sha256": "5b57436a4ed82d5d4b949a6be0f0ea9d599ca4cdced6c4fd367d9e1f254fe91c",
+  "files_verified": 3257,
+  "run_directory": "outputs/mutual/self_collected57/20261130T193628_234140Z",
+  "unsafe_or_duplicate_members": 0,
+  "annotations_modified": false,
+  "model_calls": 0
+}

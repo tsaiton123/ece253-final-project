@@ -1,0 +1,18 @@
+{
+  "status": "rendered_from_verified_saved_outputs",
+  "renderer": "mutual/self_collected57_report.py",
+  "renderer_sha256": "80d99ce58473512f5ca39c6f92116e2fe1959082237c89a8013bd3d74a0c2a51",
+  "raw_mask_audit_sha256": "ae73a07b0b61604c22b5bdbce2c9c4e9aea1c7aee60eef7219225a0f1870ad62",
+  "raw_run_modified": false,
+  "metrics_modified": false,
+  "new_model_calls": 0,
+  "layout": "Separate white title rows above both portrait image rows.",
+  "figures_sha256": {
+    "mutual/results/self_collected57/figures/video01_candidates_comparison.png": "010194ee53d071fb8017af96ee3d07b7eae107502c1bc8e59d2732551fcbbd9c",
+    "mutual/results/self_collected57/figures/video02_candidates_comparison.png": "c5c7d63a051b94cb1ba3cdde9b357aac7be69ab16aa20f40889222b1906cfde0",
+    "mutual/results/self_collected57/figures/video03_candidates_comparison.png": "e19a534e70ca0dc56b62dd63acdc1b59c7ef27753843d1ae2fdf8d1f4dc7bd93",
+    "mutual/results/self_collected57/figures/video04_candidates_comparison.png": "ab11f45c6cd1f307d9e0be70bcb66927e5af726b6781c38ebd2f91ba3014c1e3",
+    "mutual/results/self_collected57/figures/video05_candidates_comparison.png": "bcf88d62743dfd71e36cfbc3547540d1fb00f5c2d07d231a6ccd1d2cc1bfc946",
+    "mutual/results/self_collected57/figures/video06_candidates_comparison.png": "086f1e586cda176280863c8719adc2e5fa2337e7cda045b4b5ca3ac75d5c0a88"
+  }
+}

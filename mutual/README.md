@@ -237,7 +237,7 @@ Sources: [ACDC](https://acdc.vision.ee.ethz.ch/overview),
 [Cityscapes labels](https://github.com/mcordts/cityscapesScripts/blob/master/cityscapesscripts/helpers/labels.py),
 [Yun-Tong's exposure method](../yun_tong/exposure/README.md), and
 [Gary's Li–Brown implementation](../gary/reflection/README.md).
-## Self-collected five-class benchmark — ready for Gary
+## Self-collected five-class benchmark — completed and audited
 
 Run [04_self_collected57_benchmark.ipynb](04_self_collected57_benchmark.ipynb) after
 the [setup and smoke checks](DATA_SHARING_PIPELINE.md#7-run-the-self-collected57-five-class-benchmark).
@@ -246,4 +246,13 @@ This adds all seven frozen methods to the exact 57-image Drive release with
 prompt predictions. Report 41 road/development and 16 helicopter/demo images
 separately. The all57 pooled table is supplementary; GT remains provisional.
 The notebook defaults to `RUN_PIPELINE=False`, `SMOKE_TEST=True` (70 predictions).
-Real five-class model execution is pending Gary; no full57 accuracy is claimed.
+Gary completed all 1,995 predictions. The December 3 archive/raw-mask audit reproduces all 399 semantic maps and scores exactly from the saved run. See [the verification and val handoff](DATA_SHARING_PIPELINE.md#8-verified-self57-handoff-and-frozen-acdc-nightval106) for annotation-review limits and the three-pixel local GT-regeneration difference.
+
+## ACDC night/val106 — ready for Gary
+
+[05_acdc_val106_benchmark.ipynb](05_acdc_val106_benchmark.ipynb) pins all 106 official
+night/val pairs and the seven development methods, with four original prompts.
+The full run is 742 inputs / 2,968 predictions; two-image smoke is 56 predictions.
+Defaults perform CPU data checks only. Complete the smoke/replay/full sequence in
+the [handoff guide](DATA_SHARING_PIPELINE.md#gary-run-the-final-acdc-val-experiment).
+Do not tune from val or import training caches. Real val GPU inference is pending.

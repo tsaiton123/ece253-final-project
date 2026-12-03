@@ -1,0 +1,53 @@
+{
+  "status": "visual_triage_complete_human_signoff_pending",
+  "reviewed_local_date": "2026-12-03",
+  "scope": "All 57 archived-GT overlays at overview scale plus six native-pixel traffic-light crops (three smallest and three largest COCO areas). Not an exhaustive pixel/instance completeness review.",
+  "annotation_sha256": "1907f0f4837e5f232b895d5dcab5ab66778301d98aa2e7ce8568bad205298cf8",
+  "gt_reference": "Archived targets from Gary run 20261130T193628_234140Z; original annotations/review statuses unchanged.",
+  "findings": [
+    {
+      "item": "Building/tree overlap",
+      "examples": [
+        "video02_candidates__000001",
+        "video02_candidates__000002",
+        "video06_candidates__000023"
+      ],
+      "observation": "Large gray conflict regions are visible in building/tree overlaps. Frozen policy ignores these pixels; the first example has 97,984 ignored pixels.",
+      "action": "Human review of visible boundaries and occlusion policy before any annotation v2; keep v1 results provisional."
+    },
+    {
+      "item": "Traffic-light annotation extent",
+      "examples": [
+        "video03_candidates__000047: annotation 212",
+        "video03_candidates__000048: annotation 227",
+        "video03_candidates__000053: annotations 247, 240, 241"
+      ],
+      "observation": "Small polygons cover lit/visible portions; some larger polygons cover housing. Six inspected COCO polygon areas range from 62 to 1,211 pixels squared; these are not rasterized mask support counts.",
+      "action": "Report literal polygon coverage and confirm a consistent visible-region/housing rule before making a new release. Do not edit GT to match predictions."
+    },
+    {
+      "item": "Tree boundaries",
+      "examples": [
+        "video03_candidates__000011",
+        "video03_candidates__000025"
+      ],
+      "observation": "Some tree polygons have coarse straight edges in dark regions; overview cannot certify native-pixel contour accuracy.",
+      "action": "Retain the user-confirmed tree completeness status; independent boundary-quality review remains pending."
+    },
+    {
+      "item": "Helicopter class support",
+      "observation": "16 helicopter frames have building and sparse sign GT; no car, traffic-light or tree GT pixels. Original has car/tree false positives, traffic light zero union, sign IoU zero, building IoU 50.2474%.",
+      "action": "Publish per-class support and keep predefined zero-union/false-positive rules; do not claim this is a five-class held-out accuracy test."
+    },
+    {
+      "item": "Local GT rasterization difference",
+      "observation": "Two frames differ by three boundary pixels between local regeneration and archived targets despite matching source/annotation hashes and Pillow 11.3.0. Cause is not established.",
+      "action": "Use archived targets for all current comparisons, preserve both artifacts, ask Gary to verify target regeneration on his environment."
+    }
+  ],
+  "annotations_modified": false,
+  "review_statuses_modified": false,
+  "corrected_dataset_created": false,
+  "raw_mask_audit_sha256": "ae73a07b0b61604c22b5bdbce2c9c4e9aea1c7aee60eef7219225a0f1870ad62",
+  "local_review_artifacts": "outputs/handoffs/self57_visual_review/"
+}

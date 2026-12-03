@@ -435,3 +435,107 @@ GT maps, semantic maps/receipts, progress log and metrics) through Drive with a
 checksum manifest. Do not commit raw NPZs, checkpoints, datasets or
 `latest_run.json`. Preserve Gary's completed ACDC run and Yun-Tong's interrupted
 run. The new entry point does not launch either of those jobs.
+
+## 8. Verified self57 handoff and frozen ACDC night/val106
+
+Gary completed the seven-method self57 run at `ea470a4`: 399 inputs and 1,995
+five-prompt predictions. The December 3 CPU audit downloaded the
+[raw TAR](https://drive.google.com/file/d/15M10ppgS5uu57Hn34skah7MqfUsi0o0X/view),
+verified its SHA-256 and all 3,257 files, and independently rebuilt all 399
+semantic maps from raw masks. Every map, image score and pooled/clip score agrees
+with the archived results. See `results/self_collected57/archive_verification.json`
+and `raw_mask_audit.json`. This verification makes zero model calls.
+
+The scoring reference remains Gary's archived GT. Rebuilding the same polygons
+locally with the same source hashes and Pillow 11.3.0 differs by one boundary pixel
+in `video06_candidates__000008` and two in `video06_candidates__000010`.
+The cause is not established; no labels or scores were changed. PNG byte hashes
+also differ across the two systems, including images with identical pixel maps.
+The audit records both byte and pixel differences. Keep archived targets with the
+run; do not silently replace them with a local regeneration. RDNet weights/source
+are absent on the auditing Mac, so this is a pixel-output audit, not an independent
+rerun of GPU inference.
+
+All 57 GT overlays were inspected at overview scale, with six native-pixel crops
+from the smallest/largest traffic-light annotations. This is not independent
+human sign-off on all 524 polygons. `annotation_review.json` identifies review
+items: coarse tree/building boundaries and overlaps, small light polygons that
+cover lit/visible regions versus larger housing polygons, and sparse helicopter
+class support. Original annotations/review statuses remain unchanged. Any later
+correction needs a new release/hash and a separately labeled rescore of every
+method using the saved raw masks.
+
+The six comparison figures now reserve separate white rows for titles; no title
+overlays a dark image. Notebook 04 contains these refreshed display outputs,
+while its inference logs remain Gary's original run. Regenerate the audit/figures:
+
+```bash
+python -m mutual.self_collected57_report \
+  --run outputs/mutual/self_collected57/20261130T193628_234140Z
+```
+
+Raw run files and executed inference-source hashes are unchanged. The standalone
+report module writes only derived audit receipts and public comparison figures.
+For a figure-only repeat after a successful audit, add `--render-only`.
+
+### Gary: run the final ACDC val experiment
+
+Use [05_acdc_val106_benchmark.ipynb](05_acdc_val106_benchmark.ipynb) on the same
+CUDA environment and model assets as the completed development experiments.
+Pull this handoff before opening the notebook. Data must be at:
+
+```text
+data/external/acdc/rgb_anon/night/val/<sequence>/*_rgb_anon.png
+data/external/acdc/gt/night/val/<sequence>/*_gt_labelTrainIds.png
+```
+
+The committed manifest pins **106** RGB/GT pairs: GOPR0351 **56**, GOPR0356 **50**.
+It verifies every hash and disjoint frame IDs/RGB bytes from train400. Sequence
+names also occur in train, so describe this as the **official validation split**,
+not a test of entirely unseen videos. ACDC test is not used.
+
+The protocol fixes the same seven methods and four SAM prompts as train400:
+`car / building / traffic light / sign`. There is **no tree prompt** and no mapping
+of vegetation to tree. Model/source/config hashes, FP32/eager execution, score
+0.50, mask threshold 0.50 and candidate floor 0.01 are frozen before val inference.
+Do not adjust them based on smoke or full-val results. All seven methods must be
+reported, even if enhancement reduces accuracy.
+
+1. Run the notebook with its defaults (`RUN_PIPELINE=False`, `SMOKE_TEST=True`)
+   to verify the protocol and all 106 RGB/GT pairs on CPU.
+2. Set `RUN_PIPELINE=True`, keep `SMOKE_TEST=True`, `FORCE_NEW_RUN=False` and
+   `DEVICE="cuda"`. Two fixed val frames produce **14 inputs / 56 predictions**.
+   This is an implementation check, not a tuning opportunity.
+3. Replay the completed smoke with unchanged controls. Confirm **zero new SAM
+   calls**, matching scores and intact source/input/output hashes.
+4. Change only `SMOKE_TEST=False` and run all stages. Full coverage is
+   **742 inputs / 2,968 predictions**. After interruption, keep the same controls
+   and rerun to resume. Do not edit protected files or rewrite signatures.
+5. Commit the executed notebook and compact `mutual/results/acdc_val106/`
+   JSON/CSV/figures, reset the execution controls to their safe defaults while
+   preserving outputs, and exclude machine-local `latest_run.json`.
+6. Upload the raw run TAR, its SHA-256 and per-file manifest to the shared Drive.
+   Return the links, exact code commit, CUDA/package environment, elapsed time,
+   2,968 fresh predictions and replay verification in the handoff issue.
+
+No train20/train400/self57 predictions are imported. Smoke/full output namespaces
+are separate, with strict same-run resume. No GPU inference has been performed
+for val in this handoff; synthetic tests and CPU data checks are recorded in
+`results/acdc_val106/implementation_checks.json`.
+
+### Final report tables
+
+Keep four scopes separate: ACDC train400 (development, four classes), ACDC val106
+(official validation, four classes), self-collected road41 (development, five
+classes), and helicopter16 (demonstration with sparse GT). All57 is supplementary.
+Pool confusion counts before calculating per-class IoU and mIoU, and include
+class support, delta versus Original, per-sequence/clip results and runtime.
+Do not average image mIoUs or compare unlike class scopes as the same benchmark.
+
+Current road41 results are Original **46.65%** and Li–Brown 0.5 **46.90%** (about
+**+0.25 percentage points**). That small observed difference has no uncertainty
+analysis and should not be presented as a proven general improvement. Helicopter
+Original building IoU is **50.25%**; its pooled target-class mIoU is **12.56%**
+with four nonzero-union classes. Traffic light is N/A, while car/tree have no GT
+but do have false-positive predictions; those IoUs remain zero. Do not discard
+those classes after seeing the results. Self57 GT remains provisional.

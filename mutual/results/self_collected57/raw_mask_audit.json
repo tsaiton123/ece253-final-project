@@ -1,0 +1,71 @@
+{
+  "status": "archived_outputs_verified",
+  "verified_local_date": "2026-12-03",
+  "run_directory": "outputs/mutual/self_collected57/20261130T193628_234140Z",
+  "run_signature": "00a2b6bc0fb596b377a23a1bc4fa68e34140fc22513a6c5c2322aa6212c7047b",
+  "summary_sha256": "f120fd56ce8d055d66eb5054ed01724a67bf67cb57a73abbc4a3d4aa60278928",
+  "metrics_sha256": "f97f20a9a371f1e311072073f9836e857735fbcf3f5748d2738eedf07f853832",
+  "auditor_sha256": "80d99ce58473512f5ca39c6f92116e2fe1959082237c89a8013bd3d74a0c2a51",
+  "original_release_verified": true,
+  "available_protected_files_verified": 92,
+  "unavailable_model_assets": [
+    "models/xreflection/rdnet-26.4849.ckpt",
+    "data/external/xreflection/source/xreflection/archs/rdnet_arch.py",
+    "data/external/xreflection/source/xreflection/archs/rdnet/classifier.py",
+    "data/external/xreflection/source/xreflection/archs/rdnet/focalnet.py",
+    "data/external/xreflection/source/xreflection/archs/rdnet/modules_sig.py",
+    "data/external/xreflection/source/xreflection/archs/rdnet/revcol_function.py",
+    "data/external/xreflection/source/xreflection/utils/registry.py",
+    "data/external/xreflection/source/options/train_rdnet.yml",
+    "data/external/xreflection/source/README.md"
+  ],
+  "missing_assets_scope": "Not needed for CPU mask audit; local GPU/model reproducibility was not re-executed.",
+  "rebuilt_GT_pixel_maps_matching": 55,
+  "rebuilt_GT_PNG_byte_differences": 57,
+  "GT_regeneration_pixel_differences": [
+    {
+      "frame": "video06_candidates__000008",
+      "pixels": 1,
+      "coordinates_yx_and_labels": [
+        [
+          362,
+          43,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "frame": "video06_candidates__000010",
+      "pixels": 2,
+      "coordinates_yx_and_labels": [
+        [
+          696,
+          1,
+          0,
+          1
+        ],
+        [
+          702,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "GT_regeneration_note": "Same annotation/source hashes and Pillow 11.3.0; macOS rebuild differs at three boundary pixels in two frames. Cause not established. Archived GT remains the scoring reference for every method; no GT silently replaced.",
+  "raw_prediction_files_verified": 1995,
+  "semantic_maps_rebuilt_exactly": 399,
+  "per_image_and_pooled_scores_match": true,
+  "model_calls": 0,
+  "annotations_modified": false,
+  "independent_human_GT_approval": false,
+  "GT_overlap": {
+    "raw_cross_class_overlap_pixels": 437524,
+    "resolved_foreground_over_background_pixels": 175312,
+    "ignored_foreground_conflict_pixels": 639,
+    "ignored_background_conflict_pixels": 261573,
+    "ignored_pixels": 262212
+  }
+}

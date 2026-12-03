@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "experiment": "acdc_night_val106",
+  "dataset": "ACDC",
+  "condition": "night",
+  "split": "val",
+  "expected_images": 106,
+  "expected_sequences": 2,
+  "source_manifest": "data/external/acdc/night_trainval_manifest.json",
+  "selection": "mutual/configs/acdc_val106_selection.json",
+  "branches": [
+    "original",
+    "a_global",
+    "b_local",
+    "lb_half",
+    "lb_full",
+    "exposure_slot",
+    "reflection_ai"
+  ],
+  "baseline_config": "configs/baseline.json",
+  "exposure_config": "yun_tong/configs/classical_pilot.json",
+  "reflection_config": "gary/configs/li_brown_pilot.json",
+  "slot_config": "yun_tong/configs/exposure_slot_demo.json",
+  "ai_config": "gary/configs/reflection_ai.json",
+  "aggregation": "Pool native-grid confusion counts over all 106 val images before computing per-class IoU and mIoU; also report each sequence.",
+  "ignore_policy": "Only labelTrainIds=255 is ignored. All other classes remain valid other/background.",
+  "overlap_policy": "Highest accepted instance confidence per pixel; later equal-score instance wins in fixed class/query order.",
+  "class_scope": [
+    "car",
+    "building",
+    "traffic light",
+    "sign"
+  ],
+  "scope": "Official night/val split, evaluated once after freezing seven development methods. No val tuning. Project four-class metric, not official ACDC 19-class performance.",
+  "qualitative_selection": "First filename-sorted val frame per sequence; fixed before inference.",
+  "cache_policy": "Fresh val predictions only. Resume this exact val run on the same environment/backend; never import train or self-collected predictions.",
+  "train_selection": "mutual/configs/acdc_train400_selection.json",
+  "frozen_on_local_date": "2026-12-03",
+  "reference_development_commit": "ea470a4963d10a44e513bc813c716ce24bbd6d31",
+  "split_limitation": "Val frame IDs/RGB bytes are disjoint from train400. Sequence identifiers GOPR0351 and GOPR0356 also occur in train; do not claim independent unseen videos.",
+  "review_policy": "Do not change methods, thresholds or GT after examining val results. Report all seven methods, including negative results.",
+  "development_frozen_sha256": {
+    "configs/baseline.json": "dd13998b02adf3e7cf41a26f44ff1bf6f84b878c486bf827c61c608bf947a0ca",
+    "yun_tong/configs/classical_pilot.json": "8d7f3065df168d91390f3031df96c991d88e8d118c0f079fe8ad4a3c1785a46e",
+    "gary/configs/li_brown_pilot.json": "7e19cf40dff6163b113df1841f64ea3f03ca1185917270ed9c65fdefcb790a74",
+    "yun_tong/configs/exposure_slot_demo.json": "33f6bcf6531f35c40e1e082c6b1229a8209ef6ee3b6d2ff52968d70f03752521",
+    "gary/configs/reflection_ai.json": "313ed9d256e89a379336311863ac1ad64e82fb42608e689d58972d04577050c1",
+    "mutual/acdc_train400.py": "b4d2d49d63e8ad0f6c1ca4d8c2336bec967121551a751a38224ea615526f95e2",
+    "mutual/acdc_benchmark.py": "3592fc7799fdb56a3fe005383c8bbb1a5dcc408c0fce0ff00288246f0384ca77",
+    "yun_tong/exposure/classical.py": "9259bf379ec743b0a839e426e8b498c4d510901a2e0786c0a43c73e92d7a78ad",
+    "yun_tong/exposure/slot.py": "b7d8c9b8453c1bfb3a9373a63a85487d0b14627fc97d478a3902844d879f60e4",
+    "gary/reflection/li_brown.py": "bb389b797a57b58ff67df65bbd12222e0421b659ad4b2400401ced0b4dcd8577",
+    "gary/reflection/ai.py": "ea8ee97833c0b6234223853ecb0c201aabc2ce3aac64e9fb2d68b1ea495b9d4b",
+    "sam3_baseline/model.py": "ee93442767a91e921f04992acbd24b54697736b1b1f39f9b02f09f517d419efa",
+    "sam3_baseline/common.py": "1c9eeb3df1c8e895592989e19eab14aa67a8c80ced50d193b7e24151628fdbdf",
+    "sam3_baseline/results.py": "ffb0cd1422cf2a09ba3b6c8d559c41b674b05d9851e8be6e7f582064e8e6fe3f",
+    "sam3_baseline/categories.py": "430625ce6fbf474f30f7e2f02c30063088a6ffec63dce622227ea97ba99e29e9"
+  },
+  "frozen_sam_provenance": {
+    "model_id": "facebook/sam3",
+    "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+    "files_sha256": {
+      "config.json": "4616385e4b21f2e5e22c875b65679185cbccfa95de42542b9166f7dc3d57160f",
+      "merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "model.safetensors": "6d06f0a5f84e435071fe6603e61d0b4cc7b40e0d39d487cfd4d67d8cc11cc14a",
+      "processor_config.json": "6420cf2671fa9309ea95bc0144a8b9861666d1c5f43c8db09e410dacda974fce",
+      "special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer.json": "6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35",
+      "tokenizer_config.json": "39670ad98457fe8f14ca59f6bb74591e9fc850974380a63993e5b8ffc865baa2",
+      "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+    }
+  }
+}
