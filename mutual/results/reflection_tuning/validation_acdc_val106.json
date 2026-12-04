@@ -1,0 +1,22 @@
+{
+  "original": {
+    "pixel_agreement": 1.0,
+    "identical_frames": 106,
+    "frames": 106
+  },
+  "lb_half": {
+    "pixel_agreement": 1.0,
+    "identical_frames": 106,
+    "frames": 106
+  },
+  "lb_full": {
+    "pixel_agreement": 1.0,
+    "identical_frames": 106,
+    "frames": 106
+  },
+  "reflection_ai": {
+    "pixel_agreement": 0.9973005656009784,
+    "identical_frames": 2,
+    "frames": 106
+  }
+}

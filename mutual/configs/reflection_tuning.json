@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "experiment": "reflection_parameter_sweep_self57",
+  "purpose": "Search Li-Brown and RDNet preprocessing parameters on the self-collected57 release, then confirm the selected settings on ACDC night/val106.",
+  "source_runs": {
+    "self57": "outputs/mutual/self_collected57/20261130T193628_234140Z",
+    "acdc_val106": "outputs/mutual/acdc_val106/20261204T013220_733491Z"
+  },
+  "selection_metric": "road_windshield pooled five-class mIoU (41 frames, 5 clips)",
+  "honest_estimate": "Leave-one-clip-out over the 5 road clips: choose the best setting on 4 clips, score it on the held-out clip, pool the held-out confusion counts. 'Do nothing' (original) is always a candidate.",
+  "sam": "Same pinned SAM3 settings as the official self57/val106 runs. The vision encoder runs once per image and is shared by the five text prompts; stage 'validate' checks this against the official semantic maps.",
+  "li_brown_stage1": {
+    "lam": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      200,
+      1000
+    ],
+    "thr": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "iterations": [
+      3
+    ],
+    "strength": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "gain": [
+      "none"
+    ]
+  },
+  "li_brown_stage2": {
+    "top_separations": 5,
+    "extra_strengths": [],
+    "gain": "match_luma",
+    "iterations_for_top": 3,
+    "iterations": [
+      1,
+      2,
+      5
+    ]
+  },
+  "rdnet_scales_precomputed": [
+    0.25,
+    0.35,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "rdnet_stage1": {
+    "scale": [
+      0.25,
+      0.35,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ],
+    "strength": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "gain": [
+      "none"
+    ]
+  },
+  "rdnet_stage2": {
+    "neighbour_scales": true,
+    "gain": "match_luma"
+  },
+  "definitions": {
+    "strength": "out = (1-s)*I + s*E, where E is the method's estimate (Li-Brown background L_B, RDNet transmission)",
+    "gain": "none, or match_luma: multiply the output by mean_luma(I)/mean_luma(out) (Rec.709 luma), then clip to [0,1]. Undoes the global darkening of L_B <= I.",
+    "rdnet_scale": "Downscale I by s (area), run RDNet, upsample the residual (E_s - I_s) bilinearly to the native grid and add it to I. s=1 is the official full-resolution inference."
+  },
+  "acdc_confirmation": "Original, the self57-selected Li-Brown and RDNet settings, and the official lb_half/reflection_ai settings, scored on ACDC night/val106 with the official four-prompt protocol."
+}
