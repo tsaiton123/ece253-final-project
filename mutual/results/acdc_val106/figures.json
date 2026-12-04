@@ -1,0 +1,7 @@
+{
+  "aggregate": "mutual/results/acdc_val106/figures/aggregate_metrics.png",
+  "examples": [
+    "mutual/results/acdc_val106/figures/GOPR0351_comparison.png",
+    "mutual/results/acdc_val106/figures/GOPR0356_comparison.png"
+  ]
+}
