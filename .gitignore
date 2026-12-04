@@ -27,6 +27,7 @@ __pycache__/
 *.mov
 data/raw/
 data/prepared/
+data/external/
 outputs/
 notebooks/html/
 yun_tong/notebooks/html/
