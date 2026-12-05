@@ -1,8 +1,26 @@
 # Shared preprocessing experiments
 
+## Current work: combined exposure/reflection — December 4, 2026
+
+The seven-condition train400, val106 and self57 runs are complete. The next
+experiment is [06_combined_pipeline_benchmark.ipynb](06_combined_pipeline_benchmark.ipynb):
+**Exposure B → Li–Brown 0.5** and **Li–Brown 0.5 → Exposure B**, with components
+selected from the frozen train400 ranking. It adds **848 + 570 = 1,418** SAM
+class queries on val106 and self57, while keeping Original/B/R reference scores.
+There are no combined semantic scores yet; CPU previews are preprocessing only.
+
+Defaults prepare a four-image CPU smoke check without SAM. Gary should enable
+`RUN_INFERENCE=True` in the existing CUDA environment, complete and replay the
+36-query smoke check, then set `SMOKE_TEST=False` for full coverage. Details are in
+[the combined-method handoff](DATA_SHARING_PIPELINE.md#combined-exposure-and-reflection-extension-december-4-2026).
+Raw self57 archived targets are required, so all five conditions share identical GT.
+This is a post-hoc extension after the original val review; no tuning or claims
+of a new blind validation study. Historical progress notes below retain their
+original dates and may describe pauses that have since been resolved.
+
 Gary: use the [AI-method integration and run handoff](DATA_SHARING_PIPELINE.md#6-garys-ai-method-and-shared-benchmark-handoff)
 for setup, the exact adapter/runner changes and cache-transfer requirements.
-Full inference remains paused until the learned reflection method is integrated.
+That earlier integration and the seven-condition inference have now completed.
 
 ## Primary evaluation metric — 2026-11-23
 

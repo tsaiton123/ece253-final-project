@@ -539,3 +539,77 @@ Original building IoU is **50.25%**; its pooled target-class mIoU is **12.56%**
 with four nonzero-union classes. Traffic light is N/A, while car/tree have no GT
 but do have false-positive predictions; those IoUs remain zero. Do not discard
 those classes after seeing the results. Self57 GT remains provisional.
+
+## Combined exposure and reflection extension (December 4, 2026)
+
+Handout #6 asks for a combined-artifact result on overall system performance.
+Notebook [06_combined_pipeline_benchmark.ipynb](06_combined_pipeline_benchmark.ipynb)
+adds two ordered compositions to the three fixed references Original, Exposure B,
+and Li–Brown 0.5. The component-selection rule ranks the completed train400
+exposure alternatives (A/B/Exposure-slot) and reflection alternatives
+(Li–Brown 0.5/1.0/RDNet) separately. It selects B (67.2655% mIoU) and Li–Brown 0.5
+(65.2417%), even though the latter does not beat Original on train.
+
+This protocol was added **after** reviewing the original single-method val results.
+Report that timing explicitly. It is a fixed post-hoc extension, not a fresh
+blind validation experiment. Report both orders without changing settings or
+selecting a winner from one favorable validation image.
+
+### Computation and data contract
+
+- `exposure_then_reflection`: estimate reflection on the actual output of B.
+- `reflection_then_exposure`: apply B to the partial-strength reflection output.
+- Round to RGB uint8 between stages, matching each standalone PNG interface.
+  Save both the intermediate and final native-size images; no resize or GT input.
+- Reuse the exact archived self57 target PNGs from the previous completed run.
+  Do not rasterize polygons again or change the provisional annotation policy.
+- Use four prompts for ACDC, five including tree for self57; keep road41 and
+  helicopter16 separate. No vegetation-to-tree mapping in ACDC.
+- Only the two new conditions trigger inference. The three reference scores
+  come from pinned JSON files, not imported prediction caches. Matching SAM
+  provenance, processor, CUDA GPU, package versions, and preparation environment
+  are checked before combining results. Incompatible hardware/settings must not
+  be bypassed; they require a separate experiment with fresh references.
+
+### Gary's execution steps
+
+1. Keep the same environment and SAM checkpoint used for val106/self57. No new
+   learned-preprocessor assets are required. Ensure ACDC RGB/GT and the verified
+   `data/external/self_collected57_v1/` release are available. Preserve the original
+   `outputs/mutual/self_collected57/20261130T193628_234140Z/summary.json` and
+   `targets/` for exact GT copying. Their hashes are pinned in the new protocol.
+2. Open Notebook 06. Use `RUN_PREPROCESS=True`, `RUN_INFERENCE=True`,
+   `SMOKE_TEST=True`, `FORCE_NEW_RUN=False`. The smoke checks use two fixed frames
+   per dataset: **8 new RGB inputs / 36 class queries** in total.
+3. Replay unchanged. Confirm **zero new SAM queries**, unchanged predictions and
+   matching scores. Do not use smoke images or scores for tuning.
+4. Change only `SMOKE_TEST=False`. Run All for **326 new inputs / 1,418 queries**:
+   val106 contributes 212 inputs/848 queries; self57 contributes 114/570.
+   After interruption, keep the same controls to resume. Do not edit protected
+   source/config files mid-run or copy a Mac preparation cache onto Linux.
+5. Keep full compact outputs under `mutual/results/combined/<dataset>/`, including
+   pooled five-condition tables, per-class scores, per-sequence/clip results,
+   target support and paired single-image diagnostics. `matched_per_image.csv`
+   is for single-image explanation; never average it to obtain pooled mIoU.
+6. Preserve raw runs under `outputs/mutual/combined/full/<dataset>/<timestamp>/`
+   for the existing archive/hash/Drive handoff. Reset notebook controls to
+   `RUN_INFERENCE=False`, `SMOKE_TEST=True`, `FORCE_NEW_RUN=False`, preserving
+   outputs before sharing. The notebook does not push or upload automatically.
+
+The fixed coexistence illustration is `video02_candidates__000001`: its original
+image shows a blue screen-like reflection on the left, bright windows, and a dark
+facade. It was chosen by frame order and inspected before composed SAM results.
+This visual evidence does not label all self57/ACDC images as dual-artifact cases.
+Use the shared full-dataset scores plus this paired qualitative example, and
+state that ACDC lacks verified reflection-severity labels. A harmful composition
+is still a valid result and belongs in both the final report and presentation.
+
+Local validation is recorded in
+[`results/combined/implementation_checks.json`](results/combined/implementation_checks.json):
+33 tests passed; all seven notebook code cells executed without errors; four real
+smoke frames produced eight final inputs and eight intermediate PNGs; preparation
+replay skipped recomputation and preserved input/GT hashes. No real SAM query has
+run for this extension. macOS NumPy matrix-product warnings were retained, with
+zero difference from independent scalar luma accumulation. The four self57
+intermediate images were also pixel-identical to their archived standalone B/R
+inputs. CUDA smoke, full inference and composed semantic scores remain pending.

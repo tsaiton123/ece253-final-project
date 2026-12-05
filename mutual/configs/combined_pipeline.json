@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "experiment": "combined_exposure_reflection_extension",
+  "frozen_local_date": "2026-12-04",
+  "selection_metrics": "mutual/results/acdc_train400/metrics.json",
+  "selection_policy": "Choose highest pooled train400 mIoU within exposure (A/B/Exposure-slot) and reflection (Li-Brown 0.5/1.0/RDNet), excluding Original. Fix both components; report both orders without val tuning.",
+  "components": [
+    "b_local",
+    "lb_half"
+  ],
+  "branches": [
+    "exposure_then_reflection",
+    "reflection_then_exposure"
+  ],
+  "intermediate_encoding": "RGB_uint8_round_to_nearest",
+  "datasets": {
+    "acdc_val106": {
+      "metrics": "mutual/results/acdc_val106/metrics.json",
+      "frames": 106,
+      "prompts": 4,
+      "new_predictions": 848
+    },
+    "self_collected57": {
+      "metrics": "mutual/results/self_collected57/metrics.json",
+      "frames": 57,
+      "prompts": 5,
+      "new_predictions": 570
+    }
+  },
+  "self57_summary_sha256": "f120fd56ce8d055d66eb5054ed01724a67bf67cb57a73abbc4a3d4aa60278928",
+  "frozen_sha256": {
+    "mutual/results/acdc_train400/metrics.json": "47f5e98e2eb1fcd339ef2059a9654ca5c6e635f0de255b35aca799535045cc87",
+    "mutual/results/acdc_val106/metrics.json": "241032383a796b12083afb1488203f670a8e747d22e496665b6019eef9689774",
+    "mutual/results/self_collected57/metrics.json": "f97f20a9a371f1e311072073f9836e857735fbcf3f5748d2738eedf07f853832",
+    "configs/baseline.json": "dd13998b02adf3e7cf41a26f44ff1bf6f84b878c486bf827c61c608bf947a0ca",
+    "mutual/configs/self_collected57_sam.json": "0b141759203b76d79865dc4e28c2794adf2e2ee3fa88b3ba634afbff638b5bc4",
+    "yun_tong/configs/classical_pilot.json": "8d7f3065df168d91390f3031df96c991d88e8d118c0f079fe8ad4a3c1785a46e",
+    "gary/configs/li_brown_pilot.json": "7e19cf40dff6163b113df1841f64ea3f03ca1185917270ed9c65fdefcb790a74",
+    "mutual/configs/acdc_val106_selection.json": "9a5765eb5c6589679bb0bc71f039378b9d3d8a5e7b2a5d7c3c58df904dfa9e01",
+    "mutual/configs/acdc_train400_selection.json": "bc9de3d1e7339122286ca0411722efbf5434f2a77211575ca55fbbbd400913b1",
+    "evaluation/semantic.py": "c676cd2edf3ab9acc214120d5da69a9a32f5324a66776825adf81e09080db237",
+    "mutual/self_collected57.py": "5526cbdc4b6e9029ec24bfadbb1dcd6878d58b5ec925478e2ab1d43122bd30c6",
+    "yun_tong/exposure/classical.py": "9259bf379ec743b0a839e426e8b498c4d510901a2e0786c0a43c73e92d7a78ad",
+    "gary/reflection/li_brown.py": "bb389b797a57b58ff67df65bbd12222e0421b659ad4b2400401ced0b4dcd8577"
+  },
+  "limitations": [
+    "This composition extension was specified after single-method validation results had already been reviewed; it is not a fresh blind validation study. Component selection uses only frozen train400 scores.",
+    "ACDC is a nighttime transfer benchmark without verified reflection-severity labels. Do not label every ACDC or self57 frame as containing both artifacts.",
+    "Self57 GT is provisional literal polygon coverage. Reuse archived masks, separate 41 road development and 16 helicopter demo frames, and never call them held-out test data.",
+    "No hyperparameter tuning, fine-tuning, extra learned-preprocessor downloads, or combined-branch selection based on val results.",
+    "Reference scores are reused as pinned aggregates, not imported prediction caches. Formal comparisons require the same SAM provenance, CUDA device, packages and preprocessing environment."
+  ],
+  "combined_artifact_example": {
+    "frame": "video02_candidates__000001",
+    "selection": "First filename-sorted frame of road clip 02, fixed before composed SAM results.",
+    "visual_evidence": "Blue screen-like reflection on the left, bright windows and dark facade in the same original image. Source-image visual inspection; not a severity label for the whole dataset."
+  }
+}

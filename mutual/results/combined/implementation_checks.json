@@ -1,0 +1,83 @@
+{
+  "status": "cpu_smoke_verified_gpu_inference_pending",
+  "verified_local_date": "2026-12-04",
+  "protocol_sha256": "5cd19ba9ee6ad58defa4f56b980ee88e9ba683852c47a4c358e2a404be2bc387",
+  "runner_sha256": "4e5dfb7e97a5569cce6980f3754d5d72bd201e2522e410de529ce94979ed000e",
+  "notebook_sha256": "6aa82555dca209209c948baded0775835d67bdf6b8f72c3f156a632c362c951d",
+  "executed_notebook_code_cells": 7,
+  "tests": {
+    "passed": 33,
+    "suites": [
+      "tests.test_combined",
+      "tests.test_exposure",
+      "tests.test_li_brown",
+      "tests.test_semantic"
+    ],
+    "SAM_in_tests": "Synthetic only; tests do not establish GPU model quality."
+  },
+  "runs": [
+    {
+      "dataset": "acdc_val106",
+      "run_directory": "outputs/mutual/combined/smoke/acdc_val106/20261205T024617_076841Z",
+      "signature": "02c54fb84aa419a60b2efa931d81fe817cfff1dcd25c5681089fb08e7356df3c",
+      "frames": [
+        "GOPR0351_frame_000033",
+        "GOPR0356_frame_000321"
+      ],
+      "inputs": 4,
+      "intermediates": 4,
+      "fresh_SAM_queries": 0,
+      "preparation_replay_verified_without_recomputation": true,
+      "native_grid_and_finite_rgb_checked": true,
+      "maximum_scalar_luma_error": 0.0,
+      "recorded_numpy_warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "figures_visually_reviewed": [
+        "outputs/mutual/combined/smoke/acdc_val106/20261205T024617_076841Z/figures/GOPR0351_frame_000033_inputs.png",
+        "outputs/mutual/combined/smoke/acdc_val106/20261205T024617_076841Z/figures/GOPR0356_frame_000321_inputs.png"
+      ]
+    },
+    {
+      "dataset": "self_collected57",
+      "run_directory": "outputs/mutual/combined/smoke/self_collected57/20261205T024617_252856Z",
+      "signature": "49f16d26426b4c80662fa2c36bd5314386116ce73194d69f574d9e5ee43d840a",
+      "frames": [
+        "video02_candidates__000001",
+        "video01_candidates__000017"
+      ],
+      "inputs": 4,
+      "intermediates": 4,
+      "fresh_SAM_queries": 0,
+      "preparation_replay_verified_without_recomputation": true,
+      "native_grid_and_finite_rgb_checked": true,
+      "maximum_scalar_luma_error": 0.0,
+      "recorded_numpy_warnings": [
+        "divide by zero encountered in matmul",
+        "invalid value encountered in matmul",
+        "overflow encountered in matmul"
+      ],
+      "figures_visually_reviewed": [
+        "outputs/mutual/combined/smoke/self_collected57/20261205T024617_252856Z/figures/video01_candidates__000017_inputs.png",
+        "outputs/mutual/combined/smoke/self_collected57/20261205T024617_252856Z/figures/video02_candidates__000001_inputs.png"
+      ]
+    }
+  ],
+  "self57_first_stage_comparison": {
+    "checked_images": 2,
+    "checked_intermediate_images": 4,
+    "source": "Archived original self57 run inputs for b_local and lb_half",
+    "differing_uint8_components": 0
+  },
+  "warning_review": "macOS NumPy matmul warnings were retained. Independent scalar luma accumulation was identical (zero error); output pixels were finite/on the native grid. Four self57 intermediate images were pixel-identical to archived standalone inputs.",
+  "pending": [
+    "Real CUDA smoke: 36 prompts and zero-new-query replay",
+    "Full CUDA val106: 848 fresh prompt predictions",
+    "Full CUDA self57: 570 fresh prompt predictions",
+    "Inspect composed semantic results and update final report/presentation"
+  ],
+  "real_GPU_inference_performed": false,
+  "prior_seven_method_results_modified": false
+}
