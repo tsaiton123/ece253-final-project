@@ -22,3 +22,36 @@ tectonic --outdir build/latex latex/main.tex
 或上傳整個資料夾到 Overleaf，使用 `main.tex` / pdfLaTeX；不要只上傳 `.tex` 而漏掉 `.bib`、`.sty`、`.bst` 或圖片。
 
 模板來源：[ICASSP 2027 paper kit](https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php)。保留原始檔案及其版權說明。此處未收錄舊版草稿、課程 handout 或編譯暫存檔。
+
+## English final-report draft (December 3, 2026)
+
+`final_report.tex` is a separate report based on completed train400, val106,
+and self57 runs. It preserves the proposal in `main.tex`. The draft follows
+Handout #2's report sections and reuses the existing ICASSP style; a final-report
+page limit has not been confirmed. The user confirmed equal team contributions:
+Yun-Tong Tsai 50% and Gary Weng 50%. Self57 is development/demo data with provisional polygon
+targets, and the independent raw val106 archive audit remains outstanding.
+
+The reviewed six-page PDF is [final_report_draft.pdf](final_report_draft.pdf).
+This December 3 draft covers the original seven-condition benchmarks. It does
+not yet include Gary's December 4 reflection-parameter sweep (`b7f8ed7`) or the
+pending two-order combined-pipeline results; it is not the final submission.
+
+Compile from the repository root:
+
+```bash
+mkdir -p build/final_report
+tectonic --keep-logs --outdir build/final_report latex/final_report.tex
+```
+
+The included `figures/final/` assets are sufficient for compilation. To regenerate
+them, use the project's Python environment to run `latex/build_report_assets.py`.
+This requires the audited local self57 raw run under `outputs/mutual/` for the
+qualitative panels, but performs no model inference. Numeric tables are generated
+from `mutual/results/{acdc_train400,acdc_val106,self_collected57}/metrics.json`;
+the script checks the saved pooled scores against their confusion matrices.
+`figures/final/provenance.json` records hashes and the qualitative selection rule.
+
+For Overleaf, upload this entire LaTeX directory and select `final_report.tex`
+as the main document. Both bibliography files, the style files, and
+`figures/final/` must be included. Compile with pdfLaTeX and BibTeX.

@@ -1,0 +1,38 @@
+{
+  "source_metrics_sha256": {
+    "mutual/results/acdc_train400/metrics.json": "47f5e98e2eb1fcd339ef2059a9654ca5c6e635f0de255b35aca799535045cc87",
+    "mutual/results/acdc_val106/metrics.json": "241032383a796b12083afb1488203f670a8e747d22e496665b6019eef9689774",
+    "mutual/results/self_collected57/metrics.json": "f97f20a9a371f1e311072073f9836e857735fbcf3f5748d2738eedf07f853832"
+  },
+  "checks": "All published pooled confusion matrices reproduce the stored scores exactly.",
+  "qualitative_frame": "video03_candidates__000011",
+  "selection_rule": "First selected frame of road clip 03.",
+  "qualitative_input_sha256": {
+    "data/external/self_collected57_v1/images/video03_candidates__000011.png": "d7324535ff40ed6c10b8310b770d09c9eb88d349a8267b43f4e44e4f32960634",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/targets/video03_candidates__000011.png": "c5d6efdfdc92ab78181dfeed48c5ef7817b32b810bd2d7c9241bc27b4b76614e",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/inputs/video03_candidates__000011__original.png": "d7324535ff40ed6c10b8310b770d09c9eb88d349a8267b43f4e44e4f32960634",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/semantic/video03_candidates__000011__original.png": "d9f76885b2572b8dcdffd86f169842effe6ed12df325e8fb5d271edc6221f703",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/inputs/video03_candidates__000011__a_global.png": "75588ae095ca3a3b3463ae5ba7638766d7b19072739751d042e153167e81e846",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/semantic/video03_candidates__000011__a_global.png": "5182c97370c6e8525c29aa12fa4fe112e6a97c504a43b99215eec49619c573c9",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/inputs/video03_candidates__000011__b_local.png": "468e5efda671c2ae9df5844d17f9ab62fed58e44faaac68a780584e4128d707c",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/semantic/video03_candidates__000011__b_local.png": "7423917f0139f887980ad000b3471477e81a30fcf98601398a7330c71fe11046",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/inputs/video03_candidates__000011__lb_half.png": "10dc34280cf60bdddd834cd84635232d8b6e37bf37a5aebdf8ca4c09eff7032d",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/semantic/video03_candidates__000011__lb_half.png": "fc4c25890629d17900a90a98a8841977bc7b0fadd0158bae2d38a3012617cee2",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/inputs/video03_candidates__000011__lb_full.png": "615da1d50bc8d1432d6a4b5b5b8e0585e5d09e57d02a2823bd1835349781046b",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/semantic/video03_candidates__000011__lb_full.png": "0484cd4cb0a23f212544e08f1417e7c346d70766af8986d812d01a2da17fa8c8",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/inputs/video03_candidates__000011__exposure_slot.png": "1f891de373b28c32270337ee53134e625086b3875ba6e29b38ec0a6b09246272",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/semantic/video03_candidates__000011__exposure_slot.png": "ad3923206e44c16febb030edaac56b1c7959f0587f7c3c41c5b136e12f89b137",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/inputs/video03_candidates__000011__reflection_ai.png": "52c73eedba60fcb01914e58f7a4e022b4ac1127e182fb71ef0567bd84c173182",
+    "outputs/mutual/self_collected57/20261130T193628_234140Z/semantic/video03_candidates__000011__reflection_ai.png": "154dee61d124952891cc85a209bfbf60cec07ca37a10f977736f6b7af43ee7b2"
+  },
+  "new_inference_calls": 0,
+  "assets_sha256": {
+    "class_rows.tex": "f63b0fe7255fa2f9e89ecaa73985bd33f975e12eea98f0e689720c800db97d55",
+    "main_rows.tex": "f24197f144556595024fed50a5ebcc231aef65a82111a3bac318943b1188b642",
+    "miou_changes.pdf": "387ea7cd30d53283f9c401ea4c136f1e87f3e0c54ffb04241a6ffa1336a2d4f2",
+    "miou_changes.png": "fb12357befe37ada23ab65d6b475c4d154fd9dca3d04e2c203b5fc3c5310b9e2",
+    "road_qualitative.png": "9dca25bcd9e041fc3231b9e0eaf42b11bea4d8f08c55cad47f992e66b638a61f",
+    "runtime_rows.tex": "329a6bb839f7bfcd5cd909142c95c457e274b49c3a6c58a98058c8410cb47d49",
+    "sequence_rows.tex": "f2994dcd79e9610bf0430d6a6ddb0576ca0ca1592de6adedc1f6d969b790d2b0"
+  }
+}

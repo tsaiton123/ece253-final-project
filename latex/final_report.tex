@@ -1,0 +1,488 @@
+\documentclass[letterpaper]{article}
+% Existing, unmodified ICASSP style. Final-report page limit is not yet specified.
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{spconf,amsmath,amssymb,graphicx}
+\usepackage{booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+\title{Nighttime Road Object Segmentation through Windshields:\\Exposure Adjustment and Reflection Removal for SAM 3}
+\name{Yun-Tong Tsai \qquad Gary Weng}
+\address{Team Helicopter \quad $|$ \quad ECE 253 -- Digital Image Processing\\
+Final Report Draft -- December 3, 2026}
+\begin{document}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\begin{abstract}
+We evaluate whether exposure correction and reflection removal improve
+nighttime semantic segmentation with a frozen SAM 3 model. Seven input
+conditions include the original image, two classical exposure adjustments,
+two strengths of classical Li--Brown layer separation, pretrained
+Exposure-slot, and pretrained RDNet. Experiments cover 400 ACDC night
+training images, 106 night validation images, and 57 manually annotated
+self-collected frames. On ACDC validation, global and local exposure
+adjustments both reach 63.47\% four-class mean intersection over union
+(mIoU), compared with 62.48\% for the original input. Neither learned
+preprocessor improves overall validation mIoU. On 41 self-collected road
+frames, half-strength Li--Brown attains 46.90\% five-class mIoU versus
+46.65\% for the original; these development results remain provisional
+because annotation conventions require further review. The remaining
+16 helicopter frames are reported separately as a demonstration. Results
+show that preprocessing benefits depend on the data and class, and that
+stronger correction does not reliably improve downstream segmentation.
+\end{abstract}
+\begin{keywords}
+Nighttime driving, semantic segmentation, SAM 3, exposure correction, reflection removal
+\end{keywords}
+
+\section{Introduction and Motivation}
+Nighttime driving images contain dark vehicles and facades alongside
+bright traffic lights, headlights, and signs. Imaging through glass adds
+reflected interior structures and light sources. These effects can conceal
+boundaries or introduce structures unrelated to the outdoor scene. A
+preprocessor may make an image more visible while changing the evidence
+used by a segmentation model. Consequently, an enhancement that looks
+better need not produce a more accurate semantic map.
+
+We study this question by holding Segment Anything Model 3
+(SAM 3)~\cite{carion2025sam3} fixed and changing only its input image.
+Yun-Tong investigates exposure adjustment, and Gary investigates reflection
+removal. For each artifact, we compare conventional processing with a
+released learned model. The study provides (i) reproducible implementations
+and native-grid adapters, (ii) a common semantic evaluation pipeline for
+overlapping instance predictions, and (iii) positive and negative comparisons
+on public and self-collected data.
+
+The completed study differs from the proposal in several respects.
+We use ACDC semantic labels rather than the planned BDD100K box evaluation,
+and evaluate class coverage with semantic IoU rather than instance AP.
+Our self-collected release contains 57 development/demo frames, not a new
+held-out driving test. Combined exposure/reflection processing, temporal
+consistency, and reference-based restoration metrics remain future work.
+
+\section{Related Work and Method Selection}
+\subsection{Exposure adjustment}
+Global intensity curves are inexpensive and interpretable, but apply the
+same mapping to pixels with equal brightness regardless of their
+surroundings. Edge-aware base/detail decomposition offers spatial
+adaptation. Guided filtering~\cite{he2010} uses a local linear model with a
+guidance image; using the image itself as guidance allows smoothing while
+retaining major edges. We use this operation in our local exposure branch.
+Its advantage is explicit control without training; its limitation is that
+illumination and meaningful scene structure are not perfectly separable.
+
+Exposure-slot~\cite{jung2025} groups features by exposure using
+hierarchical slot-in-slot attention and learned prompts.
+This permits region-dependent correction beyond a fixed global curve.
+However, a pretrained correction model is not optimized for our frozen
+segmenter or nighttime windshield domain. We evaluate the official
+two-level MSEC-trained checkpoint without fine-tuning.
+
+\subsection{Reflection removal}
+The approximate model $I=T+R$ expresses an observed image as transmission
+plus reflection. Recovering both layers from one image is ambiguous.
+Li and Brown~\cite{li2014relative} impose different gradient statistics
+for layers with different smoothness. This offers an interpretable
+classical baseline, but sharp reflections, blurred road objects, or
+legitimate smooth background regions can challenge the assumption.
+
+RDNet~\cite{zhao2025rdnet} uses reversible feature processing to retain
+information during transmission/reflection separation, with a
+transmission-rate-aware prompt mechanism. Learned priors can handle
+structures beyond a simple smoothness rule. Their applicability to our
+nighttime scenes, however, must be measured rather than assumed.
+We use the released checkpoint without training or task-specific tuning.
+
+\subsection{Promptable downstream segmentation}
+SAM 3 supports concept-based segmentation from text or visual prompts
+\cite{carion2025sam3}. Fixed text prompts let us evaluate every input
+condition without supplying image-specific points or boxes. We use
+independent image inference, not video tracking. The project measures the
+behavior of this particular frozen model and prompt configuration; it
+does not establish a universal ranking of enhancement algorithms.
+
+\section{Processing Pipeline}
+Figure~\ref{fig:pipeline} summarizes the common pipeline. All seven
+conditions start from the same working RGB frame. Enhancement preserves
+its spatial grid, and the same prompts, model, acceptance thresholds, and
+ground truth are used for every condition. Exposure and reflection methods
+are evaluated individually; no combined branch is included.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, node distance=3.5mm,
+ box/.style={draw,rounded corners=1pt,align=center,text width=7.3cm,inner sep=4pt},
+ >={Stealth[length=1.8mm]}]
+\node[box] (rgb) {Fixed RGB frame on its native image grid};
+\node[box,below=of rgb] (pre) {One of seven input conditions\\
+Original $|$ A $|$ B $|$ Li--Brown 0.5 / 1.0\\Exposure-slot $|$ RDNet};
+\node[box,below=of pre] (sam) {Frozen SAM 3; fixed class prompts and thresholds};
+\node[box,below=of sam] (map) {Instance masks $\rightarrow$ one semantic map\\
+Resolve cross-class overlap by prediction score};
+\node[box,below=of map] (score) {Ignore fixed GT conflict pixels; pool pixel counts\\
+Per-class IoU and mean IoU; compare with Original};
+\draw[->] (rgb)--(pre); \draw[->] (pre)--(sam);
+\draw[->] (sam)--(map); \draw[->] (map)--(score);
+\end{tikzpicture}
+\caption{Controlled evaluation. Ground truth is used for scoring only;
+it is not an input to enhancement or SAM 3.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Classical exposure branches A and B}
+Let $I\in[0,1]^3$ be display-encoded RGB and
+$Y=0.2126I_R+0.7152I_G+0.0722I_B$. This is an encoded luma proxy,
+not physical linear-light luminance. Define
+\begin{align}
+ z&=y^\gamma, \qquad u=\max\{(z-k)/(1-k),0\},\\
+ F(y)&=z-a(1-k)u^2(1-u),
+\end{align}
+with $\gamma=0.85$, knee $k=0.75$, and strength $a=1$.
+The gamma step lifts intermediate intensities; the upper-range correction
+moderates that lift while preserving the endpoints. It cannot recover
+detail already lost to saturation.
+
+Branch A applies $Y'=F(Y)$ globally. Branch B first obtains a self-guided
+base $B=\operatorname{GF}(Y,Y)$ with radius 16 and regularization
+$10^{-3}$, then applies
+\begin{equation}
+ Y'=\frac{(Y+\epsilon)(F(B)+\epsilon)}{B+\epsilon}-\epsilon,
+ \qquad \epsilon=10^{-6}.
+\end{equation}
+This adjusts the base while approximately preserving the multiplicative
+detail ratio. Both branches scale RGB by $Y'/Y$, leave nearly black pixels
+unchanged when $Y\leq\epsilon$, and clip to $[0,1]$. Outputs are rounded
+to RGB uint8 and saved as lossless PNG. Guided-filter windows are truncated
+and normalized at image boundaries. These parameters were fixed in the
+pilot configuration, not optimized on validation scores.
+
+\subsection{Classical reflection branches}
+Our NumPy implementation follows the released Li--Brown MATLAB demo's
+layer-separation schedule: $\lambda=50$, threshold parameter 0.05, and
+three iterations with $\beta=20,40,80$. It uses circular FFT boundaries
+without additional padding. The global offset uses a Newton solve of the
+paper's squared-hinge objective (Eq.\ 9), replacing the released iterative
+offset loop after convergence problems in our pilot. The implementation
+was checked against a line-by-line NumPy transcription; it was not
+validated by running MATLAB itself.
+
+We retain the estimated transmission $\widehat T$ without the demo's
+display-only brightness multiplication and form
+\begin{equation}
+ J_s=(1-s)I+s\widehat T, \qquad s\in\{0.5,1.0\}.
+\end{equation}
+The partial-strength branch preserves some original evidence when full
+separation changes useful scene content. This blend and the offset
+implementation are project adaptations, not newly trained models.
+
+\subsection{Learned exposure and reflection branches}
+Exposure-slot uses \texttt{MSEC\_level2.pth}. Its adapter accepts RGB
+float values in $[0,1]$, reflect-pads the bottom/right edges to a multiple
+of four, and crops the output back to the original grid. It does not
+receive a ground-truth image. RDNet uses
+\texttt{rdnet-26.4849.ckpt}; the final output's transmission channels
+provide the corrected RGB image. Its adapter reflect-pads to a multiple
+of 32 and crops back. This differs from the official evaluation script's
+resize-to-multiple procedure and preserves registration with our masks.
+Neither adapter uses tiling, extra ImageNet normalization, or fine-tuning.
+Outputs are clamped, quantized, and saved using the same RGB convention.
+
+\section{Datasets and Ground Truth}
+\subsection{ACDC night data}
+ACDC supplies pixel-annotated adverse-condition driving
+images~\cite{sakaridis2021acdc}. We use all 400 images in our frozen night
+training manifest for development and all 106 in the night validation
+manifest for evaluation, at $1920\times1080$ pixels. ``Train'' describes
+the dataset split: no network is trained on these images in this study.
+Validation contains 56 frames from GOPR0351 and 50 from GOPR0356.
+Train and validation image IDs and RGB bytes are disjoint, but the sequence
+names occur in both splits. Thus this is an image-disjoint validation
+comparison, not evidence of transfer to entirely unseen recording sequences.
+
+We map ACDC train IDs 13, 2, 6, and 7 to car, building, traffic light, and
+sign. Other labeled categories remain valid background; ID 255 is ignored.
+Vegetation is not relabeled as tree. The SAM prompt \texttt{sign} is
+broader than the dataset's traffic-sign annotation, so false positives can
+reflect this scope mismatch. Our four-class scores are not official
+19-class ACDC results. The benchmark supplies a night-driving comparison,
+not a controlled measure of windshield-reflection severity.
+
+\subsection{Self-collected release}
+The frozen release contains 57 frames and 524 manual COCO polygon
+annotations from six clips. Frames are $720\times1280$ HDR-derived SDR
+working images. We report 41 road/windshield frames as development data
+and 16 helicopter frames as a separate demonstration. These selected
+frames have been used during project development and are not a held-out
+self-collected test set. Five labels are evaluated: car, building,
+traffic light, sign, and tree. The sign category includes commercial signs.
+
+Same-class polygons are unioned. A unique foreground class (car, traffic
+light, or sign) overrides overlapping building/tree polygons. Conflicts
+between foreground classes, or unresolved building/tree overlap, receive
+ignore label 255. The archived target maps contain 262,212 ignored pixels
+across the release, and the same ignore masks are used for every method.
+Unannotated pixels remain valid background.
+
+Results use literal polygon coverage and remain provisional. Visual
+review found both small traffic-light polygons around lit portions and
+larger polygons around housings, plus coarse boundaries and building/tree
+conflicts. Tree presence was checked during annotation, but an independent
+boundary/completeness review is still pending. These conventions limit
+interpretation of small numerical differences and comparisons with ACDC.
+
+\section{Evaluation and Experimental Setup}
+\subsection{From instances to semantic IoU}
+Each prompt produces candidate instances. We retain candidates with
+score at least 0.5 and binarize their masks at 0.5. Same-class coverage is
+unioned; if different classes overlap, the highest-scoring accepted
+instance determines the pixel label. Equal scores follow the frozen
+processing order. Pixels uncovered by an accepted prediction are background.
+The stored candidate floor is 0.01, and no additional NMS is applied.
+
+For class $c$, valid ground-truth and prediction pixels yield pooled
+true positives $TP_c$, false positives $FP_c$, and false negatives $FN_c$:
+\begin{align}
+ \operatorname{IoU}_c&=\frac{TP_c}{TP_c+FP_c+FN_c},\\
+ \operatorname{mIoU}&=\frac{1}{|\mathcal C_+|}
+       \sum_{c\in\mathcal C_+}\operatorname{IoU}_c.
+\end{align}
+Counts are summed across all images in each reported group before
+division; we do not average image-level mIoUs. $\mathcal C_+$ contains
+target classes with nonzero union. A class with no GT but some predicted
+pixels scores zero; a class absent from both receives N/A and is excluded.
+Background is excluded from the class mean but still contributes to
+foreground false positives and false negatives.
+
+Semantic IoU answers our question about class-region coverage without
+requiring one-to-one instance matches. Different prediction counts are
+allowed by both semantic IoU and instance AP; our metric choice reflects
+the objective, not an inability of AP to handle unequal counts. It does
+not measure instance separation, counting accuracy, or confidence ranking.
+
+\subsection{Frozen settings and completed runs}
+We use \texttt{facebook/sam3} at revision
+\texttt{3c879f39826c}, FP32, eager attention, and seed 253.
+Prompts are \texttt{car}, \texttt{building}, \texttt{traffic light}, and
+\texttt{sign}; self-collected inference adds \texttt{tree}.
+Masks are postprocessed onto the original frame grid. Enhancement source
+revisions, checkpoint hashes, settings, and input manifests are recorded
+in the repository. The ACDC validation protocol was frozen before the
+full run, with no validation-dependent parameter changes reported.
+
+Gary executed the completed batches on an NVIDIA RTX 4070 SUPER (12 GB)
+using Linux, Python 3.12, PyTorch 2.10, and CUDA 12.8. Seven conditions
+require 11,200 prompt predictions for train400, 2,968 for val106, and
+1,995 for self57: 16,163 fresh prompt predictions in total, across 3,941
+image--method inputs. These counts exclude development pilots and smoke
+checks. A prompt prediction is one class query, not a separate input frame.
+
+\begin{table*}[t]
+\centering
+\caption{Pooled semantic mIoU (\%) for every completed condition. Deltas
+are percentage points (pp) relative to Original within the same dataset.
+ACDC uses four classes; self-collected road uses five. Helicopter is a
+support-limited demonstration (Sec.\ \ref{sec:ownresults}), not a road test.
+Self-collected scores use provisional archived polygon targets.}
+\label{tab:main}
+\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& ACDC train & ACDC val & Val $\Delta$ & Own road & Road $\Delta$ & Helicopter\\
+Condition & 400 frames & 106 frames & (pp) & 41 frames & (pp) & 16 frames\\
+\midrule
+\inputrows figures/final/main_rows.tex
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/final/miou_changes.pdf}
+\caption{Changes relative to each group's Original baseline. The panels
+retain different class scopes and should not be read as a common absolute
+accuracy scale. No confidence intervals or significance claims are made.}
+\label{fig:changes}
+\end{figure*}
+
+\section{Results and Discussion}
+\subsection{ACDC: modest gains from classical exposure}
+Table~\ref{tab:main} and Fig.~\ref{fig:changes} show the main comparisons.
+On train400, A and B improve mIoU by 0.72 and 1.06 pp, respectively.
+On val106, Original scores 62.48\%, and both A and B score 63.47\%
+after rounding, an improvement of approximately 0.99 pp. Their unrounded
+difference is below 0.001 pp; the results provide no practical evidence
+that guided-filter complexity outperforms the global curve here.
+
+Both classical exposure branches improve all four pooled validation
+class IoUs (Table~\ref{tab:classes}). Their largest gains are on signs:
+Original is 39.73\%, A is 42.27\%, and B is 42.34\%. This is consistent
+with modest exposure changes improving the evidence used for some dark
+or low-contrast regions, although the experiment does not isolate a
+causal mechanism. The small aggregate gains are descriptive: we have not
+estimated confidence intervals or established statistical significance.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{ACDC val106 pooled per-class IoU (\%).}
+\label{tab:classes}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Car & Building & Light & Sign\\\midrule
+\inputrows figures/final/class_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+Exposure-slot reaches 61.12\% validation mIoU, 1.35 pp below Original,
+despite a small 0.29 pp improvement on train400. Its validation car IoU
+drops from 78.64\% to 71.62\%, while light and sign IoUs increase.
+RDNet scores 59.72\%, 2.76 pp below Original. It improves light IoU by
+1.95 pp but reduces building IoU by 10.62 pp. These class tradeoffs show
+why visual enhancement or a gain on one target is insufficient evidence
+of an overall segmentation improvement.
+
+Li--Brown at strength 0.5 reduces validation mIoU by 1.08 pp; full
+strength reduces it by 6.48 pp and lowers all four class scores. Strong
+separation may alter structures that SAM uses, or the relative-smoothness
+assumption may not fit these scenes. These are plausible interpretations,
+not verified diagnoses of physical reflection removal: clean transmission
+references and reflection-severity labels are unavailable in this study.
+
+\subsection{Variation across validation sequences}
+Table~\ref{tab:sequence} provides a consistency check beyond the pooled
+number. A and B improve over Original in both validation sequences.
+Exposure-slot improves GOPR0351 by 1.25 pp but decreases GOPR0356 by
+5.29 pp. This reversal cautions against selecting a method from one
+visually appealing example. Only two validation sequence groups are
+present, so these comparisons do not establish broad scene-level robustness.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{7pt}
+\caption{Validation mIoU (\%) pooled separately by sequence.}
+\label{tab:sequence}
+\begin{tabular}{lrr}
+\toprule
+Condition & GOPR0351 (56) & GOPR0356 (50)\\\midrule
+\inputrows figures/final/sequence_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Self-collected road and helicopter data}\label{sec:ownresults}
+On the 41 road frames, Original obtains 46.65\% five-class mIoU.
+Half-strength Li--Brown has the highest observed value, 46.90\%, a gain
+of only 0.25 pp. A and B reduce the score by 0.82 and 0.94 pp; Exposure-slot
+and RDNet reduce it by 1.57 and 2.39 pp. Full-strength Li--Brown drops
+3.10 pp. These results reinforce that the preferred branch depends on
+the evaluated data. We do not recommend a universal preprocessing winner
+from this small development sample or interpret its scores as directly
+comparable to ACDC's four-class scores.
+
+Figure~\ref{fig:qualitative} shows stored inputs, semantic outputs, and
+manual targets from road clip 03. Selected by frame order rather than
+score, this example illustrates local differences; the pooled tables
+provide the aggregate comparison.
+
+The 16 helicopter frames contain building GT and sparse sign GT, with no
+car, traffic-light, or tree GT pixels. Original building IoU is 50.25\%.
+Its car/tree false positives and zero sign overlap contribute zero IoU;
+traffic light is absent from both prediction and GT and is excluded.
+Thus Original's 12.56\% mean averages four nonzero-union classes, not five
+well-supported categories. All seven branches follow this four-class
+nonzero-union pattern in the saved run. The demonstration is kept separate
+to avoid presenting this class-support effect as ordinary road accuracy.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/final/road_qualitative.png}
+\caption{Full-frame semantic overlays for
+\texttt{video03\_candidates\_\_000011}, the first selected frame of road
+clip 03. Each prediction is overlaid on its own saved model input; GT is
+overlaid on Original. Gray regions are the same ignored GT pixels for all
+conditions. This is a qualitative development example with provisional
+polygon boundaries, not a separate test or a substitute for pooled IoU.}
+\label{fig:qualitative}
+\end{figure*}
+
+\subsection{Runtime and practical cost}
+Table~\ref{tab:runtime} reports mean recorded times on val106. SAM time
+includes all four class prompts for one image--method input. A costs
+approximately 0.113 s of preprocessing versus 0.262 s for B, while their
+validation scores are practically tied. Exposure-slot is fast in this
+measurement but has lower aggregate accuracy. Li--Brown and RDNet add
+about 2.4--2.5 s before the approximately 2.94 s SAM stage.
+
+These are single-pass diagnostic measurements without SAM warmup;
+enhancement backend checks are excluded. They are not a standardized
+latency benchmark and do not include every storage/runner overhead.
+In particular, they do not establish real-time driving performance.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{8pt}
+\caption{Recorded mean seconds per image--method input on val106.
+SAM covers four prompts; preprocessing is measured separately.}
+\label{tab:runtime}
+\begin{tabular}{lrr}
+\toprule
+Condition & Preprocessing & SAM\\\midrule
+\inputrows figures/final/runtime_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility and Limitations}
+Run artifacts include manifests, source/checkpoint hashes, settings,
+per-image scores, and confusion matrices. Report tables are generated from
+saved metrics, whose pooled scores were reproduced from those matrices.
+A file-by-file self57 audit also reconstructed all 399 semantic maps and
+scores from 1,995 saved instance-prediction files. For val106, committed
+counts and logs were checked; independent verification of the separate
+raw prediction archive remains pending.
+
+Regenerating self57 targets on macOS changed three boundary pixels in
+two images despite identical source annotations. Gary reported exact
+pixel and byte agreement for all 57 targets regenerated on Linux.
+The cross-platform cause remains unresolved; all reported comparisons
+use the unchanged archived targets.
+
+Our own data are small, correlated within clips, and used for development.
+Annotation extent and class definitions differ across datasets.
+Traffic-light GT appears in only 22 of 106 ACDC validation frames.
+Although mIoU weights classes equally, larger pixel regions influence each
+pooled class IoU. Instance separation is not assessed.
+
+Without clean references, standardized image-quality metrics, temporal
+tests, or combined-method ablations, semantic scores cannot establish
+visual restoration quality or physical reflection removal. Results apply
+to the fixed prompts, thresholds, adapters, and checkpoints tested here.
+
+\section{Conclusion and Future Work}
+Simple exposure correction improves ACDC night validation mIoU by
+approximately 0.99 pp, but this benefit does not transfer to the current
+own-road development set. There, half-strength Li--Brown is only 0.25 pp
+above Original. Neither learned preprocessor improves aggregate validation
+accuracy. These results support evaluating preprocessing through the
+downstream task and retaining both the original baseline and negative results.
+
+Next steps are raw validation-archive verification, human annotation
+review with versioned corrections, and collection of independent test
+drives with more small-object support. Future experiments can evaluate
+method composition, selective enhancement, task-aware adaptation, and
+clean-reference or temporal metrics under a fixed development protocol.
+
+\section{Team Contributions}
+Yun-Tong Tsai led the exposure work: classical A/B processing,
+Exposure-slot integration, shared SAM/semantic evaluation infrastructure,
+dataset packaging, and report integration. Gary Weng led the reflection
+work: Li--Brown implementation and adaptation, RDNet integration, and
+execution of the complete GPU evaluation batches. Both members contributed
+to data collection, frame selection, annotation preparation, and result
+discussion. \textbf{Contribution percentages: Yun-Tong Tsai 50\%;
+Gary Weng 50\%.}
+
+\bibliographystyle{IEEEbib}
+\bibliography{references,final_references}
+\end{document}
