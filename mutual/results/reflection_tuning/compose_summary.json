@@ -1,0 +1,390 @@
+{
+  "self57": {
+    "settings": {
+      "original": {
+        "road_windshield": {
+          "mIoU": 46.650164333185906,
+          "delta_pp": 0.0,
+          "per_class_IoU": {
+            "car": 37.81061523426093,
+            "building": 78.50472967181479,
+            "traffic light": 20.055202583064265,
+            "sign": 51.080251597479744,
+            "tree": 45.800022579309825
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 12.561862228490304,
+          "delta_pp": 0.0,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 50.247448913961215,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "lb_lam50_thr0.05_it3_s0.5_gnone": {
+        "road_windshield": {
+          "mIoU": 46.897870769874515,
+          "delta_pp": 0.2477064366886106,
+          "per_class_IoU": {
+            "car": 41.9545946016628,
+            "building": 77.66157157823447,
+            "traffic light": 19.53734099302421,
+            "sign": 52.928399586731636,
+            "tree": 42.40744708971951
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 11.959309567898737,
+          "delta_pp": -0.6025526605915668,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 47.83723827159495,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "lb_lam1000_thr0.1_it1_s0.75_gnone": {
+        "road_windshield": {
+          "mIoU": 51.04873406865471,
+          "delta_pp": 4.398569735468804,
+          "per_class_IoU": {
+            "car": 62.16876862699758,
+            "building": 75.82934075238093,
+            "traffic light": 20.555127216653815,
+            "sign": 53.175171134908204,
+            "tree": 43.51526261233301
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 11.614254126763061,
+          "delta_pp": -0.9476081017272417,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 46.457016507052245,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "rd_sc0.875_s0.5_gnone": {
+        "road_windshield": {
+          "mIoU": 50.05199419160567,
+          "delta_pp": 3.4018298584197693,
+          "per_class_IoU": {
+            "car": 49.632794259897366,
+            "building": 78.15001123326182,
+            "traffic light": 21.050498031040075,
+            "sign": 54.62758307119858,
+            "tree": 46.79908436263055
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 12.559820679368155,
+          "delta_pp": -0.002041549122147601,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 50.23928271747262,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "cmp_ER_lb_lam50_thr0.05_it3_s0.5_gnone": {
+        "road_windshield": {
+          "mIoU": 46.60499528762328,
+          "delta_pp": -0.0451690455626208,
+          "per_class_IoU": {
+            "car": 38.91049242983719,
+            "building": 78.48601980151876,
+            "traffic light": 19.471813103098018,
+            "sign": 53.137618603347626,
+            "tree": 43.01903250031485
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 12.603795532538363,
+          "delta_pp": 0.04193330404806128,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 50.415182130153454,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "cmp_RE_lb_lam50_thr0.05_it3_s0.5_gnone": {
+        "road_windshield": {
+          "mIoU": 46.76144684163443,
+          "delta_pp": 0.11128250844852361,
+          "per_class_IoU": {
+            "car": 39.16429184218293,
+            "building": 77.79875350952116,
+            "traffic light": 19.502965841685416,
+            "sign": 53.06521755181299,
+            "tree": 44.276005462969636
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 12.25060198000226,
+          "delta_pp": -0.31126024848804335,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 49.00240792000904,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "cmp_ER_lb_lam1000_thr0.1_it1_s0.75_gnone": {
+        "road_windshield": {
+          "mIoU": 50.030790873547524,
+          "delta_pp": 3.38062654036162,
+          "per_class_IoU": {
+            "car": 55.148264113045286,
+            "building": 76.91142198437288,
+            "traffic light": 19.830731806203122,
+            "sign": 53.79199193416334,
+            "tree": 44.47154452995294
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 12.323054636969456,
+          "delta_pp": -0.2388075915208468,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 49.29221854787782,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "cmp_RE_lb_lam1000_thr0.1_it1_s0.75_gnone": {
+        "road_windshield": {
+          "mIoU": 49.373375711587094,
+          "delta_pp": 2.7232113784011913,
+          "per_class_IoU": {
+            "car": 50.55131583539557,
+            "building": 77.70500507808732,
+            "traffic light": 20.414730067929927,
+            "sign": 53.91792146442279,
+            "tree": 44.27790611209986
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 12.392796330856047,
+          "delta_pp": -0.169065897634256,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 49.57118532342419,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "cmp_ER_rd_sc0.875_s0.5_gnone": {
+        "road_windshield": {
+          "mIoU": 46.88430620423329,
+          "delta_pp": 0.23414187104738304,
+          "per_class_IoU": {
+            "car": 34.62496623882749,
+            "building": 78.17264721689541,
+            "traffic light": 21.47567075943611,
+            "sign": 55.350824549066104,
+            "tree": 44.79742225694135
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 12.545759083755042,
+          "delta_pp": -0.016103144735260533,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 50.18303633502017,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      },
+      "cmp_RE_rd_sc0.875_s0.5_gnone": {
+        "road_windshield": {
+          "mIoU": 47.31462224429308,
+          "delta_pp": 0.6644579111071802,
+          "per_class_IoU": {
+            "car": 36.60406981403582,
+            "building": 78.29299855368635,
+            "traffic light": 21.298392574145346,
+            "sign": 55.14592479992021,
+            "tree": 45.23172547967774
+          }
+        },
+        "helicopter_demo": {
+          "mIoU": 12.609909216409548,
+          "delta_pp": 0.04804698791924522,
+          "per_class_IoU": {
+            "car": 0.0,
+            "building": 50.43963686563819,
+            "traffic light": null,
+            "sign": 0.0,
+            "tree": 0.0
+          }
+        }
+      }
+    },
+    "official_input_check": {
+      "exposure_then_reflection": {
+        "identical_inputs": 57,
+        "frames": 57
+      },
+      "reflection_then_exposure": {
+        "identical_inputs": 57,
+        "frames": 57
+      }
+    }
+  },
+  "acdc_val106": {
+    "settings": {
+      "original": {
+        "acdc_val106": {
+          "mIoU": 62.4781604153956,
+          "delta_pp": 0.0,
+          "per_class_IoU": {
+            "car": 78.64482680818922,
+            "building": 75.80057243582874,
+            "traffic light": 55.73929659660176,
+            "sign": 39.727945820962695
+          }
+        }
+      },
+      "lb_lam50_thr0.05_it3_s0.5_gnone": {
+        "acdc_val106": {
+          "mIoU": 61.3938781928706,
+          "delta_pp": -1.0842822225250015,
+          "per_class_IoU": {
+            "car": 77.49868557042967,
+            "building": 73.99731868872246,
+            "traffic light": 55.62821739917738,
+            "sign": 38.45129111315288
+          }
+        }
+      },
+      "lb_lam1000_thr0.1_it1_s0.75_gnone": {
+        "acdc_val106": {
+          "mIoU": 61.78929578098138,
+          "delta_pp": -0.6888646344142213,
+          "per_class_IoU": {
+            "car": 77.62605153642234,
+            "building": 73.87793363901393,
+            "traffic light": 58.246417754702094,
+            "sign": 37.406780193787185
+          }
+        }
+      },
+      "rd_sc0.875_s0.5_gnone": {
+        "acdc_val106": {
+          "mIoU": 62.45508708173403,
+          "delta_pp": -0.023073333661571827,
+          "per_class_IoU": {
+            "car": 78.27815497517666,
+            "building": 74.54749219623264,
+            "traffic light": 56.66234850152843,
+            "sign": 40.332352653998385
+          }
+        }
+      },
+      "cmp_ER_lb_lam50_thr0.05_it3_s0.5_gnone": {
+        "acdc_val106": {
+          "mIoU": 62.29234504620186,
+          "delta_pp": -0.18581536919374253,
+          "per_class_IoU": {
+            "car": 78.13202635004536,
+            "building": 74.65058007594153,
+            "traffic light": 55.95849848209178,
+            "sign": 40.42827527672876
+          }
+        }
+      },
+      "cmp_RE_lb_lam50_thr0.05_it3_s0.5_gnone": {
+        "acdc_val106": {
+          "mIoU": 62.446816035271155,
+          "delta_pp": -0.03134438012444285,
+          "per_class_IoU": {
+            "car": 78.85039591373885,
+            "building": 74.99157659373998,
+            "traffic light": 56.88101782850188,
+            "sign": 39.06427380510398
+          }
+        }
+      },
+      "cmp_ER_lb_lam1000_thr0.1_it1_s0.75_gnone": {
+        "acdc_val106": {
+          "mIoU": 62.72636361274737,
+          "delta_pp": 0.24820319735177065,
+          "per_class_IoU": {
+            "car": 77.85991867723699,
+            "building": 75.05693762591699,
+            "traffic light": 58.57858612191694,
+            "sign": 39.41001202591855
+          }
+        }
+      },
+      "cmp_RE_lb_lam1000_thr0.1_it1_s0.75_gnone": {
+        "acdc_val106": {
+          "mIoU": 61.97619207429137,
+          "delta_pp": -0.5019683411042308,
+          "per_class_IoU": {
+            "car": 75.8848630272965,
+            "building": 74.73749924434834,
+            "traffic light": 58.391604822327245,
+            "sign": 38.89080120319339
+          }
+        }
+      },
+      "cmp_ER_rd_sc0.875_s0.5_gnone": {
+        "acdc_val106": {
+          "mIoU": 62.687165461586524,
+          "delta_pp": 0.2090050461909243,
+          "per_class_IoU": {
+            "car": 78.62940505787381,
+            "building": 75.70574926971835,
+            "traffic light": 56.49873131204556,
+            "sign": 39.91477620670836
+          }
+        }
+      },
+      "cmp_RE_rd_sc0.875_s0.5_gnone": {
+        "acdc_val106": {
+          "mIoU": 62.7510183703766,
+          "delta_pp": 0.2728579549809984,
+          "per_class_IoU": {
+            "car": 78.1062933842424,
+            "building": 75.82700835775847,
+            "traffic light": 55.86971787351811,
+            "sign": 41.20105386598738
+          }
+        }
+      }
+    },
+    "official_input_check": {
+      "exposure_then_reflection": {
+        "identical_inputs": 106,
+        "frames": 106
+      },
+      "reflection_then_exposure": {
+        "identical_inputs": 106,
+        "frames": 106
+      }
+    }
+  }
+}

@@ -289,3 +289,26 @@
 [04:42:15] acdc acdc_val106 [12/12] rd_sc0.75_s0.75_gnone: 61.72 mIoU (118s, 106 frames)
 [04:42:17] report: {"original_road_mIoU": 46.650164333185906, "leave_one_clip_out": {"li_brown": {"loco_mIoU": 44.22450937979125, "delta_pp": -2.425654953394657, "choices": {"video02_candidates": "lb_lam1000_thr0.1_it1_s0.75_gnone", "video03_candidates": "lb_lam2_thr0.15_it3_s0.75_gnone", "video04_candidates": "lb_lam1000_thr0.1_it3_s0.75_gnone", "video05_candidates": "lb_lam1000_thr0.05_it2_s1_gnone", "video06_candidates": "lb_lam200_thr0.15_it3_s1_gnone"}}, "rdnet": {"loco_mIoU": 48.55375878334248, "delta_pp": 1.903594450156576, "choices": {"video02_candidates": "rd_sc0.875_s0.5_gnone", "video03_candidates": "rd_sc0.875_s0.5_gnone", "video04_candidates": "rd_sc0.875_s0.5_gnone", "video05_candidates": "rd_sc0.35_s1_gnone", "video06_candidates": "rd_sc0.75_s0.75_gnone"}}, "any": {"loco_mIoU": 44.22450937979125, "delta_pp": -2.425654953394657, "choices": {"video02_candidates": "lb_lam1000_thr0.1_it1_s0.75_gnone", "video03_candidates": "lb_lam2_thr0.15_it3_s0.75_gnone", "video04_candidates": "lb_lam1000_thr0.1_it3_s0.75_gnone", "video05_candidates": "lb_lam1000_thr0.05_it2_s1_gnone", "video06_candidates": "lb_lam200_thr0.15_it3_s1_gnone"}}}}
 [04:42:17] ALL DONE
+[07:14:03] self57: composing 228 Li-Brown inputs on 14 CPU workers
+[07:15:02] self57: composing 114 RDNet inputs
+[07:17:04] self57: composed inputs ready
+[07:18:14] compose self57 [1/6] cmp_ER_lb_lam50_thr0.05_it3_s0.5_gnone: 46.60 mIoU (67s, 57 frames)
+[07:19:21] compose self57 [2/6] cmp_RE_lb_lam50_thr0.05_it3_s0.5_gnone: 46.76 mIoU (67s, 57 frames)
+[07:20:28] compose self57 [3/6] cmp_ER_lb_lam1000_thr0.1_it1_s0.75_gnone: 50.03 mIoU (67s, 57 frames)
+[07:21:34] compose self57 [4/6] cmp_RE_lb_lam1000_thr0.1_it1_s0.75_gnone: 49.37 mIoU (67s, 57 frames)
+[07:22:41] compose self57 [5/6] cmp_ER_rd_sc0.875_s0.5_gnone: 46.88 mIoU (67s, 57 frames)
+[07:23:48] compose self57 [6/6] cmp_RE_rd_sc0.875_s0.5_gnone: 47.31 mIoU (67s, 57 frames)
+[07:23:48] acdc_val106: composing 424 Li-Brown inputs on 14 CPU workers
+[07:27:59] acdc_val106: composing 212 RDNet inputs
+[07:37:54] acdc_val106: composed inputs ready
+[07:39:55] compose acdc_val106 [1/6] cmp_ER_lb_lam50_thr0.05_it3_s0.5_gnone: 62.29 mIoU (119s, 106 frames)
+[07:41:53] compose acdc_val106 [2/6] cmp_RE_lb_lam50_thr0.05_it3_s0.5_gnone: 62.45 mIoU (118s, 106 frames)
+[07:43:52] compose acdc_val106 [3/6] cmp_ER_lb_lam1000_thr0.1_it1_s0.75_gnone: 62.73 mIoU (118s, 106 frames)
+[07:45:50] compose acdc_val106 [4/6] cmp_RE_lb_lam1000_thr0.1_it1_s0.75_gnone: 61.98 mIoU (118s, 106 frames)
+[07:47:49] compose acdc_val106 [5/6] cmp_ER_rd_sc0.875_s0.5_gnone: 62.69 mIoU (118s, 106 frames)
+[07:49:47] compose acdc_val106 [6/6] cmp_RE_rd_sc0.875_s0.5_gnone: 62.75 mIoU (119s, 106 frames)
+[07:49:49] compose check self57 exposure_then_reflection: 57/57 inputs identical to notebook 06
+[07:49:50] compose check self57 reflection_then_exposure: 57/57 inputs identical to notebook 06
+[07:49:58] compose check acdc_val106 exposure_then_reflection: 106/106 inputs identical to notebook 06
+[07:50:05] compose check acdc_val106 reflection_then_exposure: 106/106 inputs identical to notebook 06
+[07:50:05] COMPOSE DONE

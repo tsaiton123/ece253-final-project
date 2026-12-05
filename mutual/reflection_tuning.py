@@ -109,6 +109,8 @@ def setting_id(spec):
                 f"_s{spec['strength']:g}_g{spec['gain']}")
     if m == 'rdnet':
         return f"rd_sc{spec['scale']:g}_s{spec['strength']:g}_g{spec['gain']}"
+    if m == 'compose':
+        return f"cmp_{spec['order']}_{setting_id(spec['reflection'])}"
     raise ValueError(m)
 
 
@@ -208,6 +210,9 @@ def make_input(dataset, spec, frame):
     rgb = dataset.rgb(frame)
     if spec['method'] == 'original':
         return rgb
+    if spec['method'] == 'compose':
+        with Image.open(cache_path(dataset, 'compose', setting_id(spec), frame['id']).with_suffix('.png')) as im:
+            return np.asarray(im, dtype=np.float32) / np.float32(255)
     if spec['method'] == 'li_brown':
         estimate = np.load(cache_path(dataset, 'li_brown', sep_key(spec), frame['id']))
     else:
@@ -220,6 +225,149 @@ def make_input(dataset, spec, frame):
     elif spec['gain'] != 'none':
         raise ValueError(spec['gain'])
     return out.astype(np.float32)
+
+
+# ---------------------------------------------------------------- composition (issue #6 extension)
+
+ORDERS = {'ER': 'exposure_then_reflection', 'RE': 'reflection_then_exposure'}
+
+
+def cmp(order, reflection):
+    return {'method': 'compose', 'order': order, 'reflection': reflection}
+
+
+def _u8(x):
+    return np.rint(np.asarray(x, np.float32) * 255).clip(0, 255).astype(np.uint8)
+
+
+def _exposure_b(x):
+    from yun_tong.exposure.classical import enhance_with_diagnostics
+    config = next(b['config'] for b in read_json(ROOT / 'yun_tong/configs/classical_pilot.json')['branches']
+                  if b['id'] == 'b_local')
+    return enhance_with_diagnostics(x, config)[0]
+
+
+def _reflect(x, spec, model=None):
+    """One reflection stage on the actual predecessor image (re-estimated, never cached)."""
+    from gary.reflection.li_brown import separate, blend
+    if spec['method'] == 'li_brown':
+        background, _, _ = separate(x, {'lam': spec['lam'], 'thr': spec['thr'], 'iterations': spec['iterations']})
+        out = blend(x, background, spec['strength'])
+    else:
+        import torch
+        import torch.nn.functional as F
+        h, w = x.shape[:2]
+        if spec['scale'] == 1.0:
+            estimate, _ = model.enhance(x)
+        else:
+            t = torch.from_numpy(np.ascontiguousarray(x.transpose(2, 0, 1))).unsqueeze(0)
+            size = (max(64, round(h * spec['scale'])), max(64, round(w * spec['scale'])))
+            small = F.interpolate(t, size=size, mode='area')[0].permute(1, 2, 0).contiguous().numpy()
+            small = small.clip(0, 1).astype(np.float32)
+            out_small, _ = model.enhance(small)
+            residual = torch.from_numpy(out_small - small).permute(2, 0, 1).unsqueeze(0)
+            residual = F.interpolate(residual, size=(h, w), mode='bilinear', align_corners=False)
+            estimate = np.clip(x + residual[0].permute(1, 2, 0).numpy(), 0, 1).astype(np.float32)
+        s = np.float32(spec['strength'])
+        out = np.clip((1 - s) * x + s * estimate, 0, 1)
+    if spec['gain'] != 'none':
+        raise ValueError('composition uses gain=none')
+    return out.astype(np.float32)
+
+
+def _compose_frame(rgb, spec, model=None):
+    first, second = ((_exposure_b, lambda x: _reflect(x, spec['reflection'], model)) if spec['order'] == 'ER'
+                     else (lambda x: _reflect(x, spec['reflection'], model), _exposure_b))
+    stage1 = _u8(first(rgb))
+    return _u8(second(stage1.astype(np.float32) / np.float32(255)))
+
+
+def _compose_job(args):
+    rgb_path, target, spec = args
+    if Path(target).exists():
+        return
+    with Image.open(rgb_path) as im:
+        rgb = np.asarray(im.convert('RGB'), dtype=np.float32) / np.float32(255)
+    out = _compose_frame(rgb, spec)
+    Path(target).parent.mkdir(parents=True, exist_ok=True)
+    tmp = Path(str(target) + '.tmp.png')
+    Image.fromarray(out).save(tmp, format='PNG'); tmp.replace(target)
+
+
+def precompute_compose(dataset, specs, workers=14, device='cuda'):
+    def target(spec, f):
+        return cache_path(dataset, 'compose', setting_id(spec), f['id']).with_suffix('.png')
+    cpu = [(str(f['rgb']), str(target(s, f)), s) for s in specs if s['reflection']['method'] == 'li_brown'
+           for f in dataset.frames if not target(s, f).exists()]
+    if cpu:
+        log(f'{dataset.key}: composing {len(cpu)} Li-Brown inputs on {workers} CPU workers')
+        with ProcessPoolExecutor(workers) as pool:
+            list(pool.map(_compose_job, cpu, chunksize=2))
+    gpu = [(s, f) for s in specs if s['reflection']['method'] == 'rdnet' for f in dataset.frames
+           if not target(s, f).exists()]
+    if gpu:
+        import torch
+        from gary.reflection.ai import ReflectionAI
+        log(f'{dataset.key}: composing {len(gpu)} RDNet inputs')
+        model = ReflectionAI(ROOT, device)
+        try:
+            for spec, f in gpu:
+                out = _compose_frame(dataset.rgb(f), spec, model)
+                path = target(spec, f); path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = Path(str(path) + '.tmp.png')
+                Image.fromarray(out).save(tmp, format='PNG'); tmp.replace(path)
+        finally:
+            model.release(); del model; gc.collect(); torch.cuda.empty_cache()
+    log(f'{dataset.key}: composed inputs ready')
+
+
+def compose_specs():
+    tuned_lb = lb(1000, .1, .75, iterations=1)
+    tuned_rd = rd(.875, .5)
+    return [cmp(o, r) for r in (OFFICIAL['lb_half'], tuned_lb, tuned_rd) for o in ('ER', 'RE')]
+
+
+def check_compose_against_official(dataset):
+    """The official-parameter compositions must match notebook 06's composed inputs pixel for pixel."""
+    name = 'self_collected57' if dataset.key == 'self57' else dataset.key
+    pointer = ROOT / 'outputs/mutual/combined/full' / name / 'latest_run.json'
+    if not pointer.exists():
+        return None
+    run = ROOT / read_json(pointer).get('run', read_json(pointer).get('run_directory', ''))
+    report = {}
+    for order, branch in ORDERS.items():
+        spec = cmp(order, OFFICIAL['lb_half'])
+        identical = 0
+        for f in dataset.frames:
+            with Image.open(run / 'inputs' / f"{f['id']}__{branch}.png") as im:
+                official = np.asarray(im)
+            with Image.open(cache_path(dataset, 'compose', setting_id(spec), f['id']).with_suffix('.png')) as im:
+                ours = np.asarray(im)
+            identical += int(np.array_equal(official, ours))
+        report[branch] = {'identical_inputs': identical, 'frames': len(dataset.frames)}
+        log(f'compose check {dataset.key} {branch}: {identical}/{len(dataset.frames)} inputs identical to notebook 06')
+    return report
+
+
+def compose_report(datasets):
+    out = {}
+    for d in datasets:
+        base = score_setting(d, 'original')
+        groups = [ROAD, 'helicopter_demo'] if d.key == 'self57' else ['acdc_val106']
+        rows = {}
+        for spec in [{'method': 'original'}, OFFICIAL['lb_half'], lb(1000, .1, .75, iterations=1), rd(.875, .5),
+                     *compose_specs()]:
+            sid = setting_id(spec)
+            if load_counts(d, sid) is None:
+                continue
+            s = score_setting(d, sid)
+            rows[sid] = {g: {'mIoU': s[g]['mIoU'] * 100, 'delta_pp': (s[g]['mIoU'] - base[g]['mIoU']) * 100,
+                             'per_class_IoU': {n: None if v['IoU'] is None else v['IoU'] * 100
+                                               for n, v in s[g]['per_class'].items()}} for g in groups}
+        out[d.key] = {'settings': rows, 'official_input_check': check_compose_against_official(d)}
+    PUBLIC.mkdir(parents=True, exist_ok=True)
+    write_json(PUBLIC / 'compose_summary.json', out)
+    return out
 
 
 # ---------------------------------------------------------------- SAM
@@ -496,6 +644,17 @@ def write_report(self57, acdc=None):
 def main(mode):
     OUT.mkdir(parents=True, exist_ok=True)
     settings = read_json(ROOT / CONFIG)
+    if mode == 'compose':
+        datasets = [Dataset('self57'), Dataset('acdc_val106')]
+        specs = compose_specs()
+        for d in datasets:
+            precompute_compose(d, specs)
+            seg = Segmenter(d)
+            evaluate(d, seg, specs, 'compose')
+            seg.release(); del seg
+        compose_report(datasets)
+        log('COMPOSE DONE')
+        return
     if mode == 'report':
         write_report(Dataset('self57'), Dataset('acdc_val106') if (OUT / 'results/acdc_val106').exists() else None)
         return
