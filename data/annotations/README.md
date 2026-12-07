@@ -1,11 +1,22 @@
-# 人工 ground truth
+# Human ground truth (five-image pilot)
 
-2026-11-13 已匯入更新版 v2，包含 46 個 polygons：car 15、building 8、traffic light 3、sign 20。格式檢查通過；人工完整性複核與局部號誌參考的評分處理仍待完成。sign 依 v0.4 納入商業招牌，兩個看不清外殼的號誌保留可見亮點並附不確定性註記。詳見 [匯入報告](road_pilot_001/README.md)。目前使用中的檔案在：
+The active annotation file is:
 
 ```text
 data/annotations/road_pilot_001/annotations.coco.json
 ```
 
-對應圖片與 pending review 清單在 `data/pilots/road_pilot_001/`。標註規則在 `evaluation/ANNOTATION_PROTOCOL.md`。
+- **Contents:** 46 polygons: car 15, building 8, traffic light 3, sign 20.
+- **Imported:** 2026-11-13 (version 2).
+- **Format check:** passed.
+- **Pending:** a full completeness review.
+- **Images and review list:** `data/pilots/road_pilot_001/`.
+- **Annotation rules:** [`evaluation/ANNOTATION_PROTOCOL.md`](../../evaluation/ANNOTATION_PROTOCOL.md).
 
-不要用 `annotations: []` 的空檔案代表尚未完成的標註；也不要將模型 predictions 改名當作 GT。確認無物件的影格仍需在 review 清單明確標成 `empty` 並記錄審核者。
+Rules for this folder:
+
+- Do not use an empty `annotations: []` file to stand for unfinished annotation.
+- Never rename model predictions into GT.
+- A frame confirmed to contain no objects must be marked `empty` in the review list, together with its reviewer.
+
+Details are in the [import report](road_pilot_001/README.md).

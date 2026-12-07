@@ -106,10 +106,12 @@ def make_candidates(root, clip_ids, output, include_demo=False):
                 task["images"].append(row)
         write_json(stage / "task.json", task)
         (stage / "README.txt").write_text(
-            "共同候選圖：請勿修改 images/ 或 task.json。\n"
-            "Gary 只看圖並回報完整檔名；Yun-Tong 依清單把原始 PNG 副本整理到 frames/selected/<選片者>/，保留原檔名。\n"
-            "請勿移動原圖、截圖、重存或套用曝光／去反光。兩人重選同一圖會在打包時合併。\n"
-            "第一階段目標為六部影片合計約 50 張。候選圖片不是已選資料，也沒有標註。\n",
+            "Shared candidate pool: do not modify images/ or task.json.\n"
+            "Gary reports the full file names of selected frames; Yun-Tong copies the original PNGs into\n"
+            "frames/selected/<selector>/, keeping the original file names.\n"
+            "Do not move, screenshot, re-save, or apply exposure/reflection processing to the originals.\n"
+            "A frame selected by both members is merged when packaging.\n"
+            "Target: about 50 frames across the six videos. Candidates are not a selection and have no annotations.\n",
             encoding="utf-8")
         publish(stage, output)
     return {"candidate_images": len(task["images"]), "source_videos": len({r["source_sha256"] for r in task["images"]})}
@@ -257,15 +259,15 @@ def freeze_selection(catalog, selected, output, expected_count=50, expected_vide
             for row in images:
                 archive.write(stage / "images" / row["file_name"], row["file_name"])
         (stage / "CVAT_IMPORT.md").write_text(
-            "# CVAT 匯入\n\n"
-            "1. 建立一個影像 task，Data 上傳 images.zip；不要把此整包當 annotation 或 task backup 匯入。\n"
-            "2. Labels 的 Raw 貼入 cvat_labels.json；若掛在 project 下，先在 project 設定同一組 labels。\n"
-            "3. 固定 lexicographical 排序，frame step=1；segment size 可設本批張數、overlap=0。\n"
-            "4. Gary 只負責選圖；Yun-Tong 完成 instance polygons 與逐圖複查，記錄實際檢查者。\n"
-            "5. 從整個 Task 匯出 COCO 1.0 instances，保留 ZIP 原檔，另存 annotations.coco.json。\n"
-            "6. 用 evaluation.pilot inspect 驗證，再填 review.json 並執行 check。\n\n"
-            "此包只有待標註圖片與類別規格，沒有 GT；請勿建立空 annotations 當完成標註。\n"
-            "選片凍結後不再更換本批影像；新選片建立新 batch 及新 CVAT task。\n",
+            "# CVAT import\n\n"
+            "1. Create one image task and upload images.zip as its data. Do not import this package as annotations or a task backup.\n"
+            "2. Paste cvat_labels.json into the label editor (Raw). If the task belongs to a project, set the same labels on the project.\n"
+            "3. Use lexicographical sorting and frame step 1; segment size may equal the batch size, with overlap 0.\n"
+            "4. Gary selects frames only; Yun-Tong draws the instance polygons, reviews every image and records the reviewer.\n"
+            "5. Export the whole task as COCO 1.0 instances, keep the original ZIP, and save annotations.coco.json.\n"
+            "6. Validate with evaluation.pilot inspect, then fill in review.json and run check.\n\n"
+            "This package contains only images to annotate and the label set, with no GT. Do not create an empty annotations file as finished work.\n"
+            "Images in a frozen batch are never replaced; new selections go into a new batch and a new CVAT task.\n",
             encoding="utf-8")
         write_json(stage / "package_manifest.json", {"status": "frozen_awaiting_annotation",
             "contains_ground_truth": False, "files_sha256": {

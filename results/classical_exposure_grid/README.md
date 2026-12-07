@@ -1,44 +1,54 @@
-# Notebook 06 · Proposal 全部參數的 CPU 預覽
+# Notebook 06: full proposal parameter grid (CPU preview)
 
-已實際完成五張 development 圖 × global/local × 九組參數，共 **90 張完整解析度曝光輸出**、10 張 RGB 九宮格與 10 張亮度差九宮格。來源 run：`20261116T201634_045222Z`。
+The grid covers 5 development frames × global/local × 9 settings:
 
-入口：[Notebook 06 第 8–11 節](../../yun_tong/notebooks/06_classical_exposure.ipynb)。執行器：[classical_grid.py](../../yun_tong/classical_grid.py)。可從第 8 節直接執行，不需要模型；亦可將前面 `RUN_SAM3=False` 後 Run All。
+- **90 full-resolution exposure outputs**;
+- 10 RGB 3×3 grids and 10 luma-difference 3×3 grids.
 
-## 條件與範圍
+- **Source run:** `20261116T201634_045222Z`.
+- **Entry point:** [notebook 06, sections 8–11](../../yun_tong/notebooks/06_classical_exposure.ipynb). Section 8 runs without the model.
+- **Runner:** [classical_grid.py](../../yun_tong/classical_grid.py).
 
-- gamma = 0.85 / 1 / 1.15；a = 0 / 1 / 2；knee = 0.75。
-- local radius 16、regularization 0.001、epsilon 1e-6，沒有另外調濾波參數。
-- 同一五張 720×1280 HDR-derived development 影格，同樣的原始 A／B 演算法與 RGB 量化，無裁切或縮放模型輸入。
-- **本網格新增 SAM 推論為 0；沒有 AP、最佳參數或測試集成績。** Notebook 前段原有 80 組 SAM 結果僅屬原先固定設定，不能當作這 18 組設定的分割結果。
-- 人工標註、notes、review、05b 與 06 原有推論紀錄的 hashes 均保持不變。
+## Conditions
 
-## 如何閱讀
+- **Grid:** gamma 0.85 / 1 / 1.15; a 0 / 1 / 2; knee 0.75.
+- **Local filter:** radius 16, regularization 0.001, epsilon 1e-6. The filter itself was not tuned.
+- **Images and algorithms:** the same five frames, A/B algorithms and RGB quantization as the first round.
+- **Scope:** **this grid ran no SAM inference.** It produces no AP, best setting or test score. The 80 SAM results earlier in the notebook belong to the single fixed setting only.
 
-九宮格的列為 gamma 0.85、1、1.15，欄為 a 0、1、2。第二列第一欄是 identity（原圖像素），a=0 欄是 gamma-only。
+## How to read the grids
 
-差圖是完整 PNG 的「處理後 luma − 原圖 luma」，單位為 0–255 的 display-encoded luma，非 EV。全部 90 張共用 **−27 至 +27** 色階：紅色提亮、藍色壓暗、白色不變，沒有個別拉伸色階。此色階可能與初輪第 7 節不同，跨節比較請讀 colorbar。
+- **Grid layout:** rows are gamma 0.85, 1 and 1.15; columns are a = 0, 1 and 2.
+  - Row 2, column 1 is the identity (original pixels).
+  - The a = 0 column is gamma-only.
+- **Difference maps:** they show processed luma minus original luma, as display-encoded luma on a 0–255 scale (not EV).
+  - All 90 maps share one **−27 to +27** colour scale: red is brighter, blue darker, white unchanged.
+- **Previews:** the files here are downscaled JPEGs. Differences and statistics are computed on the full uint8 PNGs.
+- **Full resolution:** `show_grid(index, "global" | "local", "rgb" | "delta", full_resolution=True)` in the notebook shows the full-resolution grid.
 
-這裡收錄的是縮小 JPEG 展示圖；差值與統計在完整 uint8 PNG 計算，JPEG 不參與演算法或評分。完整 PNG 九宮格與 90 張原尺寸 PNG 留在本機 run。Notebook 的 `show_grid(圖片索引, "global" 或 "local", "rgb" 或 "delta", full_resolution=True)` 可顯示完整圖。
-
-| 圖片 | Global RGB | Local RGB | Global ΔY | Local ΔY |
+| Frame | Global RGB | Local RGB | Global ΔY | Local ΔY |
 |---|---|---|---|---|
-| img6078_08s__000000.png | [預覽](previews/01_global_rgb.jpg) | [預覽](previews/01_local_rgb.jpg) | [差圖](previews/01_global_delta.jpg) | [差圖](previews/01_local_delta.jpg) |
-| img6078_27s__000000.png | [預覽](previews/02_global_rgb.jpg) | [預覽](previews/02_local_rgb.jpg) | [差圖](previews/02_global_delta.jpg) | [差圖](previews/02_local_delta.jpg) |
-| img6079_41s__000000.png | [預覽](previews/03_global_rgb.jpg) | [預覽](previews/03_local_rgb.jpg) | [差圖](previews/03_global_delta.jpg) | [差圖](previews/03_local_delta.jpg) |
-| img6080_16s__000000.png | [預覽](previews/04_global_rgb.jpg) | [預覽](previews/04_local_rgb.jpg) | [差圖](previews/04_global_delta.jpg) | [差圖](previews/04_local_delta.jpg) |
-| img6088_04s__000000.png | [預覽](previews/05_global_rgb.jpg) | [預覽](previews/05_local_rgb.jpg) | [差圖](previews/05_global_delta.jpg) | [差圖](previews/05_local_delta.jpg) |
+| img6078_08s | [preview](previews/01_global_rgb.jpg) | [preview](previews/01_local_rgb.jpg) | [diff](previews/01_global_delta.jpg) | [diff](previews/01_local_delta.jpg) |
+| img6078_27s | [preview](previews/02_global_rgb.jpg) | [preview](previews/02_local_rgb.jpg) | [diff](previews/02_global_delta.jpg) | [diff](previews/02_local_delta.jpg) |
+| img6079_41s | [preview](previews/03_global_rgb.jpg) | [preview](previews/03_local_rgb.jpg) | [diff](previews/03_global_delta.jpg) | [diff](previews/03_local_delta.jpg) |
+| img6080_16s | [preview](previews/04_global_rgb.jpg) | [preview](previews/04_local_rgb.jpg) | [diff](previews/04_global_delta.jpg) | [diff](previews/04_local_delta.jpg) |
+| img6088_04s | [preview](previews/05_global_rgb.jpg) | [preview](previews/05_local_rgb.jpg) | [diff](previews/05_global_delta.jpg) | [diff](previews/05_local_delta.jpg) |
 
-## 實測觀察
+## Observations
 
-- gamma=0.85：五張圖平均 ΔY 約 +9，呈現大範圍提亮；增加 a 會壓低部分高光。
-- gamma=1、a=0：兩方法的 identity 皆完全重現原圖。a>0 時，差圖主要在高光呈現藍色。
-- gamma=1.15：五張圖平均 ΔY 約 −7.4 至 −7.7，呈現大範圍壓暗，並非只改變燈光。
-- 各組 global/local 的平均 RGB 絕對差異（五張平均）為 0 至約 0.234／255；固定半徑與平滑強度下，兩者仍然非常接近。
-- 這些是影像改變量，不能判定哪個設定的物件分割較準。未用目視結果選出或排除候選。
+- **gamma = 0.85:** mean ΔY is about +9, a broad brightening. Increasing a pulls down some highlights.
+- **gamma = 1, a = 0:** both methods reproduce the original exactly. With a > 0, the changes are mostly darker highlights.
+- **gamma = 1.15:** mean ΔY is about −7.4 to −7.7, a broad darkening, not only of the lights.
+- **Global vs local:** the mean absolute RGB difference between them is 0 to about 0.234/255. At a fixed radius and regularization, the two stay very close.
+- **What this shows:** these are changes to the image, not measures of segmentation accuracy. No setting was chosen or excluded by eye.
 
-## 數值摘要
+## Numeric summary
 
-以下將五張同尺寸影格的指標等權平均。brighter/darker 分別是 ΔY>1／ΔY<−1 的像素百分比，其餘為變化不超過一個 luma 級距的像素。
+Each value is an equal-weight average over the five frames.
+
+- **brighter %** is the share of pixels with ΔY > 1.
+- **darker %** is the share with ΔY < −1.
+- The remaining pixels changed by at most one luma level.
 
 | method | gamma | a | mean ΔY | brighter % | darker % |
 |---|---:|---:|---:|---:|---:|
@@ -73,14 +83,11 @@
 | 1.15 | 1 | 0.1225 |
 | 1.15 | 2 | 0.1373 |
 
-完整資料：[90 列影像診斷](image_diagnostics.csv)、[45 列 global/local 比較](global_local_comparison.csv)、[設定與驗證紀錄](summary.json)。RGB clipping 欄位指處理後、clip 前通道超出範圍的比例，不是影像品質或原片過曝評分。
+Full data: [90-row image diagnostics](image_diagnostics.csv), [45-row global/local comparison](global_local_comparison.csv) and [settings and verification record](summary.json).
 
-## 驗證與保存
+## Verification
 
-- 90 張皆為相同大小、有限值、float32 [0,1] 後統一 round 成 RGB uint8 PNG。
-- 10 組 identity 像素完全相同；15 個既有初輪設定 PNG hashes 完全一致。
-- NumPy 既有 matmul 警告保存在 summary，沒有修改曝光演算法來隱藏警告。輸出有限性、identity 與已知 PNG hashes 檢查均通過。
-- 新增 grid 程式獨立於已記錄 hashes 的 exposure package；初輪推論與其來源驗證保持有效。
-- `summary.json` 保存所有 90 張 PNG、完整 PNG 圖與 JPEG 預覽 hashes；完整輸入／圖留本機，Git 只保存 20 張輕量預覽、CSV 與紀錄。
-
-正式選參數仍需人工標註複核與 development SAM／AP 評估，完成後才固定設定供獨立測試使用。
+- **Output format:** all 90 outputs are the same size and finite, computed in float32 in [0, 1], then rounded to RGB uint8 PNG.
+- **Reproduction:** all 10 identity cases match pixel for pixel. The 15 PNG hashes shared with the first round match exactly.
+- **NumPy warnings:** the matmul warnings are recorded in the summary; the algorithm was not changed to hide them.
+- **Hashes:** `summary.json` stores the hashes of all 90 PNGs, the full-resolution figures and the JPEG previews. Only the lightweight previews, CSVs and records are in Git.

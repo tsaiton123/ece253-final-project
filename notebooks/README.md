@@ -1,16 +1,24 @@
-# 四種 SAM 3 功能示範
+# SAM 3 feature demos
 
-請按 `01` → `04` 閱讀。四份 notebook 可獨立執行，使用根目錄的 `data/sample_clip/`，模型存放於 `models/sam3/`（另行下載）。
+These four notebooks explore SAM 3's capabilities on the helicopter sample clip (`data/sample_clip/`). They were run before the main benchmarks.
 
-| Notebook | 可調整參數 | 輸入與限制 |
+Read them in order, 01 → 04. Each runs independently and needs the SAM 3 weights in `models/sam3/`.
+
+| Notebook | Adjustable parameters | Input and limits |
 |---|---|---|
-| [01 PCS](01_text_concept_segmentation.ipynb) | `FRAME_INDEX`、`PROMPTS`、`DISPLAY_THRESHOLD` | 一張圖片＋文字；保留 `person` 的錯誤偵測 |
-| [02 PVS](02_visual_prompt_segmentation.ipynb) | `CASES` 的點／框／正負標記 | 人工位置提示；改影格時也要改座標 |
-| [03 AMG](03_automatic_mask_generation.ipynb) | `POINTS_PER_SIDE`、品質／穩定度門檻 | 無文字概念，不會自動產生文字 descriptor |
-| [04 Video](04_video_segmentation_tracking.ipynb) | `OBJECTS` 首幀點／ID | PVS 影片追蹤，不是文字驅動影片 PCS |
+| [01 Text concept segmentation](01_text_concept_segmentation.ipynb) | `FRAME_INDEX`, `PROMPTS`, `DISPLAY_THRESHOLD` | One image plus text prompts. A false `person` detection is kept as a failure case |
+| [02 Visual prompt segmentation](02_visual_prompt_segmentation.ipynb) | `CASES`: points, boxes, positive/negative clicks | Manual location prompts; coordinates must change with the frame |
+| [03 Automatic mask generation](03_automatic_mask_generation.ipynb) | `POINTS_PER_SIDE`, quality and stability thresholds | No text concepts; produces no text descriptors |
+| [04 Video tracking](04_video_segmentation_tracking.ipynb) | `OBJECTS`: first-frame points and IDs | Visual-prompt video tracking, not text-driven |
 
-座標是 720×1280 工作影格的 `(x,y)` 像素；影格索引 0–9 對應原片名義時間 40–49 秒。1 fps 抽樣較跳躍，影片播放長度 10 秒。
+- **Coordinates:** `(x, y)` pixels on the 720×1280 working frames.
+- **Frame indices:** 0–9 correspond to seconds 40–49 of the source video.
 
-保留的 PNG、數值與模型輸出來自 2026-11-08 的實際 MPS 執行。為減少重複檔案，原片預覽與追蹤影片在此版本改以相對連結呈現；本機重新執行仍可嵌入影片。個人絕對路徑已正規化。沒有修改模型預測或把失敗案例刪掉。
+## Outputs and environment
 
-安裝、模型存取、Jupyter kernel 與批次執行方法見 [主 README](../README.md)。新輸出在 `outputs/`；參考圖片與影片在 [results/](../results/)。
+- **Saved outputs:** the PNG and numeric outputs come from a real MPS run on 2026-11-08. Model predictions were not edited, and failure cases were kept.
+- **Videos:** linked as files instead of being embedded in the notebooks.
+- **New runs:** written to `outputs/`.
+- **Reference images and video:** in [`results/`](../results/).
+
+Setup instructions are in the [main README](../README.md).
