@@ -59,14 +59,11 @@ train = {r['branch']: r for r in DATA['acdc_train400']['summary']}
 val = {r['branch']: r for r in DATA['acdc_val106']['summary']}
 road = {r['branch']: r for r in DATA['self_collected57']['summary']
         if r['group'] == 'road_windshield'}
-heli = {r['branch']: r for r in DATA['self_collected57']['summary']
-        if r['group'] == 'helicopter_demo'}
 tables = {}
 tables['main_rows.tex'] = '\n'.join(
     f'{label} & {train[b]["mIoU_percent"]:.2f} & {val[b]["mIoU_percent"]:.2f}'
     f' & {val[b]["delta_vs_original_pp"]:+.2f}'
-    f' & {road[b]["mIoU_percent"]:.2f} & {road[b]["delta_vs_original_pp"]:+.2f}'
-    f' & {heli[b]["mIoU_percent"]:.2f} \\\\'
+    f' & {road[b]["mIoU_percent"]:.2f} & {road[b]["delta_vs_original_pp"]:+.2f} \\\\'
     for b, label in zip(BRANCHES, LABELS))
 tables['class_rows.tex'] = '\n'.join(
     label + ' & ' + ' & '.join(f'{val[b][c + "_IoU_percent"]:.2f}'
